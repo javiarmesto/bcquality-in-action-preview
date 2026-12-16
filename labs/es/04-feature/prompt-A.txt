@@ -1,0 +1,13 @@
+/bcquality:al-feature-design
+
+Trabaja en castellano y en solo lectura. Limítate a los archivos indicados y las fuentes de BCQuality. No abras las soluciones, las guías docentes ni las grabaciones. No edites, publiques, contactes con servicios externos ni ejecutes pruebas. Cita solo fuentes consultadas. Declara qué queda pendiente. Si falta la skill, detente e indícalo.
+
+Archivos
+- labs/es/04-feature/ticket.md
+- app/src/Logic/BRIIncidentManagement.Codeunit.al
+- app/src/DataModel/BRISupportTechnician.Table.al
+- app/src/DataModel/BRIIncident.Table.al
+
+Para este diseño usa solo esta variante. A · Solo Carmen puede aceptar. Usa el ticket como requisito y lee AssignIncident y BRI Support Technician. Separa el comportamiento actual del propuesto. Describe la identidad de quien acepta, la transición de estado, el historial y una prueba con dos sesiones. Señala las decisiones del equipo y las fuentes. No escribas la implementación ni generes archivos.
+
+Si estás usando ALDC, indica el rol y qué instrucciones has leído. Separa el informe de BCQuality de tu valoración. Atribuye delegaciones solo si constan en la sesión.

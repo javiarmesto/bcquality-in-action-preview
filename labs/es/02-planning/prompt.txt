@@ -1,0 +1,14 @@
+/bcquality:al-plan-guidance
+
+Trabaja en castellano y en solo lectura. Limítate a los archivos indicados y las fuentes de BCQuality. No abras las soluciones, las guías docentes ni las grabaciones. No edites, publiques, contactes con servicios externos ni ejecutes pruebas. Cita solo fuentes consultadas. Declara qué queda pendiente. Si falta la skill, detente e indícalo.
+
+Archivos
+- labs/es/02-planning/plan.md
+- labs/es/02-planning/ticket.md
+- app/src/Pages/BRIIncidentCard.Page.al
+- app/src/Logic/BRIIncidentManagement.Codeunit.al
+- app/src/DataModel/BRIIncidentComment.Table.al
+
+Usa plan.md íntegro como development-plan. Compara el paso 4 con el ticket y la ficha 50913. Describe una implementación incorrecta que pasaría esa prueba. Propón una restricción y una prueba observable. Verifica qué vínculo existe ya. Separa las reglas aplicables de las analogías y deja el plan intacto.
+
+Si estás usando ALDC, indica el rol y qué instrucciones has leído. Separa el informe de BCQuality de tu valoración. Atribuye delegaciones solo si constan en la sesión.

@@ -1,0 +1,5 @@
+{
+ "folders":[{"path":"."}],
+ "settings":{"files.exclude":{"**/.alpackages":true},"files.encoding":"utf8"},
+ "extensions":{"recommendations":["ms-dynamics-smb.al"]}
+}

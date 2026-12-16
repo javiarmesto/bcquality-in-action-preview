@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.000
+Step 4 covers OK. What would happen on Cancel?
+
+00:00:12.000 --> 00:00:21.000
+ALDC and BCQuality work within the same conversation.
+
+00:00:26.000 --> 00:00:35.000
+The agent retries the planning instructions using a different path.
+
+00:00:47.000 --> 00:00:56.000
+The agent is reading project files. Distinguish the existing card from the proposed dialog.
+
+00:01:18.000 --> 00:01:25.000
+SubPageLink already filters the comments. Step 4 tests only OK. What happens on Cancel?
+
+00:01:25.000 --> 00:01:34.000
+The agent reports a partial review. Check what it read and which tests it did not run.

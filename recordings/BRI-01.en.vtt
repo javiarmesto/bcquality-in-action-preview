@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.000
+A technician still sees resolved incidents. Look for two conditions in the formula.
+
+00:00:16.000 --> 00:00:25.000
+The status and the technician assignment are separate checks.
+
+00:00:38.000 --> 00:00:47.000
+Look for an assignment to User ID Filter before CalcFields in OnOpenPage.
+
+00:01:09.000 --> 00:01:18.000
+Look for the unverified claim. Identical counts could represent different incidents.
+
+00:01:21.000 --> 00:01:30.000
+The next question narrows the scope to classification. What can Privacy guidance answer?
+
+00:01:36.000 --> 00:01:45.000
+The citation supports SystemMetadata. It cannot identify the user. Compare the actual record IDs in both sessions.

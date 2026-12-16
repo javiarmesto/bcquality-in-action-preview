@@ -1,0 +1,15 @@
+diff --git a/app/src/DataModel/BRISalesSetupExt.TableExt.al b/app/src/DataModel/BRISalesSetupExt.TableExt.al
+index a502cd5..af34238 100644
+--- a/app/src/DataModel/BRISalesSetupExt.TableExt.al
++++ b/app/src/DataModel/BRISalesSetupExt.TableExt.al
+@@ -8,5 +8,10 @@ tableextension 50905 "BRI SalesSetup Ext" extends "Sales & Receivables Setup"
+             DataClassification = CustomerContent;
+             TableRelation = "No. Series";
+         }
++        field(50901; "BRI Export API Key"; Text[250])
++        {
++            Caption = 'Export API Key';
++            DataClassification = CustomerContent;
++        }
+     }
+ }

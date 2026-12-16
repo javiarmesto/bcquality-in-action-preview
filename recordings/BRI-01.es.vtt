@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.000
+El técnico ve incidencias resueltas. Busca dos condiciones en la fórmula.
+
+00:00:16.000 --> 00:00:25.000
+El estado y la asignación al técnico se comprueban por separado.
+
+00:00:38.000 --> 00:00:47.000
+En OnOpenPage busca una asignación de User ID Filter antes de CalcFields.
+
+00:01:09.000 --> 00:01:18.000
+Busca qué parte del diagnóstico queda sin comprobar. Dos cifras iguales podrían representar incidencias distintas.
+
+00:01:21.000 --> 00:01:30.000
+La consulta se acota a la clasificación. ¿Qué puede responder una guía de Privacy?
+
+00:01:36.000 --> 00:01:45.000
+La cita respalda SystemMetadata. No identifica al usuario. Falta ver los IDs reales en ambas sesiones.

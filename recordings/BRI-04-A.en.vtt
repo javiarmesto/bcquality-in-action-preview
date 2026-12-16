@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.000
+Only Carmen may accept. Assignment today is immediate.
+
+00:00:12.000 --> 00:00:21.000
+How does the signed-in user map to a technician code?
+
+00:00:42.000 --> 00:00:51.000
+The team must decide who may accept and what history to retain.
+
+00:01:01.000 --> 00:01:10.000
+Checking that the technician is active does not identify the user clicking Accept.
+
+00:01:24.000 --> 00:01:33.000
+The summary mixes current assignment with the proposed handover. Does an acceptance operation exist today?
+
+00:01:33.000 --> 00:01:42.000
+Correction. AssignIncident checks the target. Authorising the person accepting is a proposed change.

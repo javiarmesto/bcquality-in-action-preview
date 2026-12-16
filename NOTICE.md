@@ -1,0 +1,15 @@
+# Provenance / Procedencia
+
+Community workshop by Javier Armesto González, adapted from the Aprende Business Central Summit 2026 session. This repository is independent of the Microsoft BCQuality project.
+
+Taller de Javier Armesto González basado en la sesión de Aprende Business Central Summit 2026. Este material es independiente del proyecto de Microsoft.
+
+- **Barista** · [aldc-workshop-starters, 04-brownfield-starter](https://github.com/javiarmesto/aldc-workshop-starters/tree/33a9cefda508f3c16e57fcc3339394f3b321a5ed/04-brownfield-starter). Workshop snapshot b940651, app 1.0.0.1. The five-line change comes from 73e031b. The reference app has its own ID and a numbering fix for the lab. Only the source and manifest are included. La copia del taller tiene identificador propio y una corrección de numeración. Se incluyen los fuentes y el manifiesto.
+- **BCQuality** · [Microsoft, workshop baseline](https://github.com/microsoft/BCQuality/tree/f42e4585f2c1e88b7e6aca5725e2979cc1b25ba7) · [plugin manifest](https://github.com/microsoft/BCQuality/blob/f42e4585f2c1e88b7e6aca5725e2979cc1b25ba7/plugin.json). The recordings use the workshop's 1.11 baseline plus a separate [experimental proposal by Stefano Demiliani](https://github.com/microsoft/BCQuality/pull/293) for BRI-04. The [later main snapshot](https://github.com/microsoft/BCQuality/blob/63d8cb1e909872e161bea39de2bd92a54fb92bd0/skills/al-feature-design/SKILL.md) contains the experimental adapter. El piloto de la grabación se ejecutó por separado. Su presencia en una revisión posterior de main no demuestra que esté disponible en tu instalación.
+- **Review** · [Microsoft Learn, DataPerCompany](https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/properties/devenv-datapercompany-property). The default is true. In the recorded session, the presenter supplied the BC 29 symbol observation. El ponente aportó la comprobación de los símbolos de la tabla 311. El ámbito de la credencial sigue siendo una decisión independiente.
+- **Media** · Original workshop artwork and five Spanish Copilot CLI captures with newly authored study cues. The event checkout visible on screen has a different layout. The prompts and optional agent combinations here may produce different results. Los vídeos proceden del ensayo, no de nuevas ejecuciones. Las guías y los ejercicios son material docente.
+- **Distribution** · No BC symbols, ALDC installation, assistant accounts, private presenter controls or event template are supplied. References to upstream products are for identification. No se incluyen símbolos, cuentas, plugins, controles del ponente ni la plantilla del evento.
+
+No new licence is granted here for third-party content. Check each original source and obtain permission before redistributing material you do not own. No se otorga una licencia nueva sobre material de terceros. Consulta las condiciones de cada fuente.
+
+Space Grotesk © 2020 The Space Grotesk Project Authors · [SIL Open Font License 1.1](workshop/art/OFL.txt). Latin variable font supplied locally via Fontsource.

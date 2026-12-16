@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.000
+El paso 4 comprueba Aceptar. ¿Qué pasaría al cancelar?
+
+00:00:12.000 --> 00:00:21.000
+ALDC y BCQuality trabajan en la misma conversación.
+
+00:00:26.000 --> 00:00:35.000
+El agente busca otra ruta para leer la skill de planificación.
+
+00:00:47.000 --> 00:00:56.000
+El agente está leyendo el proyecto. Distingue la ficha actual del diálogo que solo existe en el plan.
+
+00:01:18.000 --> 00:01:25.000
+SubPageLink ya filtra los comentarios. El paso 4 solo prueba Aceptar. ¿Qué pasaría al cancelar?
+
+00:01:25.000 --> 00:01:34.000
+El agente declara una revisión parcial. Comprueba qué ha leído y qué pruebas no ha ejecutado.

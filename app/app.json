@@ -1,0 +1,33 @@
+{
+  "id": "b98fcd85-4798-489f-86a6-540f6ad61863",
+  "name": "Barista Incidents Task Force",
+  "publisher": "Circe Innovation",
+  "version": "1.0.0.1",
+  "brief": "BCQuality Task Force · Barista training sandbox",
+  "description": "Isolated workshop copy of Barista Incidents for Business Central 29.",
+  "privacyStatement": "",
+  "EULA": "",
+  "help": "",
+  "url": "",
+  "logo": "",
+  "dependencies": [],
+  "screenshots": [],
+  "platform": "1.0.0.0",
+  "application": "29.0.0.0",
+  "idRanges": [
+    {
+      "from": 50900,
+      "to": 50949
+    }
+  ],
+  "resourceExposurePolicy": {
+    "allowDebugging": true,
+    "allowDownloadingSource": true,
+    "includeSourceInSymbolFile": true
+  },
+  "runtime": "18.0",
+  "features": [
+    "NoImplicitWith"
+  ],
+  "target": "Cloud"
+}

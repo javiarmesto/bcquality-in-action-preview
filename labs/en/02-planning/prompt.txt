@@ -1,0 +1,14 @@
+/bcquality:al-plan-guidance
+
+Work in English, read only. Use only the listed files and BCQuality sources. Do not read workshop solutions, lesson files or recordings. Do not edit, publish, contact external services or run tests. Cite only sources you read. State what is unverified. If the skill is missing, stop and say so.
+
+Files
+- labs/en/02-planning/plan.md
+- labs/en/02-planning/ticket.md
+- app/src/Pages/BRIIncidentCard.Page.al
+- app/src/Logic/BRIIncidentManagement.Codeunit.al
+- app/src/DataModel/BRIIncidentComment.Table.al
+
+Use the complete plan.md as development-plan. Compare step 4 with the ticket and page 50913. Describe a faulty implementation that would pass this test. Propose a constraint and an observable test. Check which link already exists. Distinguish applicable rules from analogies and leave the plan intact.
+
+If using ALDC, identify the role and the instructions you read. Separate the BCQuality report from your judgement. Only attribute delegation if the session records it.

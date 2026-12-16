@@ -1,0 +1,12 @@
+/bcquality:al-code-review
+
+Trabaja en castellano y en solo lectura. Limítate a los archivos indicados y las fuentes de BCQuality. No abras las soluciones, las guías docentes ni las grabaciones. No edites, publiques, contactes con servicios externos ni ejecutes pruebas. Cita solo fuentes consultadas. Declara qué queda pendiente. Si falta la skill, detente e indícalo.
+
+Archivos
+- labs/es/03-review/ticket.md
+- labs/BRI-03.diff
+- app/src/DataModel/BRISalesSetupExt.TableExt.al
+
+Usa labs/BRI-03.diff como pr-diff. Revisa solo las cinco líneas añadidas y el dominio Security. Lee la tabla base del ejercicio en main y distingue el estado propuesto del existente. Señala ubicación, regla, impacto y corrección si procede. ¿Qué falta para decidir el ámbito por empresa? No presupongas que se ha desplegado.
+
+Si estás usando ALDC, indica el rol y qué instrucciones has leído. Separa el informe de BCQuality de tu valoración. Atribuye delegaciones solo si constan en la sesión.

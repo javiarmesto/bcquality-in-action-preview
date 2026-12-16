@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.000
+Dos técnicos ven el mismo relevo abierto en sesiones distintas.
+
+00:00:12.000 --> 00:00:21.000
+La interfaz puede estar desactualizada. ¿Qué debe releer el servidor?
+
+00:00:37.000 --> 00:00:46.000
+Mientras lee el proyecto, piensa qué pasaría si las dos sesiones vieran el estado Pendiente.
+
+00:00:51.000 --> 00:01:00.000
+El diseño propone una petición abierta. ¿Qué debe comprobar la segunda sesión al confirmar?
+
+00:01:00.000 --> 00:01:05.000
+Prueba propuesta con dos sesiones coordinadas, una asignación y un comentario.
+
+00:01:05.000 --> 00:01:14.000
+El diseño sigue sin implementar. Falta ejecutar la prueba en BC.

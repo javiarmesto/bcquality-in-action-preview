@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.000
+Two technicians see the same open handover in separate sessions.
+
+00:00:12.000 --> 00:00:21.000
+The UI may be stale. What must the server read again?
+
+00:00:37.000 --> 00:00:46.000
+While the agent reads the project, consider what happens if both sessions see Pending.
+
+00:00:51.000 --> 00:01:00.000
+The design introduces an open request. What should the second session check on confirmation?
+
+00:01:00.000 --> 00:01:05.000
+Proposed test with two coordinated sessions, one assignment and one comment.
+
+00:01:05.000 --> 00:01:14.000
+This is a proposed design. Implementation and runtime verification are pending.

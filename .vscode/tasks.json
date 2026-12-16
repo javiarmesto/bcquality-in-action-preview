@@ -1,0 +1,105 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Barista · 01 · Leer caso / Read brief",
+      "type": "process",
+      "command": "node",
+      "args": [
+        "tools/lab.cjs",
+        "${input:lang}",
+        "${input:lab}",
+        "demo"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      }
+    },
+    {
+      "label": "Barista · 02 · Mostrar prompt / Show prompt",
+      "type": "process",
+      "command": "node",
+      "args": [
+        "tools/lab.cjs",
+        "${input:lang}",
+        "${input:lab}",
+        "prompt"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      }
+    },
+    {
+      "label": "Barista · 03 · Preparar hoja / Prepare worksheet",
+      "type": "process",
+      "command": "node",
+      "args": [
+        "tools/lab.cjs",
+        "${input:lang}",
+        "${input:lab}",
+        "worksheet"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      }
+    },
+    {
+      "label": "Barista · 04 · Comprobar taller / Check workshop",
+      "type": "process",
+      "command": "node",
+      "args": [
+        "tools/check.cjs"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "id": "lang",
+      "type": "pickString",
+      "description": "Idioma / Language",
+      "options": [
+        "es",
+        "en"
+      ]
+    },
+    {
+      "id": "lab",
+      "type": "pickString",
+      "description": "BRI · Lab",
+      "options": [
+        "01",
+        "02",
+        "03",
+        "04-A",
+        "04-B"
+      ]
+    }
+  ]
+}
