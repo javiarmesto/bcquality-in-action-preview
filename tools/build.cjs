@@ -27,6 +27,10 @@ const diff = read('labs/BRI-03.diff');
 const moments = require('../workshop/moments.cjs');
 const evidence = [
   [
+    'DataScope',
+    'https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/methods-auto/datascope/datascope-option',
+  ],
+  [
     'DataPerCompany',
     'https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/properties/devenv-datapercompany-property',
   ],
@@ -51,6 +55,32 @@ for (const lab of labs) {
       l = lab[lang],
       dir = 'labs/' + lang + '/' + slug;
     const checkpoint = l.checkpoint;
+    const drill = l.practice;
+    const choices =
+      '**' + drill.title + '**\n\n' + t('Opciones', 'Choices') + ' · ' + drill.labels.join(' / ') + '\n\n';
+    const trial =
+      choices +
+      drill.rows
+        .map(
+          ([scenario], j) =>
+            j +
+            1 +
+            '. ' +
+            scenario +
+            '<br>\n   ' +
+            t('Predicción y motivo', 'Prediction and reason') +
+            ' · …',
+        )
+        .join('\n') +
+      '\n\n';
+    const key =
+      '**' +
+      drill.title +
+      '**\n\n' +
+      drill.rows
+        .map(([, correct, why], j) => j + 1 + '. **' + drill.labels[correct] + '**. ' + why)
+        .join('\n') +
+      '\n\n';
     const caseProof =
       id === '03'
         ? evidence.map(([label, href]) => '[' + label + '](' + href + ')').join(' · ') + '\n\n'
@@ -62,14 +92,10 @@ for (const lab of labs) {
       plan = id === '02' ? read(files[0]) : '';
     const extra = l.extra ? extract(l.extra) : null;
     const stems = id === '04' ? ['04-A', '04-B'] : [id];
-    const sources = [...files, ...refs.map((r) => r.src)];
+    const sources = [...files, ...(id === '03' ? [] : ['app/app.json']), ...refs.map((r) => r.src)];
     const scope = t(
-      'Trabaja en castellano y en solo lectura. Limítate a los archivos indicados y las fuentes de BCQuality. No abras las soluciones, las guías docentes ni las grabaciones. No edites, publiques, contactes con servicios externos ni ejecutes pruebas. Cita solo fuentes consultadas. Declara qué queda pendiente. Si falta la skill, detente e indícalo.',
-      'Work in English, read only. Use only the listed files and BCQuality sources. Do not read workshop solutions, lesson files or recordings. Do not edit, publish, contact external services or run tests. Cite only sources you read. State what is unverified. If the skill is missing, stop and say so.',
-    );
-    const aldc = t(
-      'Si estás usando ALDC, indica el rol y qué instrucciones has leído. Separa el informe de BCQuality de tu valoración. Atribuye delegaciones solo si constan en la sesión.',
-      'If using ALDC, identify the role and the instructions you read. Separate the BCQuality report from your judgement. Only attribute delegation if the session records it.',
+      'Trabaja en castellano. Mantén el taller en solo lectura. Usa las fuentes indicadas y el plugin instalado. No consultes soluciones ni ejecutes pruebas. El índice y los informes temporales de la skill se gestionan fuera del taller. Respeta el formato de salida de la skill. Si no está disponible, indícalo y detente.',
+      'Work in English. Keep the workshop read-only. Use the listed sources and installed plugin. Do not read solutions or run tests. Keep the skill index and temporary reports outside the workshop. Preserve the skill output format. If the skill is unavailable, state that and stop.',
     );
     const prompts = [];
     for (const [idx, stem] of stems.entries()) {
@@ -80,7 +106,12 @@ for (const lab of labs) {
         : '';
       const input = t('Archivos', 'Files') + '\n' + [...new Set(sources)].map((f) => '- ' + f).join('\n');
       const prompt =
-        '/bcquality:' + skill + '\n\n' + scope + '\n\n' + input + '\n\n' + variant + l.prompt + '\n\n' + aldc;
+        '/bcquality:' +
+        skill +
+        '\n\n' +
+        variant +
+        l.prompt +
+        (id === '01' ? '' : '\n\n' + input + '\n\n' + scope);
       const file = 'prompt' + (id === '04' ? '-' + stem.slice(-1) : '') + '.txt';
       put(dir + '/' + file, prompt);
       prompts.push({ file, stem, prompt });
@@ -124,6 +155,7 @@ for (const lab of labs) {
       title +
       '\n\n' +
       head('Una solución posible', 'One possible solution') +
+      key +
       table(l.matrix) +
       l.answer.join('\n\n') +
       '\n\n' +
@@ -216,12 +248,11 @@ for (const lab of labs) {
       '\n\n**' +
       l.flow.join(' → ') +
       '**\n\n' +
+      l.protocol +
+      '\n\n' +
       head('Demostración guiada', 'Guided demo') +
       l.demo +
       '\n\n' +
-      l.basis +
-      '\n\n' +
-      caseProof +
       '**' +
       t('Antes de reproducir', 'Before watching') +
       '** · ' +
@@ -247,9 +278,14 @@ for (const lab of labs) {
         'Abre los archivos en el orden indicado. Usa el prompt en una sesión nueva o sigue la grabación.',
         'Inspect the files in order. Use the prompt in a fresh session or follow the Spanish recording with the English cues.',
       ) +
+      '\n\n' +
+      l.follow +
       '\n\n<details><summary>' +
       t('Qué ocurrió en el ensayo', 'What happened in the recorded run') +
       '</summary>\n\n' +
+      l.basis +
+      '\n\n' +
+      caseProof +
       l.observe +
       '\n\n</details>\n\n' +
       head('De la demo al ejercicio', 'From demo to exercise') +
@@ -266,6 +302,7 @@ for (const lab of labs) {
       '\n\n' +
       table(l.fixture) +
       (extra ? link(extra) + '\n\n' : '') +
+      trial +
       list(l.steps) +
       '\n\n**' +
       t('Entrega', 'Deliverable') +
@@ -299,6 +336,12 @@ for (const lab of labs) {
         l.output +
         '\n\n' +
         table(l.fixture) +
+        t('Material para consultar', 'Reference material') +
+        ' · [BRI-' +
+        id +
+        '](README.md)\n\n' +
+        (extra ? link(extra) + '\n\n' : '') +
+        trial +
         l.steps.map((v, i) => '## ' + (i + 1) + '. ' + v + '\n\n…').join('\n\n') +
         '\n\n' +
         t('Ampliación opcional', 'Optional challenge') +

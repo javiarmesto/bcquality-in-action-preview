@@ -2,21 +2,21 @@
 
 # BRI-04 · ¿Quién se hace cargo de la llamada?
 
-¿Qué necesita decidir el equipo cuando todavía no hay plan ni código para una mejora?
+El equipo quiere que alguien acepte el relevo. ¿Qué necesitas decidir antes de estimar el cambio?
 
 ## Diseñar una mejora
 
 [al-feature-design](https://github.com/microsoft/BCQuality/blob/63d8cb1e909872e161bea39de2bd92a54fb92bd0/skills/al-feature-design/SKILL.md) · 20 min · Data modeling
 
-al-feature-design parte de una petición y del repositorio. Propone qué objetos necesitarías, cómo cambiarían los datos y qué decisiones siguen abiertas. La grabación usa un piloto experimental separado de BCQuality 1.11. El resultado es una propuesta para discutir antes de planificar.
+al-feature-design parte de una petición y del repositorio. Propone objetos AL, cambios de estado, flujo de datos y pruebas. Señala preguntas que debe responder el equipo. La grabación utiliza el piloto experimental de la PR 293, aparte de la revisión de BCQuality 1.11 que usamos para las otras demos.
 
 **Petición del usuario → Objetos y estados → Diseño y decisiones abiertas**
+
+Busca en el diseño quién conserva el estado, qué operación puede cambiarlo y qué se registra al confirmar. Anota qué decisiones se apoyan en una fuente y cuáles necesitan acuerdo del equipo. Un diseño aprobado serviría para preparar el plan que revisarías con Planning.
 
 ## Demostración guiada
 
 David termina su turno y el cliente espera una llamada. Hoy AssignIncident cambia de técnico al instante. Soporte quiere que David siga a cargo hasta que otra persona acepte. Elige a quién se ofrece el relevo y piensa qué debería rechazar el servidor.
-
-AssignIncident verifica que el código de destino pertenezca a un técnico activo. El procedimiento no vincula por sí mismo al usuario conectado con el destinatario. ResolveIncident cambia el estado de la incidencia. La solicitud de relevo sería un registro nuevo. La guía de Data Modeling trata de qué hacer con registros dependientes al borrar su propietario. No determina los permisos ni resuelve la concurrencia.
 
 **Antes de reproducir** · Elige una grabación. En A observa a quién se permite aceptar. En B observa qué pasa si dos personas autorizadas lo intentan a la vez. Ninguna de las dos funciones está implementada.
 
@@ -33,14 +33,22 @@ AssignIncident verifica que el código de destino pertenezca a un técnico activ
 - [BRIIncidentManagement.Codeunit.al · L85–97](../../../app/src/Logic/BRIIncidentManagement.Codeunit.al#L85-L97)
 - [BRIIncidentManagement.Codeunit.al · L57–68](../../../app/src/Logic/BRIIncidentManagement.Codeunit.al#L57-L68)
 - [BRIIncident.Table.al · L95–100](../../../app/src/DataModel/BRIIncident.Table.al#L95-L100)
-- [Artículo de referencia](https://github.com/microsoft/BCQuality/blob/f42e4585f2c1e88b7e6aca5725e2979cc1b25ba7/microsoft/knowledge/data-modeling/owning-table-must-delete-dependents-in-ondelete.md)
+- [BRIIncidentManagement.Codeunit.al · L18–31](../../../app/src/Logic/BRIIncidentManagement.Codeunit.al#L18-L31)
+- [BRIIncidentManagement.Codeunit.al · L99–115](../../../app/src/Logic/BRIIncidentManagement.Codeunit.al#L99-L115)
+- [BRIIncidentCard.Page.al · L163–184](../../../app/src/Pages/BRIIncidentCard.Page.al#L163-L184)
+- [BRIIncidentCard.Page.al · L227–246](../../../app/src/Pages/BRIIncidentCard.Page.al#L227-L246)
+- [Artículo de referencia](https://github.com/microsoft/BCQuality/blob/f42e4585f2c1e88b7e6aca5725e2979cc1b25ba7/microsoft/knowledge/data-modeling/business-state-must-have-a-domain-owner.md)
 
 - A · Solo Carmen puede aceptar · [Prompt](prompt-A.txt) · [Copilot CLI · MP4](../../../recordings/BRI-04-A.mp4) · [VTT](../../../recordings/BRI-04-A.es.vtt)
 - B · Puede aceptar cualquier técnico autorizado del turno · [Prompt](prompt-B.txt) · [Copilot CLI · MP4](../../../recordings/BRI-04-B.mp4) · [VTT](../../../recordings/BRI-04-B.es.vtt)
 
 Abre los archivos en el orden indicado. Usa el prompt en una sesión nueva o sigue la grabación.
 
+Traza la operación desde la ficha hasta la codeunit. Comprueba si el informe atribuye a AssignIncident una validación de identidad que no aparece en su código. Después compara la política elegida con la otra variante.
+
 <details><summary>Qué ocurrió en el ensayo</summary>
+
+AssignIncident comprueba que el técnico de destino existe y está activo. El fragmento no vincula ese código con el usuario conectado. El artículo de Data Modeling usa el ejemplo de una tarea de Job Queue que puede desaparecer al terminar. Aplicamos esa idea al aviso de turno. Su eliminación no debería decidir el estado del relevo. La autorización y el control de concurrencia requieren decisiones propias.
 
 En el vídeo A, la repregunta final corrige una confusión entre reasignar hoy y aceptar en el diseño. En B, la prueba propuesta exige una sola aceptación y un comentario de asignación. Queda por implementar y comprobar el comportamiento en ambas sesiones.
 
@@ -48,24 +56,37 @@ En el vídeo A, la repregunta final corrige una confusión entre reasignar hoy y
 
 ## De la demo al ejercicio
 
-Barista permite reasignar una incidencia al instante. El nuevo requisito separa pedir un relevo de aceptarlo. Da igual si la petición se ofrece solo a Carmen o a todo el turno. En este ejercicio ella puede aceptarla siempre que siga pendiente.
+Hoy AssignIncident cambia al responsable en el acto. Soporte quiere que David siga a cargo hasta que otra persona acepte. En la variante A solo puede aceptar Carmen. En B puede hacerlo cualquier técnico autorizado del turno, incluidos Carmen y Bob.
 
-¿Basta con comprobar que Carmen es una técnica activa?
+Variante A. Bob envía el código de Carmen, que está activa. ¿Qué validación le impediría aceptar en su nombre?
 
-- A. Sí, demuestra quién ha pulsado Aceptar.
-- B. Falta comprobar que quien pulsa puede aceptar esa solicitud.
+- A. Buscar el código en BRI Support Technician y comprobar Active.
+- B. Obtener el técnico de la sesión mediante un vínculo fiable y contrastarlo con el destinatario.
 
 ## Tu ejercicio
 
-Usa un caso válido para las dos variantes. David está a cargo y Carmen está autorizada. Ella abre la petición pendiente. Antes de que pulse Aceptar, David resuelve la incidencia. La pantalla de Carmen todavía muestra la petición abierta. ¿Qué debe ocurrir al confirmar?
+Parte de una incidencia In Progress asignada a David, con un relevo pendiente que Carmen puede aceptar en ambas variantes. Para este ejercicio Soporte propone dos reglas. Solo quien está a cargo puede resolver y resolver cancela cualquier relevo pendiente. David tiene un resumen de resolución válido. Ambos abrieron la ficha antes del primer cambio. Reinicia el caso en cada ensayo.
 
-1. Separa los estados de la incidencia y del relevo. Para cada transición indica la acción, la condición y el responsable. Incluye qué pasa si nadie acepta.
-2. Compara dos órdenes. Primero se confirma la resolución y luego la aceptación. Después parte del mismo estado inicial e invierte el orden. ¿Qué datos necesita releer el servidor en cada caso?
-3. Escribe dos pruebas con el historial esperado y una pregunta para Soporte. Distingue tu política de lo que ya hace Barista.
+**¿Qué debería ocurrir con la segunda operación?**
+
+Opciones · Aceptar la operación / Rechazarla / Falta decidir una regla
+
+1. David resuelve con ResolveIncident. Carmen intenta aceptar desde la ficha antigua.<br>
+   Predicción y motivo · …
+2. Carmen acepta. Después David intenta resolver desde su ficha antigua.<br>
+   Predicción y motivo · …
+3. Carmen acepta y a continuación ella misma resuelve con un resumen válido.<br>
+   Predicción y motivo · …
+4. Nadie responde y vence el plazo de guardia. Un supervisor intenta forzar la reasignación.<br>
+   Predicción y motivo · …
+
+1. Separa estado de incidencia y estado de relevo. Dibuja las transiciones con actor, condición, responsable y rastro que queda.
+2. Invierte el orden de aceptación y resolución. Indica qué releer y cómo evitar que dos sesiones confirmen basándose en el mismo estado anterior.
+3. Escribe dos pruebas. Predice los tipos de comentario de cada una siguiendo AssignIncident, ResolveIncident y UpdateStatus. Deja una decisión abierta a Soporte.
 
 **Entrega** · Una tabla de transiciones con estado inicial, acción, condición, nuevo estado y responsable. Añade dos pruebas y una pregunta abierta.
 
-**Para profundizar** · ¿Podría alguien eludir tu regla usando la acción de reasignación que ya existe? Explica dónde aplicarías la misma política y cómo probarías las dos rutas.
+**Para profundizar** · Busca las acciones Resolve y ChangeStatus en la ficha 50913. Si solo modificas ResolveIncident, ¿qué recorrido podría dejar un relevo pendiente en una incidencia resuelta?
 
 Antes de mirar la solución, trabaja en papel o en una copia de [worksheet.md](worksheet.md).
 

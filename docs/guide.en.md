@@ -29,6 +29,18 @@ A **layer** identifies provenance. Microsoft holds guidance from its team, Commu
 
 An **article** is a Markdown file with scope metadata, a rationale and sometimes examples of good and bad practice. Check version, country and technology before applying it. If the rule describes a different page type, explain the analogy and its limits.
 
+### How to check a citation in under a minute
+
+1. Open the [Privacy article](https://github.com/microsoft/BCQuality/blob/f42e4585f2c1e88b7e6aca5725e2979cc1b25ba7/microsoft/knowledge/privacy/flowfield-flowfilter-classification-systemmetadata.md). Its metadata includes `technologies: [al]`, `bc-version: [all]` and `countries: [w1]`. It describes a general AL practice without targeting a specific localisation.
+2. Compare **Best Practice** with [the cue declaration](../app/src/DataModel/BRIIncidentCue.Table.al#L13-L19). It has `FieldClass = FlowField`. That explains why the field can omit an explicit classification.
+3. Return to David’s question. Those properties tell you nothing about which statuses count. Find `Status` in `CalcFormula` and trace `User ID Filter` separately. You now have a documented claim, a code inference and a question that requires observing the session.
+
+### When the answer is incomplete
+
+[Entry](https://github.com/microsoft/BCQuality/blob/f42e4585f2c1e88b7e6aca5725e2979cc1b25ba7/skills/entry.md) combines the goal with available inputs. If it returns `no-match`, check whether any enabled action accepts the material you supplied. Planning, for example, needs a plan. If a knowledge query runs but finds no supporting article, leave that question open. If you see `failed`, examine the failure reason before interpreting the result.
+
+The index is generated in the BCQuality installation when missing or of uncertain freshness. If PowerShell is unavailable or generation fails, discovery can use folders. Ask which paths the agent actually read in this run. An index entry is only a lead.
+
 ## Choose the input
 
 | What you have | Skill | What to look for |

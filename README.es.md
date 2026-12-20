@@ -14,14 +14,14 @@ Puedes completar el taller sin cuenta, suscripción, servidor ni sandbox. Reserv
 
 | Laboratorio | Qué muestra la demo | Qué vas a entregar |
 | --- | --- | --- |
-| [01 · Knowledge](labs/es/01-knowledge/README.md) · 15 min | De dónde sale Mis incidencias abiertas | Una predicción de cuatro filas para otro indicador y una prueba de navegación |
+| [01 · Knowledge](labs/es/01-knowledge/README.md) · 15 min | De dónde sale Mis incidencias abiertas | La comparación de tres filtros sobre cinco filas y una prueba de navegación |
 | [02 · Planning](labs/es/02-planning/README.md) · 20 min | Qué se escapa en la prueba de un borrador | Una restricción y dos pruebas para notas de incidencias distintas |
 | [03 · Review](labs/es/03-review/README.md) · 15 min | Cómo cuestionar un campo para credenciales | Un comentario de PR y una prueba de aislamiento entre empresas |
 | [04 · Feature Design](labs/es/04-feature/README.md) · 20 min | Dos formas de entregar una incidencia al cambiar de turno | Una tabla de estados y dos pruebas con una pantalla desactualizada |
 
 Si empiezas desde cero, abre la presentación y sigue las preguntas. Si ya desarrollas en AL, entra directamente en un caso y prueba la ampliación opcional. Al pulsar una marca de tiempo, el vídeo se detiene en la afirmación que debes comprobar.
 
-En cada laboratorio encontrarás una definición, el código, una grabación de Copilot CLI, un problema nuevo y una solución razonada. Contesta la pregunta de control antes de abrir la solución. Las cinco grabaciones conservan el terminal en castellano. La guía sincronizada resume las decisiones en inglés y castellano.
+En cada laboratorio encontrarás una definición, el código, una grabación de Copilot CLI, un problema nuevo y una solución razonada. Haz las predicciones y compruébalas antes de redactar tu propuesta. La web explica cada respuesta y conserva tus elecciones al cambiar de idioma. La decisión final la justificas tú. Las cinco grabaciones conservan el terminal en castellano. La guía sincronizada resume las decisiones en inglés y castellano.
 
 ## Elige cómo trabajar
 

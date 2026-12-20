@@ -29,6 +29,18 @@ Una **capa** identifica la procedencia. Microsoft contiene guías de su equipo, 
 
 Un **artículo** es un archivo Markdown con metadatos de alcance, una explicación de la regla y, cuando existen, ejemplos de buenas y malas prácticas. Comprueba la versión, el país y la tecnología antes de aplicarlo. Si una regla describe otro tipo de página, explica la analogía y sus límites.
 
+### Cómo comprobar una cita en menos de un minuto
+
+1. Abre el [artículo de Privacy](https://github.com/microsoft/BCQuality/blob/f42e4585f2c1e88b7e6aca5725e2979cc1b25ba7/microsoft/knowledge/privacy/flowfield-flowfilter-classification-systemmetadata.md). En la cabecera verás `technologies: [al]`, `bc-version: [all]` y `countries: [w1]`. La regla es general para AL. No describe una localización concreta.
+2. Lee la sección **Best Practice** y contrástala con [la declaración del indicador](../app/src/DataModel/BRIIncidentCue.Table.al#L13-L19). El campo tiene `FieldClass = FlowField`. Eso justifica que no lleve una clasificación explícita.
+3. Vuelve a la pregunta de David. Ninguna de esas propiedades dice qué estados incluye el contador. Localiza `Status` en `CalcFormula` y, por separado, sigue el valor de `User ID Filter`. Ya tienes una afirmación documentada, otra que puedes deducir del código y una tercera que requiere observar la sesión.
+
+### Cuando la respuesta queda incompleta
+
+[Entry](https://github.com/microsoft/BCQuality/blob/f42e4585f2c1e88b7e6aca5725e2979cc1b25ba7/skills/entry.md) combina el objetivo con las entradas disponibles. Si devuelve `no-match`, comprueba si alguna acción habilitada acepta ese material. Por ejemplo, Planning necesita un plan. Si una consulta sí se ejecuta y no encuentra un artículo, conserva la pregunta abierta. Si devuelve `failed`, revisa el motivo del fallo antes de interpretar el resultado.
+
+El índice se genera en la instalación de BCQuality cuando falta o no se puede confirmar su vigencia. Si PowerShell no está disponible o la generación falla, la búsqueda puede recorrer las carpetas. Pide las rutas que el agente leyó en esta sesión. Un nombre en el índice es solo una pista.
+
 ## Qué le darías al agente
 
 | Lo que tienes | Skill | Lo que puedes exigir |

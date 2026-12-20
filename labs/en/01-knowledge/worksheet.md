@@ -1,10 +1,10 @@
 # BRI-01 · What does “My Open Incidents” count?
 
-The demo traced My Open Incidents. We read the formula to identify qualifying records. The Privacy article answered a different question about calculated field classification. Apply that distinction to a second cue.
+Switch to Unassigned Incidents. Support wants to see work still waiting for a technician. A proposed fix could show the expected count and still hide an urgent incident.
 
-Apply the same reasoning to Unassigned Incidents. Support wants unassigned incidents in New, In Progress, Pending Customer or Pending Internal. Work only with these four fictional records.
+Support wants unassigned rows in New, In Progress, Pending Customer or Pending Internal. Use only these five rows with no other filters. Write down the IDs Support expects before comparing the current formula with two proposals.
 
-Four justified predictions, two totals and one proposed drill-down test.
+Submit the expected IDs, your selection rule and a drill-down test.
 
 | ID | Status | Assigned To |
 | --- | --- | --- |
@@ -12,20 +12,36 @@ Four justified predictions, two totals and one proposed drill-down test.
 | U2 | Pending Internal | Blank |
 | U3 | New | T01 |
 | U4 | Closed | Blank |
+| U5 | Resolved | Blank |
 
-## 1. Add two columns per ID. Apply the Support requirement before reading AL. Then apply both formula conditions.
+Reference material · [BRI-01](README.md)
+
+[BRIIncidentCue.Table.al · L20–26](../../../app/src/DataModel/BRIIncidentCue.Table.al#L20-L26)
+
+**Which rows would the cue count?**
+
+Choices · U1 / U1, U2 / U1, U3 / U1, U2, U5
+
+1. Current Unassigned Incidents formula, lines 24 and 25.<br>
+   Prediction and reason · …
+2. Proposal A. Keep only the New status condition.<br>
+   Prediction and reason · …
+3. Proposal B. Require a blank technician and reuse the status condition from My Open Incidents.<br>
+   Prediction and reason · …
+
+## 1. Identify the row missing from the current formula and explain why. Find the change that gives the right count with the wrong IDs.
 
 …
 
-## 2. Predict both totals and cite the line behind each mismatch.
+## 2. Write one condition for Assigned To and another for Status that satisfy the requirement.
 
 …
 
-## 3. The cue displays a number. Predict which IDs should appear when it opens and describe how to compare the list with your predicted rows.
+## 3. Design a drill-down check. What would you compare if the list showed the expected count?
 
 …
 
-Optional challenge · Two users get equal counts. Can you construct two different sets of IDs that show why the matching totals alone cannot prove the filter is missing?
+Optional challenge · On these five rows, what differs between allowing the four agreed statuses and excluding Closed, Cancelled and Resolved? What if On Hold is added tomorrow?
 
 ## Source, line and limits
 

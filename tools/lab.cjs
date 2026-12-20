@@ -13,7 +13,12 @@ const read = (f) => fs.readFileSync(f, 'utf8').trim();
 if (mode === 'worksheet') {
   fs.mkdirSync('answers', { recursive: true });
   const out = 'answers/BRI-' + code + '-' + lang + '.md';
-  if (!fs.existsSync(out)) fs.copyFileSync(dir + 'worksheet.md', out, fs.constants.COPYFILE_EXCL);
+  if (!fs.existsSync(out)) {
+    const worksheet = read(dir + 'worksheet.md')
+      .replace('](README.md)', '](../' + dir + 'README.md)')
+      .replaceAll('](../../../app/', '](../app/');
+    fs.writeFileSync(out, worksheet + '\n', { flag: 'wx' });
+  }
   console.log(out);
 } else if (mode === 'demo') {
   if (code === '02') console.log(read(dir + 'plan.md') + '\n');

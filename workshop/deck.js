@@ -14,6 +14,7 @@ function talk() {
     .join('');
   const direct = k ? `<a href="${url(k, 0)}">${t('Laboratorio', 'Lab')} ${lab.id}</a>` : '';
   let ref = '';
+  if(page===4) ref=ext(root+'skills/entry.md', t('Cómo selecciona Entry', 'How Entry routes tasks'));
   if (page === 6) ref = ext(labs[0].article, t('Leer el artículo de Privacy', 'Read the Privacy article'));
   if (page === 7)
     ref = ext(
@@ -29,14 +30,14 @@ function talk() {
  ${
    example
      ? `<div class="row"><button id="play" class="primary">${t('Ver demo', 'Watch demo')}${k === 4 ? (variant ? t(' abierta', ' · open') : t(' dirigida', ' · directed')) : ''}</button><a href="${url(k, 2)}">${t('Hacer el ejercicio', 'Try the exercise')} →</a></div>`
-     : `<details class="reveal"><summary>${end ? t('Probar con mi código', 'Try with my code') : k ? t('Ver el caso de Barista', 'Show the Barista case') : t('Ver el razonamiento', 'Show the reasoning')}</summary><p>${answer}</p></details>${ref}`
+     : `<details class="reveal"><summary>${end ? t('Probar con mi código', 'Try with my code') : k ? t('Cómo leer el resultado', 'How to read the result') : t('Ver el razonamiento', 'Show the reasoning')}</summary><p>${answer}</p></details>${ref}`
  }
  </div>
- <div class="visual">${example ? examplePanel(k) : `<img class="horizon" alt="" src="workshop/art/${k || 1}.webp"><ol class="route ${[3, 5, 8, 17].includes(page) ? 'list' : ''}">${steps.map((s, j) => `<li>${page === 8 ? `<a href="${sessionURL(caseSlide(j + 1) - 1)}">${s}</a>` : esc(s)}</li>`).join('')}</ol>`}</div>
+ <div class="visual">${example ? examplePanel(k) : `<img class="horizon" alt="" src="workshop/art/${k || 1}.webp"><ol class="route ${[2, 3, 5, 6, 8, 17].includes(page) ? 'list' : ''}">${steps.map((s, j) => `<li>${page === 8 ? `<a href="${sessionURL(caseSlide(j + 1) - 1)}">${s}</a>` : esc(s)}</li>`).join('')}</ol>`}</div>
  </div>
  ${example ? challenge(lab[lang]) : ''}
  <div class="rail bottom"><a href="${page === 1 ? url() : sessionURL(page - 1)}">← ${page === 1 ? t('Inicio', 'Home') : t('Anterior', 'Previous')}</a>${direct}
- <a class="btn ${example ? '' : 'primary'}" href="${end ? labIndex() : sessionURL(page + 1)}">${end ? t('Elegir ejercicio', 'Choose an exercise') : example ? slides[page][0] : k ? t('Ver Barista', 'Barista demo') : t('Siguiente', 'Next')} →</a></div>
+ <a class="btn ${example ? '' : 'primary'}" href="${end ? labIndex() : sessionURL(page + 1)}">${end ? t('Elegir ejercicio', 'Choose an exercise') : example ? (skillNames[k] || slides[page][0]) : k ? t('Ver Barista', 'Barista demo') : t('Siguiente', 'Next')} →</a></div>
  </section>`;
 }
 function challenge(l) {

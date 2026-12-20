@@ -24,6 +24,93 @@ console.log(run('tools/build.cjs', '--check'));
 const { labs } = require('../workshop/content.cjs'),
   cues = require('../workshop/cues.cjs');
 assert.equal(labs.length, 4);
+// Check the workshop predictions against the stated fixtures, independently
+// of the UI. These are models for discussion, not Business Central tests.
+const management = read('app/src/Logic/BRIIncidentManagement.Codeunit.al');
+const card = read('app/src/Pages/BRIIncidentCard.Page.al');
+const cue = read('app/src/DataModel/BRIIncidentCue.Table.al');
+assert.match(cue, /"Unassigned Incidents"[^]*?"Assigned To" = const\(''\),\s+Status = const\(New\)/);
+assert.match(cue, /Status = filter\(<> Closed & <> Cancelled\)/);
+assert.match(
+  management,
+  /SetRange\("Incident No\.", IncidentNo\);\s+if BRIComment.FindLast\(\) then\s+exit\(BRIComment."Line No." \+ 10000\)/,
+);
+assert.match(
+  management,
+  /procedure ResolveIncident[^]*?UpdateStatus\(Incident, [^\n]*::Resolved\);[^]*?::Resolution, ResolutionSummary\)/,
+);
+assert.match(management, /procedure UpdateStatus[^]*?::"Status Change"/);
+assert.match(
+  card,
+  /action\(ChangeStatus\)[^]*?::Resolved;[^]*?BRIIncidentMgt.UpdateStatus\(Rec, NewStatus\)/,
+);
+assert.match(card, /action\(Resolve\)[^]*?BRIIncidentMgt.ResolveIncident/);
+for (const lab of labs) {
+  const keys = [];
+  for (const lang of ['es', 'en']) {
+    const {
+      practice: { title, labels, rows },
+      protocol,
+      follow,
+    } = lab[lang];
+    assert(title && protocol && follow && labels.length >= 3);
+    assert.equal(new Set(labels).size, labels.length);
+    for (const [scenario, correct, why] of rows)
+      assert(scenario && Number.isInteger(correct) && labels[correct] && why.length > 35);
+    keys.push(rows.map((row) => row[1]));
+  }
+  assert.deepEqual(...keys);
+}
+for (const lang of ['en', 'es']) {
+  const [knowledge, planning, review, design] = labs.map((l) => l[lang]);
+  const answers = (l) => l.practice.rows.map(([, j]) => l.practice.labels[j]);
+  const ids = (fn) =>
+    knowledge.fixture
+      .slice(1)
+      .filter(([, state, code]) => fn(state, code === knowledge.fixture[1][2]))
+      .map(([id]) => id)
+      .join(', ');
+  assert.deepEqual(answers(knowledge), [
+    ids((state, free) => free && state === 'New'),
+    ids((state) => state === 'New'),
+    ids((state, free) => free && !['Closed', 'Cancelled'].includes(state)),
+  ]);
+  const expected = ids(
+    (state, free) => free && ['New', 'Pending Internal', 'Pending Customer', 'In Progress'].includes(state),
+  );
+  assert.equal(expected, 'U1, U2');
+  assert.notEqual(expected, answers(knowledge)[1]);
+  assert.equal(expected.split(',').length, answers(knowledge)[1].split(',').length);
+  assert.deepEqual(
+    planning.fixture.slice(1).map((r) => r.slice(0, 2)),
+    [
+      ['I1', '10000'],
+      ['I2', '10000'],
+    ],
+  );
+  assert.deepEqual(
+    planning.practice.rows.map((r) => r[1]),
+    [2, 1, 0],
+  );
+  assert.deepEqual(
+    review.practice.rows.map(([prompt]) => prompt.match(/CompanyAndUser|Company|Module/)[0]),
+    ['CompanyAndUser', 'Module', 'Company'],
+  );
+  assert.deepEqual(
+    review.practice.rows.map((r) => r[1]),
+    [2, 1, 0],
+  );
+  assert.deepEqual(
+    design.practice.rows.map((r) => r[1]),
+    [1, 1, 0, 2],
+  );
+  assert(!run('tools/lab.cjs', lang, '01').includes('app/'));
+  assert(run('tools/lab.cjs', lang, '02').includes('development-plan'));
+  assert(run('tools/lab.cjs', lang, '03').includes('pr-diff'));
+  for (const branch of ['04-A', '04-B'])
+    assert(run('tools/lab.cjs', lang, branch).includes('feature-request'));
+}
+console.log('OK · Barista source anchors and bilingual practice cases');
 for (const f of [
   'workshop/workshop.js',
   'workshop/data.js',

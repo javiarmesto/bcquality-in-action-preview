@@ -1,17 +1,3 @@
 /bcquality:al-knowledge
 
-Work in English, read only. Use only the listed files and BCQuality sources. Do not read workshop solutions, lesson files or recordings. Do not edit, publish, contact external services or run tests. Cite only sources you read. State what is unverified. If the skill is missing, stop and say so.
-
-Files
-- labs/en/01-knowledge/ticket.md
-- app/src/DataModel/BRIIncidentCue.Table.al
-- app/src/Pages/BRIIncidentActivities.Page.al
-- app/src/DataModel/BRIIncidentStatus.Enum.al
-- app/src/DataModel/BRIIncident.Table.al
-- app/src/DataModel/BRISupportTechnician.Table.al
-- app/src/Pages/BRIIncidentList.Page.al
-- app/src/Logic/BRIIncidentManagement.Codeunit.al
-
-Read the ticket and trace My Open Incidents from the formula to OnOpenPage. Which states qualify? Who sets User ID Filter? Look up the classification of FlowField and FlowFilter. Explain what the article establishes and what you inferred from AL. Propose a check with two users.
-
-If using ALDC, identify the role and the instructions you read. Separate the BCQuality report from your judgement. Only attribute delegation if the session records it.
+In AL for Business Central 29, should I explicitly declare DataClassification on a Count FlowField and the FlowFilter it uses? What does that rule imply for the classification of the underlying stored fields?

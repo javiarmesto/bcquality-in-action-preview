@@ -1,10 +1,10 @@
 # BRI-01 · ¿Qué cuenta «Mis incidencias abiertas»?
 
-La demo investigaba «Mis incidencias abiertas». Para averiguar qué registros entran leímos la fórmula. El artículo de Privacy respondía a otra pregunta, cómo se clasifican los campos calculados. Ahora vas a aplicar esa distinción a un segundo contador.
+Cambia de indicador. En «Incidencias sin asignar», Soporte quiere saber qué trabajo sigue esperando técnico. Una corrección puede dar la cifra esperada y seguir ocultando una incidencia urgente.
 
-Aplica la misma lectura a Unassigned Incidents. Para Soporte deben contar las incidencias sin técnico en New, In Progress, Pending Customer o Pending Internal. Trabaja solo con las cuatro filas de abajo. Cada una tiene un identificador ficticio.
+Soporte pide contar las filas sin técnico en New, In Progress, Pending Customer o Pending Internal. Usa solo estas cinco filas y ningún filtro adicional. Primero anota los IDs que espera Soporte. Después contrasta la fórmula actual y dos propuestas.
 
-Cuatro predicciones justificadas, dos totales y una prueba de navegación pendiente.
+Entrega los IDs esperados, tu regla de selección y una prueba de navegación.
 
 | ID | Estado | Assigned To |
 | --- | --- | --- |
@@ -12,20 +12,36 @@ Cuatro predicciones justificadas, dos totales y una prueba de navegación pendie
 | U2 | Pending Internal | Vacío |
 | U3 | New | T01 |
 | U4 | Closed | Vacío |
+| U5 | Resolved | Vacío |
 
-## 1. Anota dos columnas por ID. Primero aplica el requisito de Soporte sin mirar AL. Luego aplica las dos condiciones de la fórmula.
+Material para consultar · [BRI-01](README.md)
+
+[BRIIncidentCue.Table.al · L20–26](../../../app/src/DataModel/BRIIncidentCue.Table.al#L20-L26)
+
+**¿Qué filas entrarían en el contador?**
+
+Opciones · U1 / U1, U2 / U1, U3 / U1, U2, U5
+
+1. Fórmula actual de Unassigned Incidents, líneas 24 y 25.<br>
+   Predicción y motivo · …
+2. Propuesta A. Conservar solo la condición de estado New.<br>
+   Predicción y motivo · …
+3. Propuesta B. Exigir técnico vacío y copiar la condición de estado de My Open Incidents.<br>
+   Predicción y motivo · …
+
+## 1. Explica qué fila falta en la fórmula actual y por qué. Identifica el cambio que da la cifra correcta con los IDs equivocados.
 
 …
 
-## 2. Predice el total de cada columna y cita la línea que explica cada desacuerdo.
+## 2. Escribe una condición para Assigned To y otra para Status que cumplan el requisito.
 
 …
 
-## 3. El contador solo muestra una cifra. Predice qué IDs deberían aparecer al pulsarlo y cómo compararías esa lista con las filas que calculaste.
+## 3. Diseña la comprobación al pulsar el indicador. ¿Qué compararías si la lista muestra la cifra esperada?
 
 …
 
-Ampliación opcional · Dos usuarios obtienen el mismo total. ¿Cómo demostrarías con dos conjuntos de IDs diferentes que esa coincidencia no basta para deducir que falta el filtro?
+Ampliación opcional · En estas cinco filas, ¿qué diferencia hay entre admitir únicamente los cuatro estados acordados y excluir Closed, Cancelled y Resolved? ¿Y si mañana se añade On Hold?
 
 ## Fuente, línea y límites
 

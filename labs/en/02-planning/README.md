@@ -1,22 +1,22 @@
 [Workshop](../../../README.md) · [Castellano](../../es/02-planning/README.md)
 
-# BRI-02 · Would you approve this plan?
+# BRI-02 · Would you approve the Add Comment plan?
 
-How would you spot a flaw in a dialog before anyone builds it?
+The developer included a functional test in the plan. What would you need before signing off on the work?
 
 ## Challenge a plan
 
 [al-plan-guidance](https://github.com/microsoft/BCQuality/blob/f42e4585f2c1e88b7e6aca5725e2979cc1b25ba7/skills/al-plan-guidance/SKILL.md) · 20 min · Testing
 
-al-plan-guidance reviews a written plan before development. It is a preview in this workshop. Match each requirement to an observable check. A constraint describes what must hold. A test describes how to detect a violation.
+al-plan-guidance examines an existing development plan. It reads the full proposal, looks for applicable practices and flags risks or missing checks. The workshop version is in preview. You decide what to change in the plan.
 
 **Existing plan → Requirement and guidance → Constraint and test**
 
+Supply the full development-plan. The app folder helps distinguish existing behaviour from the proposal. Look for a constraint in the report that you can turn into a test. When a rule covers automated tests and the plan proposes a manual one, explain which principle carries over.
+
 ## Guided demo
 
-In Barista, Add Comment just shows a message. The plan would let a technician enter a note, save it with OK or discard it with Cancel. Step 4 is the entire functional test proposed for this change.
-
-The Testing article recommends checking the outcome of an action. The ticket defines the outcome that matters. SubPageLink filters visible notes. AddComment receives the incident to write to. A correctly filtered pane cannot guarantee a correctly targeted write.
+On the Barista card, Add Comment displays a message. A technician wants to write a note during a call and discard it if needed. The plan describes saving with OK. The ticket also requires a way to cancel. Read step 4, the only planned functional test.
 
 **Before watching** · Watch for two separate questions. What does the card already do? What behaviour did the author forget to test?
 
@@ -31,13 +31,18 @@ The Testing article recommends checking the outcome of an action. The ticket def
 - [BRIIncidentComment.Table.al · L43–43](../../../app/src/DataModel/BRIIncidentComment.Table.al#L43-L43)
 - [BRIIncidentManagement.Codeunit.al · L85–97](../../../app/src/Logic/BRIIncidentManagement.Codeunit.al#L85-L97)
 - [BRIIncidentComment.Table.al · L46–50](../../../app/src/DataModel/BRIIncidentComment.Table.al#L46-L50)
+- [BRIIncidentManagement.Codeunit.al · L75–83](../../../app/src/Logic/BRIIncidentManagement.Codeunit.al#L75-L83)
 - [Reference article](https://github.com/microsoft/BCQuality/blob/f42e4585f2c1e88b7e6aca5725e2979cc1b25ba7/microsoft/knowledge/testing/ui-handlers-in-tests.md)
 
 - [Prompt](prompt.txt) · [Copilot CLI · MP4](../../../recordings/BRI-02.mp4) · [VTT](../../../recordings/BRI-02.en.vtt)
 
 Inspect the files in order. Use the prompt in a fresh session or follow the Spanish recording with the English cues.
 
+Read step 4 again. Find an implementation that would pass the test while violating the ticket. If using ALDC, check the trace for the instructions the architect read before assessing the report.
+
 <details><summary>What happened in the recorded run</summary>
+
+The Testing article covers automated tests. A handler simulates a UI interaction. Its execution shows that the interaction took place. To learn whether the action saved a note, inspect the history. We apply that principle to the manual test here. The ticket defines what Cancel should do.
 
 The agent finds the existing link and flags the missing Cancel test. It reports partial coverage, having read only part of the architect instructions. The dialog is still a proposal. Saving on Cancel is a possible defect this test would miss.
 
@@ -45,21 +50,32 @@ The agent finds the existing link and flags the missing Cancel test. It reports 
 
 ## From demo to exercise
 
-The plan checks that a confirmed note is visible. There are two paths in AL. SubPageLink connects the comments pane to the card. AddComment receives the record for the write. Investigate what might fail even with a correctly configured pane.
+Step 4 of the Add Comment plan checks that a confirmed note is visible. There are two paths in AL. SubPageLink connects the comments pane to the card. AddComment receives the record for the write. Investigate what might fail even with a correctly configured pane.
 
-What does SubPageLink control on the card?
+You reopen the card and see the new note. What would distinguish a display issue from a write to the wrong record?
 
-- A. Which comments appear when the incident opens.
-- B. Which incident will always receive a new note.
+- A. Compare stored rows by key with the rows shown in the pane.
+- B. Refresh the card and check for a duplicate note.
 
 ## Your exercise
 
-The same customer has two incidents. Enter “A seal is missing” in I1. The history of I2 must stay intact. Start each test from these fictional rows. Both have type User and the times refer to the same date.
+At 10:00 Ana enters “A seal is missing” on I1. I2 belongs to the same customer. OK must append a single User note to I1. Cancel must leave both histories unchanged. Reset to these two User notes from the same day for each trial, with no other sessions active.
 
 | Incident | Line | Original note | Author | Time |
 | --- | --- | --- | --- | --- |
 | I1 | 10000 | Call | Ana | 09:00 |
 | I2 | 10000 | Inspection | Luis | 09:05 |
+
+**What does each hypothetical result establish?**
+
+Choices · Meets the requirement / Violates it / Insufficient evidence
+
+1. OK. The new text appears on I1 and there are three rows in total. That is all you know.<br>
+   Prediction and reason · …
+2. Cancel. Both keys and texts are unchanged. The time on I1 is now 10:00.<br>
+   Prediction and reason · …
+3. OK. Both rows are intact. The only addition is (I1, 20000), type User, requested text, Ana, 10:00. Each reopened card shows its own rows.<br>
+   Prediction and reason · …
 
 1. Identify each row by Incident No. and Line No. Why can both rows have the same line number?
 2. Imagine a defect that leaves three rows in total after confirmation but writes the new note to the wrong incident.
@@ -67,7 +83,7 @@ The same customer has two incidents. Enter “A seal is missing” in I1. The hi
 
 **Deliverable** · One constraint and two Given / When / Then tests. Leave the dialog unimplemented.
 
-**Go further** · Deleting an old note and inserting a new one on Cancel preserves the total. Which comparison would detect that even if the line number were reused?
+**Go further** · Two sessions add notes to I1. Both read 10000 as the last line before inserting. What could a final count miss? How would you test for a collision without assuming one occurred?
 
 Before opening the solution, work on paper or copy [worksheet.md](worksheet.md).
 

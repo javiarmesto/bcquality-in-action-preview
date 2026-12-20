@@ -1,13 +1,13 @@
 /bcquality:al-feature-design
 
-Trabaja en castellano y en solo lectura. Limítate a los archivos indicados y las fuentes de BCQuality. No abras las soluciones, las guías docentes ni las grabaciones. No edites, publiques, contactes con servicios externos ni ejecutes pruebas. Cita solo fuentes consultadas. Declara qué queda pendiente. Si falta la skill, detente e indícalo.
+Para este diseño usa solo esta variante. B · Puede aceptar cualquier técnico autorizado del turno. Usa el ticket completo como feature-request y app/ como repositorio AL. Diseña el relevo para la variante elegida. Traza cómo cambia hoy la asignación y qué tendría que ocurrir con la solicitud, la persona responsable y el historial en dos sesiones. Expón decisiones abiertas, objetos, pruebas y límites de las fuentes. No implementes la mejora.
 
 Archivos
 - labs/es/04-feature/ticket.md
+- app/app.json
 - app/src/Logic/BRIIncidentManagement.Codeunit.al
 - app/src/DataModel/BRISupportTechnician.Table.al
 - app/src/DataModel/BRIIncident.Table.al
+- app/src/Pages/BRIIncidentCard.Page.al
 
-Para este diseño usa solo esta variante. B · Puede aceptar cualquier técnico autorizado del turno. Usa el ticket como requisito y lee AssignIncident y BRI Support Technician. Separa el comportamiento actual del propuesto. Describe la identidad de quien acepta, la transición de estado, el historial y una prueba con dos sesiones. Señala las decisiones del equipo y las fuentes. No escribas la implementación ni generes archivos.
-
-Si estás usando ALDC, indica el rol y qué instrucciones has leído. Separa el informe de BCQuality de tu valoración. Atribuye delegaciones solo si constan en la sesión.
+Trabaja en castellano. Mantén el taller en solo lectura. Usa las fuentes indicadas y el plugin instalado. No consultes soluciones ni ejecutes pruebas. El índice y los informes temporales de la skill se gestionan fuera del taller. Respeta el formato de salida de la skill. Si no está disponible, indícalo y detente.

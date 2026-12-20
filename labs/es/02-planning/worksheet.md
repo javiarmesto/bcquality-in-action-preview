@@ -1,8 +1,8 @@
-# BRI-02 · ¿Aprobarías este plan?
+# BRI-02 · ¿Aprobarías el plan de Add Comment?
 
-El paso 4 pide ver la nota después de confirmar. En AL hay dos recorridos distintos. SubPageLink relaciona el panel de comentarios con la ficha. AddComment recibe el registro en el que guardar la nota. Investiga qué puede fallar aunque el panel esté bien configurado.
+En el plan de Add Comment, el paso 4 pide ver la nota después de aceptar. En AL hay dos recorridos distintos. SubPageLink relaciona el panel de comentarios con la ficha. AddComment recibe el registro en el que guardar la nota. Investiga qué puede fallar aunque el panel esté bien configurado.
 
-Ahora hay dos incidencias del mismo cliente. Escribe «Falta una junta» en I1. El historial de I2 debe permanecer intacto. Empieza cada prueba con las dos filas ficticias de la tabla. Las dos son de tipo User y las horas corresponden al mismo día.
+Ana escribe «Falta una junta» en I1 a las 10:00. I2 es otra incidencia del mismo cliente. Al aceptar se debe añadir una sola nota de tipo User a I1. Al cancelar, ambas deben quedar intactas. En cada ensayo parte de estas dos notas de tipo User del mismo día, sin otras sesiones activas.
 
 Una restricción y dos pruebas en formato Dado / Cuando / Entonces. No implementes el diálogo.
 
@@ -10,6 +10,19 @@ Una restricción y dos pruebas en formato Dado / Cuando / Entonces. No implement
 | --- | --- | --- | --- | --- |
 | I1 | 10000 | Llamada | Ana | 09:00 |
 | I2 | 10000 | Revisión | Luis | 09:05 |
+
+Material para consultar · [BRI-02](README.md)
+
+**¿Qué prueba cada resultado hipotético?**
+
+Opciones · Cumple lo pedido / Incumple el requisito / Faltan datos
+
+1. Aceptar. Ves el texto nuevo en I1 y hay tres filas en total. Solo dispones de esa información.<br>
+   Predicción y motivo · …
+2. Cancelar. Se conservan las dos claves y los textos. La hora de I1 ahora es 10:00.<br>
+   Predicción y motivo · …
+3. Aceptar. Siguen intactas ambas filas. Solo se añade (I1, 20000), tipo User, texto solicitado, Ana, 10:00. Al reabrir, cada ficha muestra sus filas.<br>
+   Predicción y motivo · …
 
 ## 1. Identifica cada fila mediante Incident No. y Line No. ¿Por qué pueden repetir el número de línea?
 
@@ -19,11 +32,11 @@ Una restricción y dos pruebas en formato Dado / Cuando / Entonces. No implement
 
 …
 
-## 3. Añade un paso 5 al plan. Comprueba Confirmar y Cancelar por separado. Tras reabrir ambas fichas, ¿qué claves, tipos, textos, fechas y autores compararías?
+## 3. Añade un paso 5 al plan. Comprueba Aceptar y Cancelar por separado. Tras reabrir ambas fichas, ¿qué claves, tipos, textos, fechas y autores compararías?
 
 …
 
-Ampliación opcional · Si al cancelar se borra una nota antigua y se inserta otra, el total no cambia. ¿Qué comparación de claves y valores lo detecta aunque se reutilice el número de línea?
+Ampliación opcional · Dos sesiones añaden una nota a I1. Ambas leen 10000 como última línea antes de insertar. ¿Qué pasaría si solo comprobaras el número final de filas? ¿Cómo probarías la colisión sin darla por demostrada?
 
 ## Fuente, línea y límites
 

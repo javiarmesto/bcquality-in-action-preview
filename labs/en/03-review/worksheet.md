@@ -1,24 +1,43 @@
 # BRI-03 · Would you block this five-line PR?
 
-The first review questioned storing the key in an ordinary field. The agent then corrected a claim about the table. Respond to the author’s alternative without repeating that assumption.
+This PR proposes storing a provider API key in a Text[250] field. The author suggests hiding the page control and retaining CustomerContent. The agent challenges the storage choice and claims that the table shares rows across companies. The BC 29 symbols contradict the latter claim.
 
-The author offers to hide the page control, keep CustomerContent and let a background job read the key. Respond as the reviewer. The diff proposes a sales setup field. The provider has yet to confirm whether companies share an account.
+New information for this exercise. A and B rotate keys independently. Ana configures A only. The job queue runs as Luis and must read its own company’s configuration. Compare three IsolatedStorage designs within one module using the same logical key and a dummy value. Both users can run the test. Start with empty storage for each design.
 
-A PR comment of up to 100 words with a decision, line, source, alternative and open question. Add the test separately.
+Write a PR comment of up to 100 words with your decision, location, rule and alternative. Add the test separately.
 
-## 1. The first added line would be line 11 of the proposed file. Explain what each measure protects and what risk remains.
+| DataScope | Partition within the module |
+| --- | --- |
+| Company | Company |
+| CompanyAndUser | Company and user |
+| Module | Neither company nor user |
+
+Reference material · [BRI-03](README.md)
+
+**Where would Luis find the value Ana stored in A?**
+
+Choices · Only in A / In both A and B / In neither
+
+1. Write and read with CompanyAndUser.<br>
+   Prediction and reason · …
+2. Write and read with Module.<br>
+   Prediction and reason · …
+3. Write and read with Company.<br>
+   Prediction and reason · …
+
+## 1. Locate the field on proposed line 11. Respond to the suggestion to hide the control and keep CustomerContent.
 
 …
 
-## 2. Compare separate accounts with a shared account across two companies. What would you ask about rotation before choosing storage scope?
+## 2. Choose a scope under the new requirements. Explain how each alternative would fail. Distinguish storage scope from permission to rotate the key.
 
 …
 
-## 3. Design a background test with two companies and fictional values. Include a missing value in one company. Never print values or contact the provider.
+## 3. Design a test without printing values or contacting the provider. Start with B unconfigured. Then configure B, rotate A and check both background reads.
 
 …
 
-Optional challenge · An administrator rotates the key. A job runs under a different identity. What breaks if storage belongs only to the user who entered it?
+Optional challenge · The provider offers one shared account for A and B. Company C joins tomorrow without a contract. What test would challenge a convenient choice of Module?
 
 ## Source, line and limits
 

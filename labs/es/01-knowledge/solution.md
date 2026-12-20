@@ -2,24 +2,31 @@
 
 ## Una solución posible
 
+**¿Qué filas entrarían en el contador?**
+
+1. **U1**. U2 y U5 están libres, pero el estado exigido es New. U3 tiene técnico.
+2. **U1, U3**. Al eliminar la condición sobre Assigned To entra U3. El total coincide con el de Soporte por casualidad.
+3. **U1, U2, U5**. La exclusión de Closed y Cancelled deja pasar U5. Soporte ya no considera pendiente una incidencia Resolved.
+
 | ID | Soporte | AL | Motivo |
 | --- | --- | --- | --- |
 | U1 | Sí | Sí | New sin técnico |
 | U2 | Sí | No | Pending Internal no es New |
 | U3 | No | No | T01 asignado |
 | U4 | No | No | Closed |
+| U5 | No | No | Resolved |
 
-Soporte espera U1 y U2 (2). La fórmula predice solo U1 (1). En BRIIncidentCue.Table.al, L24 exige Assigned To vacío y L25 limita el estado a New. U2 falla por estado, U3 por técnico y U4 por estado. La guía de Privacy no decide qué estados debería incluir Soporte.
+Soporte espera U1 y U2 (2). La fórmula predice solo U1 (1). En BRIIncidentCue.Table.al, L24 exige Assigned To vacío y L25 limita el estado a New. U2 falla por estado, U3 por técnico y tanto U4 como U5 por estado. La guía de Privacy no decide qué estados debería incluir Soporte.
 
-Con las cuatro filas aisladas, abriría el indicador y anotaría la cifra, los filtros y los IDs de la lista. Compararía la lista primero con {U1} y luego con {U1, U2}. DrillDownPageId identifica la página de destino. Falta comprobar sus filtros al abrirla.
+Exigiría Assigned To vacío y uno de los cuatro estados acordados. Con las cinco filas aisladas, abriría el indicador y compararía sus filtros y los IDs de la lista con {U1, U2}. La propuesta A devuelve {U1, U3}. Ambas cifras son 2. DrillDownPageId identifica la página, pero hay que comprobar los filtros que recibe.
 
 ## Para profundizar
 
-Dos usuarios obtienen el mismo total. ¿Cómo demostrarías con dos conjuntos de IDs diferentes que esa coincidencia no basta para deducir que falta el filtro?
+En estas cinco filas, ¿qué diferencia hay entre admitir únicamente los cuatro estados acordados y excluir Closed, Cancelled y Resolved? ¿Y si mañana se añade On Hold?
 
-Dos listas con {U1, U2} y {U3, U4} tienen el mismo total. Las cifras no demuestran que los filtros sean iguales. Registra el código de técnico esperado para cada usuario y compara las filas devueltas con esa predicción.
+Ambas condiciones dan el mismo resultado hoy. La lista de exclusión admitiría On Hold automáticamente. Añade U6 sin técnico con ese estado hipotético y acuerda con Soporte si debe contar antes de cambiar la regla.
 
-Respuesta a la pregunta de control · **B**. El nombre de un campo no lo rellena. Assigned To guarda un código de técnico. Compara los identificadores, además de las cifras, en dos sesiones.
+Respuesta a la pregunta de control · **B**. Dos conjuntos diferentes pueden tener el mismo tamaño. Usa dos técnicos con incidencias conocidas y distintas. Comprueba también los filtros de la lista al abrir el indicador.
 
 Evidencia · [BRIIncidentCue.Table.al · L20–26](../../../app/src/DataModel/BRIIncidentCue.Table.al#L20-L26) · [Privacy](https://github.com/microsoft/BCQuality/blob/f42e4585f2c1e88b7e6aca5725e2979cc1b25ba7/microsoft/knowledge/privacy/flowfield-flowfilter-classification-systemmetadata.md)
 

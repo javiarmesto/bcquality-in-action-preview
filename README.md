@@ -14,12 +14,12 @@ No account, paid assistant, server or sandbox is needed for the exercises. Budge
 
 | Lab | What the demo shows | What you will produce |
 | --- | --- | --- |
-| [01 · Knowledge](labs/en/01-knowledge/README.md) · 15 min | Trace the My Open Incidents cue | A four-row prediction for a different cue and a drill-down check |
+| [01 · Knowledge](labs/en/01-knowledge/README.md) · 15 min | Trace the My Open Incidents cue | A comparison of three filters on five rows and a drill-down test |
 | [02 · Planning](labs/en/02-planning/README.md) · 20 min | Find a gap in a draft acceptance test | A constraint and two tests for comments on different incidents |
 | [03 · Review](labs/en/03-review/README.md) · 15 min | Challenge a proposed credential field | A PR comment and a company isolation test |
 | [04 · Feature Design](labs/en/04-feature/README.md) · 20 min | Compare two handover policies | A state table and two tests for a stale screen |
 
-Each lab goes from a rule to the source files, a recorded Copilot CLI run, a new problem and a worked solution. Try the checkpoint before reading the debrief. The five recordings retain their Spanish terminal output. The reader offers timed English and Spanish explanations. These cues summarise key steps. They are not verbatim translations.
+Each lab goes from a rule to the source files, a recorded Copilot CLI run, a new problem and a worked solution. Check your predictions before writing your proposal. The site explains each answer and retains your choices when you switch languages. You make the final case for your decision. The five recordings retain their Spanish terminal output. The reader offers timed English and Spanish explanations. These cues summarise key steps. They are not verbatim translations.
 
 New to BCQuality? Start with the presentation. Experienced AL developers can jump to a case and try its optional challenge. Select a timestamp to pause the video on a claim you can check.
 

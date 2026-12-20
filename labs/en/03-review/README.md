@@ -2,23 +2,21 @@
 
 # BRI-03 · Would you block this five-line PR?
 
-Which parts of a review would you defend in front of the pull request author?
+The assistant wants to block a proposed change. How would you judge the finding?
 
 ## Review code
 
 [al-code-review](https://github.com/microsoft/BCQuality/blob/f42e4585f2c1e88b7e6aca5725e2979cc1b25ba7/skills/al-code-review/SKILL.md) · 15 min · Security
 
-A pull request (PR) proposes a change. Its diff shows which lines would change. al-code-review checks those lines against relevant practices. Ask for the location, rule, risk and an alternative. Verify each claim about the environment separately.
+al-code-review checks an AL change against relevant practices. A pull request (PR) proposes merging code. Its diff shows which lines were added or removed. To defend a finding, identify the line, explain its effect and verify the cited rule.
 
-**PR diff → Security rule → Verifiable review comment**
+**PR diff → Line and applicable rule → Verifiable finding**
+
+Set the scope. Use pr-diff for a particular change, file-path for one file or folder-path for a directory. If the agent makes a claim about a table outside the diff, ask for the table definition and symbol version before accepting that part of the report.
 
 ## Guided demo
 
 Barista needs to send incidents to a provider. The pull request proposes storing its API key in sales setup. The five lines shown are the entire change. The export is still pending. What can you prove from this diff?
-
-The Security article recommends IsolatedStorage for secrets. CustomerContent classifies data and hiding a control affects presentation. Base table 311, Sales & Receivables Setup, omits DataPerCompany in Base Application 29.0.54011.55644 symbols. Its default is true. The table stores separate company data. A shared provider account remains an open question.
-
-[DataPerCompany](https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/properties/devenv-datapercompany-property) · [IsolatedStorage](https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/devenv-isolated-storage)
 
 **Before watching** · Separate two claims in the recording. The agent questions where the key would be stored and says all companies would see the same data. What evidence does each claim need?
 
@@ -35,7 +33,13 @@ The Security article recommends IsolatedStorage for secrets. CustomerContent cla
 
 Inspect the files in order. Use the prompt in a fresh session or follow the Spanish recording with the English cues.
 
+Check the storage recommendation and company scope separately. This demo’s evidence note summarises the symbols for table 311. The workshop does not distribute the symbol package.
+
 <details><summary>What happened in the recorded run</summary>
+
+BRISalesSetupExt extends table 311. In the inspected Base Application 29.0.54011.55644 symbols, Sales & Receivables Setup omits DataPerCompany. Its default is true. Rows are company-specific. This corrects one claim by the agent. The Security guidance to use IsolatedStorage for credentials still stands. CustomerContent classifies the data.
+
+[DataScope](https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/methods-auto/datascope/datascope-option) · [DataPerCompany](https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/properties/devenv-datapercompany-property) · [IsolatedStorage](https://learn.microsoft.com/en-us/dynamics365/business-central/dev-itpro/developer/devenv-isolated-storage)
 
 The agent correctly questions the field but mistakenly calls the table global. The presenter supplies BC 29 symbol evidence. The agent revises the scope. That changes who could be affected. The storage concern remains.
 
@@ -43,24 +47,41 @@ The agent correctly questions the field but mistakenly calls the table global. T
 
 ## From demo to exercise
 
-The first review questioned storing the key in an ordinary field. The agent then corrected a claim about the table. Respond to the author’s alternative without repeating that assumption.
+This PR proposes storing a provider API key in a Text[250] field. The author suggests hiding the page control and retaining CustomerContent. The agent challenges the storage choice and claims that the table shares rows across companies. The BC 29 symbols contradict the latter claim.
 
-The table is per company. What decision remains?
+After removing the claim “the table is global”, what changes in the review?
 
-- A. None. The table decides who shares an account.
-- B. Confirm whether companies share the provider account.
+- A. We can accept the field if each company has its own account.
+- B. Revise the scope explanation. Keep the objection to the field.
 
 ## Your exercise
 
-The author offers to hide the page control, keep CustomerContent and let a background job read the key. Respond as the reviewer. The diff proposes a sales setup field. The provider has yet to confirm whether companies share an account.
+New information for this exercise. A and B rotate keys independently. Ana configures A only. The job queue runs as Luis and must read its own company’s configuration. Compare three IsolatedStorage designs within one module using the same logical key and a dummy value. Both users can run the test. Start with empty storage for each design.
 
-1. The first added line would be line 11 of the proposed file. Explain what each measure protects and what risk remains.
-2. Compare separate accounts with a shared account across two companies. What would you ask about rotation before choosing storage scope?
-3. Design a background test with two companies and fictional values. Include a missing value in one company. Never print values or contact the provider.
+| DataScope | Partition within the module |
+| --- | --- |
+| Company | Company |
+| CompanyAndUser | Company and user |
+| Module | Neither company nor user |
 
-**Deliverable** · A PR comment of up to 100 words with a decision, line, source, alternative and open question. Add the test separately.
+**Where would Luis find the value Ana stored in A?**
 
-**Go further** · An administrator rotates the key. A job runs under a different identity. What breaks if storage belongs only to the user who entered it?
+Choices · Only in A / In both A and B / In neither
+
+1. Write and read with CompanyAndUser.<br>
+   Prediction and reason · …
+2. Write and read with Module.<br>
+   Prediction and reason · …
+3. Write and read with Company.<br>
+   Prediction and reason · …
+
+1. Locate the field on proposed line 11. Respond to the suggestion to hide the control and keep CustomerContent.
+2. Choose a scope under the new requirements. Explain how each alternative would fail. Distinguish storage scope from permission to rotate the key.
+3. Design a test without printing values or contacting the provider. Start with B unconfigured. Then configure B, rotate A and check both background reads.
+
+**Deliverable** · Write a PR comment of up to 100 words with your decision, location, rule and alternative. Add the test separately.
+
+**Go further** · The provider offers one shared account for A and B. Company C joins tomorrow without a contract. What test would challenge a convenient choice of Module?
 
 Before opening the solution, work on paper or copy [worksheet.md](worksheet.md).
 

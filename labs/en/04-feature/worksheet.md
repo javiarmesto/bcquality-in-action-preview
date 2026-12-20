@@ -1,24 +1,39 @@
 # BRI-04 · Who owns the callback?
 
-Barista can reassign an incident immediately. The new requirement separates asking for a handover from accepting it. Whether the offer is for Carmen alone or the whole shift, assume she may accept while it remains pending.
+Today AssignIncident immediately changes the assignee. Support wants David to remain responsible until another technician accepts. In variant A only Carmen may accept. In B any authorised technician on shift may accept, including Carmen and Bob.
 
-Use a case that works under both policies. David owns the callback and Carmen is authorised. She opens the pending request. David resolves the incident before she presses Accept. Her screen still shows an open request. What should happen when she confirms?
+Start with an In Progress incident assigned to David and a pending handover Carmen can accept under either variant. For this exercise Support proposes two rules. Only the current assignee may resolve, and resolving cancels a pending handover. David has a valid resolution summary. Both opened the card before the first change. Reset for each trial.
 
 A transition table with initial state, action, guard, next state and owner. Include two tests and an open question.
 
-## 1. Distinguish incident state from handover state. For each transition give the action, condition and owner. Include the case where nobody accepts.
+Reference material · [BRI-04](README.md)
+
+**What should happen to the second operation?**
+
+Choices · Allow it / Reject it / Policy undecided
+
+1. David resolves via ResolveIncident. Carmen tries to accept from the stale card.<br>
+   Prediction and reason · …
+2. Carmen accepts. David then tries to resolve from his stale card.<br>
+   Prediction and reason · …
+3. Carmen accepts and then resolves the issue herself with a valid summary.<br>
+   Prediction and reason · …
+4. Nobody responds before the shift deadline. A supervisor tries to force reassignment.<br>
+   Prediction and reason · …
+
+## 1. Separate the incident state from handover state. Map transitions with actor, guard, assignee and audit trail.
 
 …
 
-## 2. Compare two orders. Commit resolution before acceptance. Then start again and reverse the order. What must the server read again each time?
+## 2. Reverse the order of acceptance and resolution. Identify what to reread and how to prevent two sessions committing against the same earlier state.
 
 …
 
-## 3. Write two tests with expected history and one question for Support. Distinguish your proposed policy from existing Barista behaviour.
+## 3. Write two tests. Trace AssignIncident, ResolveIncident and UpdateStatus to predict the comment types. Leave one decision for Support.
 
 …
 
-Optional challenge · Could someone bypass your rule by using the existing reassignment action? Where would you enforce the same policy and how would you test both routes?
+Optional challenge · Find Resolve and ChangeStatus on page 50913. If you only change ResolveIncident, which path could leave a pending handover on a resolved incident?
 
 ## Source, line and limits
 

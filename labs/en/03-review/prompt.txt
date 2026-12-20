@@ -1,12 +1,10 @@
 /bcquality:al-code-review
 
-Work in English, read only. Use only the listed files and BCQuality sources. Do not read workshop solutions, lesson files or recordings. Do not edit, publish, contact external services or run tests. Cite only sources you read. State what is unverified. If the skill is missing, stop and say so.
+Review labs/BRI-03.diff as an AL pr-diff for Business Central 29. Focus on Security in the five added lines. The ticket gives the intent. The .TableExt.al file is the pre-change extension. Support any finding with a location, source, impact and alternative. Separate what can be checked here from claims requiring further evidence.
 
 Files
 - labs/en/03-review/ticket.md
 - labs/BRI-03.diff
 - app/src/DataModel/BRISalesSetupExt.TableExt.al
 
-Use labs/BRI-03.diff as pr-diff. Review only the five added lines in the Security domain. Read the original extension on main and distinguish the proposal from the current state. Identify location, rule, impact and correction if warranted. What information is missing to decide company scope? Do not assume deployment.
-
-If using ALDC, identify the role and the instructions you read. Separate the BCQuality report from your judgement. Only attribute delegation if the session records it.
+Work in English. Keep the workshop read-only. Use the listed sources and installed plugin. Do not read solutions or run tests. Keep the skill index and temporary reports outside the workshop. Preserve the skill output format. If the skill is unavailable, state that and stop.

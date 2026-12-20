@@ -1,24 +1,39 @@
 # BRI-04 · ¿Quién se hace cargo de la llamada?
 
-Barista permite reasignar una incidencia al instante. El nuevo requisito separa pedir un relevo de aceptarlo. Da igual si la petición se ofrece solo a Carmen o a todo el turno. En este ejercicio ella puede aceptarla siempre que siga pendiente.
+Hoy AssignIncident cambia al responsable en el acto. Soporte quiere que David siga a cargo hasta que otra persona acepte. En la variante A solo puede aceptar Carmen. En B puede hacerlo cualquier técnico autorizado del turno, incluidos Carmen y Bob.
 
-Usa un caso válido para las dos variantes. David está a cargo y Carmen está autorizada. Ella abre la petición pendiente. Antes de que pulse Aceptar, David resuelve la incidencia. La pantalla de Carmen todavía muestra la petición abierta. ¿Qué debe ocurrir al confirmar?
+Parte de una incidencia In Progress asignada a David, con un relevo pendiente que Carmen puede aceptar en ambas variantes. Para este ejercicio Soporte propone dos reglas. Solo quien está a cargo puede resolver y resolver cancela cualquier relevo pendiente. David tiene un resumen de resolución válido. Ambos abrieron la ficha antes del primer cambio. Reinicia el caso en cada ensayo.
 
 Una tabla de transiciones con estado inicial, acción, condición, nuevo estado y responsable. Añade dos pruebas y una pregunta abierta.
 
-## 1. Separa los estados de la incidencia y del relevo. Para cada transición indica la acción, la condición y el responsable. Incluye qué pasa si nadie acepta.
+Material para consultar · [BRI-04](README.md)
+
+**¿Qué debería ocurrir con la segunda operación?**
+
+Opciones · Aceptar la operación / Rechazarla / Falta decidir una regla
+
+1. David resuelve con ResolveIncident. Carmen intenta aceptar desde la ficha antigua.<br>
+   Predicción y motivo · …
+2. Carmen acepta. Después David intenta resolver desde su ficha antigua.<br>
+   Predicción y motivo · …
+3. Carmen acepta y a continuación ella misma resuelve con un resumen válido.<br>
+   Predicción y motivo · …
+4. Nadie responde y vence el plazo de guardia. Un supervisor intenta forzar la reasignación.<br>
+   Predicción y motivo · …
+
+## 1. Separa estado de incidencia y estado de relevo. Dibuja las transiciones con actor, condición, responsable y rastro que queda.
 
 …
 
-## 2. Compara dos órdenes. Primero se confirma la resolución y luego la aceptación. Después parte del mismo estado inicial e invierte el orden. ¿Qué datos necesita releer el servidor en cada caso?
+## 2. Invierte el orden de aceptación y resolución. Indica qué releer y cómo evitar que dos sesiones confirmen basándose en el mismo estado anterior.
 
 …
 
-## 3. Escribe dos pruebas con el historial esperado y una pregunta para Soporte. Distingue tu política de lo que ya hace Barista.
+## 3. Escribe dos pruebas. Predice los tipos de comentario de cada una siguiendo AssignIncident, ResolveIncident y UpdateStatus. Deja una decisión abierta a Soporte.
 
 …
 
-Ampliación opcional · ¿Podría alguien eludir tu regla usando la acción de reasignación que ya existe? Explica dónde aplicarías la misma política y cómo probarías las dos rutas.
+Ampliación opcional · Busca las acciones Resolve y ChangeStatus en la ficha 50913. Si solo modificas ResolveIncident, ¿qué recorrido podría dejar un relevo pendiente en una incidencia resuelta?
 
 ## Fuente, línea y límites
 

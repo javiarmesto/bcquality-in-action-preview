@@ -1,13 +1,13 @@
 /bcquality:al-feature-design
 
-Work in English, read only. Use only the listed files and BCQuality sources. Do not read workshop solutions, lesson files or recordings. Do not edit, publish, contact external services or run tests. Cite only sources you read. State what is unverified. If the skill is missing, stop and say so.
+For this design use only this variant. B · Any authorised technician on shift may accept. Use the full ticket as the feature-request and app/ as the AL repository. Design the selected handover variant. Trace the current assignment and explain how the request, assignee and history would change across two sessions. Identify open decisions, objects, tests and limits of the sources. Do not implement the feature.
 
 Files
 - labs/en/04-feature/ticket.md
+- app/app.json
 - app/src/Logic/BRIIncidentManagement.Codeunit.al
 - app/src/DataModel/BRISupportTechnician.Table.al
 - app/src/DataModel/BRIIncident.Table.al
+- app/src/Pages/BRIIncidentCard.Page.al
 
-For this design use only this variant. B · Any authorised technician on shift may accept. Use the ticket as the requirement. Read AssignIncident and BRI Support Technician. Separate current and proposed behaviour. Explain the accepting user’s identity, state transition, history and a two-session test. List decisions for the team and supporting sources. Do not implement or generate files.
-
-If using ALDC, identify the role and the instructions you read. Separate the BCQuality report from your judgement. Only attribute delegation if the session records it.
+Work in English. Keep the workshop read-only. Use the listed sources and installed plugin. Do not read solutions or run tests. Keep the skill index and temporary reports outside the workshop. Preserve the skill output format. If the skill is unavailable, state that and stop.

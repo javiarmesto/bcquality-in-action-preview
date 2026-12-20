@@ -362,6 +362,77 @@ document.addEventListener('click', (e) => {
   player.currentTime = +b.dataset.moment;
   player.scrollIntoView({ block: 'nearest' });
 });
+function practicePanel({ title, labels, rows }) {
+  const choices = labels.map((label, j) => `<option value="${j}">${esc(label)}</option>`).join('');
+  return `<section class="practice">
+    <h3>${esc(title)}</h3>
+    <p class="fine">${t('Haz tu predicción en cada caso. Puedes cambiarla y volver a comprobarla.', 'Predict each outcome. You can revise your choices and check them again.')}</p>
+    ${rows
+      .map(
+        ([scenario], j) => `<div class="trial">
+      <label for="trial-${j}">${j + 1}. ${esc(scenario)}</label>
+      <select id="trial-${j}" aria-describedby="reason-${j}"><option value="">${t('Elegir respuesta', 'Choose an answer')}</option>${choices}</select>
+      <p class="reason" id="reason-${j}"></p></div>`,
+      )
+      .join('')}
+    <button id="reviewTrials">${t('Comprobar predicciones', 'Check predictions')}</button>
+    <p id="trialSummary" role="status"></p></section>`;
+}
+function bindPractice(l, s) {
+  const controls = [...document.querySelectorAll('.trial select')];
+  const pred = (s.predictions ??= []);
+  function show() {
+    let completed = 0,
+      right = 0;
+    controls.forEach((select, j) => {
+      const [, answer, why] = l.practice.rows[j];
+      const reason = $('#reason-' + j);
+      reason.textContent = '';
+      if (!s.reviewed) return;
+      if (select.value === '') {
+        reason.textContent = t('Elige una opción para contrastarla.', 'Pick an answer to check it.');
+        return;
+      }
+      completed++;
+      const ok = +select.value === answer;
+      if (ok) right++;
+      reason.dataset.ok = ok;
+      reason.textContent =
+        (ok ? t('Correcto. ', 'Correct. ') : t('Revisa tu elección. ', 'Check your choice. ')) + why;
+    });
+    $('#trialSummary').textContent = !s.reviewed
+      ? ''
+      : t(
+          `${right} de ${controls.length} correctas. ` +
+            (completed < controls.length
+              ? 'Quedan predicciones pendientes.'
+              : 'Ahora explica tu decisión con tus palabras.'),
+          `${right} of ${controls.length} correct. ` +
+            (completed < controls.length
+              ? 'Some predictions are missing.'
+              : 'Now explain your decision in your own words.'),
+        );
+  }
+  controls.forEach((select, j) => {
+    select.value = pred[j] ?? '';
+    select.onchange = () => {
+      pred[j] = select.value === '' ? null : +select.value;
+      s.reviewed = false;
+      show();
+      save();
+    };
+  });
+  $('#reviewTrials').onclick = () => {
+    s.reviewed = true;
+    show();
+    save();
+    const first =
+      controls.find((el, j) => el.value === '' || +el.value !== l.practice.rows[j][1]) || controls[0];
+    first.focus({ preventScroll: true });
+    first.closest('.trial').scrollIntoView({ block: 'center' });
+  };
+  show();
+}
 function chapter() {
   const a = labs[i - 1],
     l = a[lang],
@@ -381,17 +452,8 @@ function chapter() {
       '<div class="evidence">' +
       ext(a.contract, a.skill) +
       '</div><p>' +
-      l.basis +
-      '</p>' +
-      evidenceLinks(a);
-    if (i === 4)
-      body +=
-        '<p>' +
-        t(
-          'La grabación usa el piloto de la PR 293. Comprueba si tu instalación ofrece esta skill. Puedes diseñar la solución en papel.',
-          'The recording used the PR 293 pilot. Check whether your installation offers this skill. You can work through the design on paper.',
-        ) +
-        '</p>';
+      l.protocol +
+      '</p>';
     body +=
       '<h2>' +
       t('La pregunta en Barista', 'The question in Barista') +
@@ -419,14 +481,16 @@ function chapter() {
       t('Pruébalo con tu agente', 'Try it with your agent') +
       '</h2><p>' +
       t(
-        'Abre la raíz del repositorio. Usa un chat nuevo en modo Agent o Copilot CLI con la skill disponible. También puedes seguir la grabación.',
-        'Open the repository root. Start a fresh Agent chat or Copilot CLI session with the skill available. You can also follow the recording.',
+        'Abre la raíz del repositorio en una sesión nueva de Copilot CLI o Copilot Chat. Comprueba que aparece la skill. El prompt está adaptado al taller. Puedes seguir la grabación aunque no tengas el plugin.',
+        'Open the repository root in a fresh Copilot CLI or Copilot Chat session. Check that the skill is listed. The prompt is adapted for this workshop. You can use the recording even without the plugin.',
       ) +
       '</p>' +
       documentBlock('Prompt · ' + a.skill, prompt) +
       '<p><button id="copy">' +
       t('Copiar prompt', 'Copy prompt') +
-      '</button></p><h2>' +
+      '</button></p><p>' +
+      esc(l.follow) +
+      '</p><h2>' +
       t('Ejecución grabada', 'Recorded run') +
       ' · BRI-' +
       stem +
@@ -461,7 +525,9 @@ function chapter() {
       '</p>' +
       evidenceLinks(a) +
       a.refs
-        .filter((r, j) => [[0, 1, 2, 8], [0, 2, 3, 4, 5], [0], [0, 3]][i - 1].includes(j))
+        .filter((r, j) =>
+          [[0, 1, 2, 4, 8], [0, 2, 3, 4, 5, 6], [0], [0, 1, 3, 5, 6, 7, 8]][i - 1].includes(j),
+        )
         .map((r) => file(r))
         .join('') +
       '</details><h2>' +
@@ -476,7 +542,7 @@ function chapter() {
             '<button data-answer="' +
             j +
             '" aria-pressed="' +
-            (s.quizVersion === 2 && s.answer === j) +
+            (s.quizVersion === 3 && s.answer === j) +
             '">' +
             'AB'[j] +
             ' · ' +
@@ -489,10 +555,18 @@ function chapter() {
       '</h2><p>' +
       l.task +
       '</p>' +
-      grid(l.fixture, t('Datos de partida ficticios', 'Fictional starting data')) +
+      grid(
+        l.fixture,
+        i === 3
+          ? t('Cómo se separan los valores', 'How values are partitioned')
+          : t('Datos de partida ficticios', 'Fictional starting data'),
+      ) +
       (i === 3 ? '<pre class="wrap">' + esc(window.BRI.diff) + '</pre>' : '') +
       (l.extra ? file(l.extra, true) : '') +
-      '<ol>' +
+      practicePanel(l.practice) +
+      '<h3>' +
+      t('Justifica tu decisión', 'Explain your decision') +
+      '</h3><ol>' +
       l.steps.map((x) => '<li>' + x + '</li>').join('') +
       '</ol><p>' +
       l.output +
@@ -534,6 +608,12 @@ function chapter() {
       '<details><summary>' +
       t('Ver una solución razonada', 'Reveal a worked solution') +
       '</summary>' +
+      l.practice.rows
+        .map(
+          ([scenario, correct, reason], j) =>
+            `<p>${esc(scenario)}<br><strong>${esc(l.practice.labels[correct])}</strong> · ${esc(reason)}</p>`,
+        )
+        .join('') +
       grid(l.matrix, t('Una posible respuesta', 'One possible answer')) +
       l.answer.map((x) => '<p>' + x + '</p>').join('') +
       '<h3>' +
@@ -609,9 +689,10 @@ function bindNotes() {
           'Notas locales compartidas entre idiomas. Exporta antes de cambiar de equipo.',
           'Local notes are shared across languages. Export before switching devices.',
         ));
-  if (s.quizVersion !== 2) {
+  bindPractice(l, s);
+  if (s.quizVersion !== 3) {
     s.answer = null;
-    s.quizVersion = 2;
+    s.quizVersion = 3;
   }
   const feedback = () => {
     $('.feedback').textContent =
@@ -705,6 +786,12 @@ document.addEventListener('click', async (e) => {
             a.id +
             ' · ' +
             l.title +
+            '\n\n' +
+            l.practice.rows
+              .map(
+                ([scenario], j) => '- ' + scenario + ' → ' + (l.practice.labels[s.predictions?.[j]] ?? '…'),
+              )
+              .join('\n') +
             '\n\n' +
             (s.notes || '') +
             '\n\n' +

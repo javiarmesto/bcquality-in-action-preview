@@ -2,25 +2,29 @@
 
 ## Una solución posible
 
-| Afirmación | Evidencia | Estado |
-| --- | --- | --- |
-| Se propone Text[250] | Diff, campo 50901 | Comprobable |
-| La tabla es global | Símbolos y valor predeterminado | Refutada |
-| Comparten una cuenta | Contrato del proveedor | Pendiente |
+**¿Dónde encontraría Luis el valor que Ana guardó en A?**
 
-Comentario de PR. Solicito cambios en BRISalesSetupExt.TableExt.al, línea 11 propuesta, campo 50901. Ocultar el control no protege el dato almacenado. CustomerContent lo clasifica. Según el artículo de Security sobre secretos, usaría IsolatedStorage en lugar de Text[250]. ¿Cada empresa rota su clave por separado o comparten la cuenta? Confirmemos eso antes de elegir el ámbito.
+1. **En ninguna**. Incluso en A, Luis consulta su propio espacio de usuario. Ana escribió en el suyo.
+2. **En A y B**. La misma clave lógica se resuelve en todo el módulo. B podría recibir la configuración de A.
+3. **Solo en A**. La empresa delimita el valor. Al cambiar la identidad dentro de A se conserva el ámbito. En B falta configuración.
 
-Prueba propuesta. Con cuentas separadas, prepara valores ficticios distintos en A y B. Ejecuta la lectura de fondo bajo la identidad prevista en ambas empresas y compara internamente con su valor esperado. Retira el de A en los datos de prueba. A debe informar de que falta configuración y B seguir igual. Registra solo éxito o fallo.
+| Ámbito | Luis en A | Luis en B | Decisión |
+| --- | --- | --- | --- |
+| CompanyAndUser | Falta | Falta | Falla en A |
+| Module | Valor A | Valor A | Mezcla empresas |
+| Company | Valor A | Falta | Cumple |
 
-Si la cuenta es común, acuerda qué empresas están autorizadas y verifica el alcance de la rotación. La tabla por empresa no impone una política al proveedor. No se ha ejecutado ningún envío.
+Pediría cambios en BRISalesSetupExt.TableExt.al, línea 11 propuesta, campo 50901. Ocultar el control afecta a la interfaz y CustomerContent clasifica el dato. El artículo de Security recomienda IsolatedStorage para credenciales. Con rotación independiente y lectura por otra identidad usaría DataScope::Company. Restringiría la operación de rotación a personal autorizado.
+
+Prueba propuesta. Con A configurada y B vacía, Luis debe recuperar el valor ficticio esperado en A y detectar la falta de configuración en B. Tras configurar B y rotar A, comprobar internamente que A devuelve el valor nuevo y B conserva el suyo. Registrar solo el resultado de cada comparación. No se ha ejecutado ningún envío.
 
 ## Para profundizar
 
-El administrador rota la clave y la cola se ejecuta con otra identidad. ¿Qué fallaría si el almacenamiento estuviera ligado solo al usuario que la introdujo?
+El proveedor ofrece una cuenta común para A y B. Mañana se añade una empresa C sin contrato. ¿Qué prueba impediría elegir Module por comodidad?
 
-La tarea de fondo podría no encontrar el valor del administrador. Prueba captura, lectura y rotación con identidades distintas, manteniendo el ámbito acordado y verificando también un acceso que debería fallar.
+Ejecuta la misma operación desde C. Debe rechazarse antes de usar la credencial. Module por sí solo no distingue C de A o B. Define la autorización de las empresas y verifica también quién puede rotar la credencial común.
 
-Respuesta a la pregunta de control · **B**. La propiedad de la tabla describe cómo se separan sus filas. El contrato con el proveedor determina el alcance que debe tener el secreto.
+Respuesta a la pregunta de control · **B**. Una tabla por empresa separa registros. Aún hay que justificar cómo se almacena una credencial y qué identidad puede recuperarla.
 
 Evidencia · [BRISalesSetupExt.TableExt.al · L1–12](../../../app/src/DataModel/BRISalesSetupExt.TableExt.al#L1-L12) · [Security](https://github.com/microsoft/BCQuality/blob/f42e4585f2c1e88b7e6aca5725e2979cc1b25ba7/microsoft/knowledge/security/secrets-isolated-storage.md)
 

@@ -9,11 +9,11 @@ function foundationsEN() {
       'In Barista, an extension for coffee machine repairs, a technician asks why a resolved incident still appears in a count. Can documentation explain it, or do we need to open the code?',
     ],
     [
-      'What can a citation prove?',
-      'David resolves an incident. Why does it still count as open?',
-      'In Barista, Resolved means the technician has fixed the fault. Closed is a separate state. An article can explain how a calculated field works. To see what this extension means by “open”, inspect which states the code excludes.',
-      ['Guide · how the field works', 'Code · which states count', 'Session · what David sees'],
-      'The formula excludes Closed and Cancelled. Resolved passes the status condition. We still need to check the technician filter. Knowledge shows you how to investigate it.',
+      'One count, two explanations',
+      'David fixed a fault. Why does he still see three open incidents?',
+      'In Barista, Resolved and Closed are distinct states. The formula may still count the resolved incident. Another incident may also have arrived while David worked. How could you tell these explanations apart?',
+      ['Requirement · what should count', 'AL · conditions applied', 'Session · rows shown'],
+      'Record the IDs before and after the change, each incident’s status and the technician filter. The same count of three fits both explanations. Which part can BCQuality help you investigate?',
     ],
     [
       'Who does what?',
@@ -28,17 +28,17 @@ function foundationsEN() {
       'For a code change, you could select the ALDC role al-reviewer and request the BCQuality skill al-code-review. Both can run in one conversation. Look for an explicit handoff before claiming a separate review occurred.',
     ],
     [
-      'Tracing an answer',
-      'What should a colleague be able to check without replaying the conversation?',
-      'Start with the question and the file that could answer it. The skill guides the search. Check that the article covers the right object type and version. If it only answers part of the question, record what is missing.',
+      'How BCQuality selects a task',
+      'What changes if you supply a diff instead of asking a question?',
+      'The public skill passes the goal and input type to Entry. These instructions select compatible actions. A question calls for a sourced answer. A diff lets the reviewer point to a specific change. One agent can follow the whole process.',
       [
-        'Question and file',
-        'Choose a skill',
-        'Read the source',
-        'Compare with AL',
-        'Identify an outstanding test',
+        'Goal and input',
+        'Entry · choose an action',
+        'READ · find and read articles',
+        'DO · apply the rules',
+        'Answer or report',
       ],
-      'In the repository, Entry routes tasks. READ covers interpreting articles, DO covers applying rules and WRITE covers authoring knowledge. These instructions serve different purposes. Investigating the count does not require writing an article.',
+      'If Entry returns no-match, check the inputs and enabled skills. If a knowledge search finds no applicable article, note which question remains open. Neither outcome certifies the code. WRITE guides people contributing articles.',
     ],
     [
       'Domains and layers',
@@ -49,21 +49,21 @@ function foundationsEN() {
         'Functional · Inventory, Finance',
         'Layers · Microsoft, Community, Custom',
       ],
-      'To test what happens on Cancel, look in Testing. For field classification, try Privacy. The same object can raise several different questions.',
+      'One field can raise two questions. Privacy addresses data classification. Security covers credential storage. Across enabled layers, if two compatible actions share an ID, Entry gives priority to Custom, then Community, then Microsoft.',
     ],
     [
-      'Reading an article',
-      'Why does Privacy come up when investigating a count?',
-      'David’s count is a FlowField, a calculated field. A Privacy article addresses a specific question about this field type. Do you need to declare its data classification? Compare the scope of the article with David’s question.',
-      ['Metadata · Privacy', 'Rule · automatic classification', 'Limit · no technician identity'],
-      'The platform automatically classifies FlowFields and FlowFilters as SystemMetadata. Articles use Markdown. The knowledge-index.json catalogue helps you find one. Read its text to see what it supports, then open the formula to explain the count.',
+      'Reading a knowledge article',
+      'Someone suggests adding DataClassification to the counter. What should you check in the source?',
+      'An article is a Markdown guide. Its metadata describes when it applies. The body explains the rule and its rationale. In the Privacy article, compare a FlowField, which computes a value, with fields that store data.',
+      ['domain · privacy', 'technologies · al', 'bc-version · all', 'keywords · flowfield, flowfilter…'],
+      'The platform automatically classifies FlowFields and FlowFilters as SystemMetadata. Review source data classification on the stored fields. This rule answers the review comment. Explaining David’s count still requires reading CalcFormula.',
     ],
     [
       'Try it in your environment',
       'What do you need to follow the demos?',
       'A browser is enough to study the examples. To repeat a query in Copilot CLI, install the plugin in a trusted environment, start a fresh session and check the available skills. Review permissions before sending files.',
       ['Optional installation', 'copilot plugin install microsoft/BCQuality', 'New session · check skills'],
-      'Copilot Chat and Copilot CLI may differ. The recordings used BCQuality 1.11 and a separate experimental pilot. Use the recordings if your installation differs.',
+      'Copilot CLI and Chat may show different skills. On a fresh install, Entry provides for generating knowledge-index.json in the plugin. This file is an article catalogue. If generation fails, discovery can use folders. Always open the article before citing it.',
     ],
     [
       'One extension, four decisions',
@@ -75,7 +75,7 @@ function foundationsEN() {
         'AL change → Review',
         'Requirement → Feature Design',
       ],
-      'Start with the decision you need to make. The four tasks stand on their own. You can review the pull request without implementing the plan.',
+      'Each lab stands on its own. Make a prediction before the video, check it against the code, then solve a variation of the case. The last lab explores experimental feature design.',
     ],
   ];
 }
@@ -84,13 +84,7 @@ function slideList() {
   const slides = foundations();
   labs.forEach((a, k) => {
     const l = a[lang];
-    slides.push([
-      skillNames[k] + (k === 3 ? t(' · experimental', ' · experimental') : ''),
-      l.intro,
-      l.theory,
-      l.flow,
-      l.demo,
-    ]);
+    slides.push([l.heading, l.intro, l.theory, l.flow, l.protocol]);
     slides.push([l.title, l.quiz[0], l.demo, [], l.quiz[4]]);
   });
   slides.push(
@@ -100,14 +94,14 @@ function slideList() {
         '¿Qué pedirás al asistente al volver a tu proyecto?',
         'Elige una decisión pendiente y el archivo que permite investigarla. Al revisar la respuesta, separa la cita, la línea de AL y la prueba pendiente.',
         ['¿Qué regla se aplica?', '¿Qué demuestra el código?', '¿Qué falta por probar?'],
-        'Prueba este encargo con un archivo que puedas compartir. «Localiza la regla aplicable. Señala la línea que la respalda y propón una prueba que podría refutar tu conclusión».',
+        'Si tienes un diff, usa al-code-review. Busca una línea que justifique el hallazgo. Luego cambia un supuesto, por ejemplo el usuario que ejecuta la tarea. ¿Seguirías recomendando lo mismo?',
       ],
       [
         'Your next review',
         'What will you ask your assistant back on your project?',
         'Pick an open decision and the file that lets you investigate it. Separate the citation, the line of AL and the outstanding test in the response.',
         ['Which rule applies?', 'What does the code show?', 'What test is missing?'],
-        'Try this with a file you can share. “Find the applicable rule. Show me the line that supports it and propose a test that could disprove your conclusion.”',
+        'If you have a diff, use al-code-review. Locate the line that supports the finding. Now vary one assumption, such as the identity running the job. Would you still make the same recommendation?',
       ],
     ),
   );
@@ -127,8 +121,8 @@ function examplePanel(k) {
       .map((x) => x.slice(9))
       .join('\n'),
     t(
-      'Elige la demo. En el relevo dirigido, Bob intenta aceptar antes que Carmen. En el abierto, ambos lo intentan a la vez.',
-      'Choose a demo. For a directed handover, Bob tries before Carmen. For an open offer, both try at the same time.',
+      'David pide ayuda. Se envía un aviso al turno. El sistema borra el aviso al entregarlo. ¿Qué información debe sobrevivir? Elige a quién se ofrece el relevo.',
+      'David asks for help. A shift alert goes out. The system deletes it on delivery. What information must survive? Choose who can accept.',
     ),
   ][k - 1];
   const file = [
@@ -152,7 +146,7 @@ function cover(stars) {
   return `<section class="hero">
  <div class="stars">${stars}</div><img class="planet" src="workshop/art/1.webp" alt=""><img class="ship" src="workshop/art/0.webp" alt="">
  <div class="copy"><h1>BCQuality<br><em>in Action</em></h1>
- <p>${t('Aprende a comprobar las recomendaciones de un asistente en AL, el lenguaje de Business Central. Sigue la presentación desde cero o abre uno de los cuatro laboratorios de Barista.', 'Learn to check an assistant’s recommendations in AL, the language of Business Central. Start with the presentation or jump into one of four Barista labs.')}</p>
+ <p>${t('¿Aprobarías un plan que solo prueba el botón Aceptar? Aprende a usar BCQuality para revisar decisiones de desarrollo en AL con Barista, una extensión de Business Central.', 'Would you approve a plan that only tests the OK button? Learn to use BCQuality to review AL development decisions in Barista, a Business Central extension.')}</p>
  <div class="row"><a class="btn primary" href="${sessionURL()}">${t('Ver presentación', 'Start presentation')} →</a><a class="btn" href="${labIndex()}">${t('Ir a los laboratorios', 'Browse labs')}</a></div>
  </div></section>`;
 }
@@ -169,14 +163,14 @@ function foundations() {
         '¿Con qué criterio revisas una sugerencia de tu asistente?',
         'BCQuality es un proyecto abierto de Microsoft que reúne buenas prácticas de Business Central. AL es el lenguaje con el que desarrollamos sus extensiones. Un artículo explica una práctica y una skill da al asistente instrucciones para aplicarla a una tarea.',
         ['Una duda sobre AL', 'Una fuente que puedes leer', 'Una decisión que puedes explicar'],
-        'En Barista, una extensión para reparar cafeteras, un técnico pregunta por qué una incidencia resuelta sigue en su contador. ¿Lo explica la documentación o hay que abrir el código?',
+        'Barista es una extensión que usa un servicio técnico para gestionar averías de cafeteras. David acaba de resolver una incidencia y sigue viéndola en el contador. ¿Qué puede explicar una guía y qué tendrás que buscar en el código?',
       ],
       [
-        '¿Qué puede demostrar una cita?',
-        'David resuelve una incidencia. ¿Por qué sigue apareciendo como abierta?',
-        'En Barista, Resolved significa que el técnico ha resuelto la avería. Closed es otro estado. Una guía puede explicar cómo se calcula un campo. Para saber qué entiende esta extensión por «abierta» hay que buscar qué estados excluye.',
-        ['Guía · cómo funciona el campo', 'Código · qué estados incluye', 'Sesión · qué ve David'],
-        'La fórmula excluye Closed y Cancelled. Resolved cumple la condición de estado. Falta comprobar si la incidencia también cumple el filtro de técnico. En Knowledge verás cómo investigarlo.',
+        'La misma cifra, dos explicaciones',
+        'David ha resuelto una avería. ¿Por qué sigue viendo tres incidencias abiertas?',
+        'En Barista, Resolved y Closed son estados distintos. Puede que la fórmula todavía cuente la incidencia resuelta. También podría haber entrado otra mientras David trabajaba. ¿Qué observarías para distinguir esas hipótesis?',
+        ['Requisito · qué debería contar', 'AL · qué condiciones aplica', 'Sesión · qué filas aparecen'],
+        'Anota los identificadores antes y después, el estado de cada incidencia y el filtro de técnico. Un total de tres en ambas capturas admite explicaciones distintas. Ahora busca qué parte de la investigación puede ayudarte a resolver BCQuality.',
       ],
       [
         '¿Quién hace qué?',
@@ -191,17 +185,17 @@ function foundations() {
         'Al revisar un cambio puedes escoger al-reviewer como rol de ALDC y pedir al-code-review como skill de BCQuality. Eso puede ocurrir en la misma conversación. Para saber si hubo otra revisión, busca una delegación explícita.',
       ],
       [
-        'Cómo seguir una respuesta',
-        '¿Qué tendrías que poder comprobar sin repetir la conversación?',
-        'Empieza por la pregunta y el archivo que puede responderla. La skill orienta la búsqueda. Antes de aplicar un artículo, comprueba si trata el mismo tipo de objeto y la misma versión. Si la guía solo responde a una parte, deja anotado lo que falta.',
+        'Cómo elige BCQuality la tarea',
+        '¿Qué cambia si entregas un diff en lugar de formular una consulta?',
+        'La skill pública comunica el objetivo y el tipo de entrada a Entry. Estas instrucciones seleccionan las acciones compatibles. Una consulta pide una respuesta fundada. Un diff permite señalar una línea que ha cambiado. El mismo agente puede seguir todo el proceso.',
         [
-          'Duda y archivo',
-          'Selección de la skill',
-          'Lectura de la fuente',
-          'Contraste con AL',
-          'Prueba pendiente',
+          'Objetivo y entrada',
+          'Entry · elegir la acción',
+          'READ · localizar y leer artículos',
+          'DO · aplicar las reglas',
+          'Respuesta o informe',
         ],
-        'En el repositorio, Entry orienta la tarea. READ explica cómo interpretar artículos, DO cómo aplicar las reglas y WRITE cómo redactar conocimiento. Son instrucciones con funciones distintas. Para estudiar el contador no hace falta escribir un artículo.',
+        'Si Entry devuelve no-match, revisa las entradas y las skills habilitadas. Si la consulta no encuentra un artículo aplicable, anota qué duda sigue abierta. Ninguno de los dos resultados certifica el código. WRITE orienta a quienes redactan artículos.',
       ],
       [
         'Dominios y capas',
@@ -212,14 +206,14 @@ function foundations() {
           'Funcionales · Inventory, Finance',
           'Capas · Microsoft, Community, Custom',
         ],
-        'Para comprobar qué pasa al cancelar un diálogo, busca en Testing. Si investigas la clasificación de un campo, prueba Privacy. Un mismo objeto puede suscitar varias preguntas.',
+        'Un mismo campo puede plantear dos preguntas. Privacy orienta la clasificación del dato. Security orienta dónde guardar una credencial. En las capas habilitadas, si dos acciones compatibles tienen el mismo identificador, Entry da prioridad a Custom, después a Community y por último a Microsoft.',
       ],
       [
-        'Cómo leer un artículo',
-        '¿Por qué aparece Privacy al investigar un contador?',
-        'El contador de David es un FlowField, un campo calculado. El artículo de Privacy responde a una duda concreta sobre ese tipo de campo. ¿Hay que declarar su clasificación de datos? Abre la guía y compara su alcance con la pregunta de David.',
-        ['Metadatos · Privacy', 'Regla · clasificación automática', 'Límite · no identifica al técnico'],
-        'La plataforma clasifica automáticamente FlowField y FlowFilter como SystemMetadata. El artículo está en Markdown. El índice knowledge-index.json ayuda a localizarlo, pero hay que leer el texto para saber qué justifica. La cifra requiere abrir la fórmula.',
+        'Cómo leer un artículo de conocimiento',
+        'Alguien propone añadir DataClassification al contador. ¿Qué revisarías en la cita?',
+        'Un artículo es una guía en Markdown. La cabecera indica cuándo puede aplicarse. El texto explica la regla y su motivo. En el artículo de Privacy, busca el tipo de campo y compara un FlowField, que calcula un valor, con los campos que sí se guardan.',
+        ['domain · privacy', 'technologies · al', 'bc-version · all', 'keywords · flowfield, flowfilter…'],
+        'La plataforma clasifica automáticamente los FlowField y FlowFilter como SystemMetadata. La clasificación de los datos de origen se revisa en sus campos almacenados. Esta regla permite responder al comentario de revisión. Para explicar la cifra de David aún falta leer CalcFormula.',
       ],
       [
         'Cómo probarlo en tu entorno',
@@ -230,7 +224,7 @@ function foundations() {
           'copilot plugin install microsoft/BCQuality',
           'Sesión nueva · comprobar skills',
         ],
-        'Copilot Chat y Copilot CLI pueden tener configuraciones distintas. La referencia de las grabaciones es BCQuality 1.11 y un piloto experimental separado. Usa las grabaciones si tu instalación difiere.',
+        'Copilot CLI y Chat pueden ofrecer listas distintas de skills. Si falta knowledge-index.json en una instalación nueva, Entry prevé generarlo en el plugin. Es un catálogo de artículos. Si falla la generación, se pueden buscar por carpetas. Abre siempre el artículo antes de citarlo.',
       ],
       [
         'Una extensión, cuatro decisiones',
@@ -242,7 +236,7 @@ function foundations() {
           'Cambio en AL → Review',
           'Requisito → Feature Design',
         ],
-        'Empieza por la decisión que necesitas tomar. Las cuatro tareas son independientes. No hace falta implementar el plan para poder revisar la PR.',
+        'Los cuatro laboratorios son independientes. En cada uno, haz una predicción antes del vídeo, contrástala con el código y resuelve una variación del caso. En el último explorarás un diseño experimental.',
       ],
     ],
     foundationsEN(),

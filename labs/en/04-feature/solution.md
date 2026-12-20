@@ -2,28 +2,36 @@
 
 ## One possible solution
 
-| Before | Action and condition | New request state | Owner |
+**What should happen to the second operation?**
+
+1. **Reject it**. Resolution already cancelled the handover. Carmen’s screen is out of date.
+2. **Reject it**. David is no longer responsible. Resolution also needs to check the current assignment.
+3. **Allow it**. She is now responsible. The earlier acceptance must remain in the history.
+4. **Policy undecided**. Support must decide whether an exception exists, who may use it and what to log.
+
+| Action | Incident | Handover | Assignee |
 | --- | --- | --- | --- |
-| No request | David asks | Pending | David |
-| Pending | Valid acceptance | Accepted | Carmen |
-| Pending | David resolves | Cancelled | David at resolution |
-| Cancelled | Late acceptance | Cancelled | Unchanged |
-| Pending | Deadline passes | Escalated | David until replaced |
+| David requests | In Progress | Pending | David |
+| Carmen accepts first | In Progress | Accepted | Carmen |
+| David resolves first | Resolved | Cancelled | David |
+| Reject stale second action | Unchanged | Unchanged | Unchanged |
 
-Proposed policy. David remains responsible and the request records who initiated it. At confirmation the server must check current state, identity and permissions together. A second session cannot commit the same transition.
+Proposal. Persist the incident, initial assignee, target, status, identities and timestamps on a request. At confirmation, in a short transaction, protect and reread the incident first and the request second, always in that order. Check actor, state and assignee before updating both records and history. Roll back together on failure. Hold no locks while a person reads the dialog.
 
-Test 1. David resolves first. Cancel the request and preserve the resolution. Tell Carmen the state changed. Her late acceptance neither reassigns the incident nor creates an acceptance comment.
+David resolves first. ResolveIncident calls UpdateStatus. Expect one Status Change and one Resolution comment. The proposed request becomes Cancelled. Carmen’s late acceptance adds no Assignment.
 
-Test 2. Carmen accepts first. Record one acceptance and one change of technician. Under this proposed policy only the current owner can resolve. The server rereads the incident, rejects David’s resolution and keeps Carmen assigned. Support must confirm that policy and decide when an unanswered request should escalate.
+Carmen accepts first. The request becomes Accepted and AssignIncident records a single Assignment. David may no longer resolve. No Status Change or Resolution is added. In variant B, if Bob also tries to accept, only the first valid acceptance may take effect.
+
+The resolution policy is an exercise assumption. Ask Support who can intervene if nobody responds. These tests describe a proposal.
 
 ## Go further
 
-Could someone bypass your rule by using the existing reassignment action? Where would you enforce the same policy and how would you test both routes?
+Find Resolve and ChangeStatus on page 50913. If you only change ResolveIncident, which path could leave a pending handover on a resolved incident?
 
-Enforce the condition in the business logic that authorises reassignment. Try the existing action with a pending request and verify that it follows the same decision or records an authorised exception.
+ChangeStatus allows Resolved and calls UpdateStatus directly. From In Progress this transition is valid. Centralise the guard in a shared operation or route that option through resolution. Test both entry points, including the summary and exactly one of each expected comment type.
 
-Checkpoint answer · **B**. Validating a target technician and authorising the current user are distinct checks. B must also prevent a second acceptance.
+Checkpoint answer · **B**. AssignIncident already performs the first check. The design must explain how to map a signed-in user to a technician and handle missing mappings.
 
-Evidence · [BRIIncidentManagement.Codeunit.al · L33–50](../../../app/src/Logic/BRIIncidentManagement.Codeunit.al#L33-L50) · [Data modeling](https://github.com/microsoft/BCQuality/blob/f42e4585f2c1e88b7e6aca5725e2979cc1b25ba7/microsoft/knowledge/data-modeling/owning-table-must-delete-dependents-in-ondelete.md)
+Evidence · [BRIIncidentManagement.Codeunit.al · L33–50](../../../app/src/Logic/BRIIncidentManagement.Codeunit.al#L33-L50) · [Data modeling](https://github.com/microsoft/BCQuality/blob/f42e4585f2c1e88b7e6aca5725e2979cc1b25ba7/microsoft/knowledge/data-modeling/business-state-must-have-a-domain-owner.md)
 
 [Back](README.md)

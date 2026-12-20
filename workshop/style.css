@@ -1,3 +1,41 @@
+.practice {
+  margin: 1.65rem 0;
+  padding: .2rem 0 1rem;
+  border-block: 1px solid var(--line);
+}
+.practice h3 {
+  color: var(--mint);
+  margin-bottom:.4rem;
+}
+.trial {
+  padding: .65rem 0 1rem;
+  scroll-margin-block: 5rem;
+}
+.practice .trial label {
+  display: block;
+  margin: 0 0 .55rem;
+  font-weight: 500;
+}
+.trial select {
+  max-width: 100%;
+  padding: .6rem .8rem;
+  min-height: 46px;
+  font: inherit;
+  color: var(--ink);
+  background: var(--blue);
+  border: 1px solid #6c80a6;
+  border-radius: .4rem;
+}
+.trial .reason, #trialSummary {
+  color: var(--gold);
+  margin: .65rem 0 0;
+}
+.trial .reason[data-ok='true'] {
+  color: var(--mint);
+}
+.trial .reason:empty, #trialSummary:empty {
+  display:none;
+}
 * {
   box-sizing: border-box;
 }

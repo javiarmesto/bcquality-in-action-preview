@@ -1,17 +1,3 @@
 /bcquality:al-knowledge
 
-Trabaja en castellano y en solo lectura. Limítate a los archivos indicados y las fuentes de BCQuality. No abras las soluciones, las guías docentes ni las grabaciones. No edites, publiques, contactes con servicios externos ni ejecutes pruebas. Cita solo fuentes consultadas. Declara qué queda pendiente. Si falta la skill, detente e indícalo.
-
-Archivos
-- labs/es/01-knowledge/ticket.md
-- app/src/DataModel/BRIIncidentCue.Table.al
-- app/src/Pages/BRIIncidentActivities.Page.al
-- app/src/DataModel/BRIIncidentStatus.Enum.al
-- app/src/DataModel/BRIIncident.Table.al
-- app/src/DataModel/BRISupportTechnician.Table.al
-- app/src/Pages/BRIIncidentList.Page.al
-- app/src/Logic/BRIIncidentManagement.Codeunit.al
-
-Lee el ticket y sigue My Open Incidents desde la fórmula hasta OnOpenPage. ¿Qué estados admite? ¿Quién asigna User ID Filter? Busca una fuente sobre la clasificación de FlowField y FlowFilter y delimita qué explica. Distingue la regla de lo deducido del código. Propón una comprobación con dos usuarios.
-
-Si estás usando ALDC, indica el rol y qué instrucciones has leído. Separa el informe de BCQuality de tu valoración. Atribuye delegaciones solo si constan en la sesión.
+En AL para Business Central 29, ¿debo declarar DataClassification explícitamente en un FlowField de tipo Count y en el FlowFilter que utiliza? ¿Qué implica la regla para la clasificación de los campos almacenados de origen?

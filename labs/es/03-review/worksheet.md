@@ -1,24 +1,43 @@
 # BRI-03 · ¿Bloquearías esta PR de cinco líneas?
 
-La primera revisión cuestionaba guardar la clave en un campo normal. Después se corrigió una afirmación del agente sobre la tabla. Ahora debes responder a la alternativa del autor sin repetir aquella suposición.
+Esta PR propone guardar la clave de API del proveedor en un campo Text[250]. El autor sugiere ocultar el control de la página y mantener CustomerContent. El agente cuestiona el almacenamiento y dice que la tabla comparte filas entre empresas. Los símbolos de BC 29 contradicen esa última afirmación.
 
-El autor propone ocultar el control en la página, mantener CustomerContent y dejar que un proceso en segundo plano lea la clave. Responde como revisor. El diff es una propuesta para la tabla de configuración de ventas. El proveedor aún no ha confirmado si comparte cuenta entre empresas.
+Nueva información para el ejercicio. A y B rotan sus claves por separado. Ana configura solo A. La tarea en segundo plano de Job Queue se ejecuta como Luis y debe poder leer la configuración de su empresa. Compara tres diseños de IsolatedStorage en el mismo módulo, con la misma clave lógica y un valor ficticio. Supón que ambos usuarios tienen permiso para ejecutar la prueba y que cada diseño parte de un almacén vacío.
 
-Un comentario de PR de hasta 100 palabras con decisión, línea, fuente, alternativa y pregunta abierta. Añade la prueba por separado.
+Redacta un comentario de PR de hasta 100 palabras con decisión, ubicación, regla y alternativa. Añade la prueba por separado.
 
-## 1. En el diff, la primera línea añadida sería la 11 del archivo propuesto. Explica qué protege cada medida y qué riesgo sigue presente.
+| DataScope | Qué separa dentro del módulo |
+| --- | --- |
+| Company | Empresa |
+| CompanyAndUser | Empresa y usuario |
+| Module | Ni empresa ni usuario |
+
+Material para consultar · [BRI-03](README.md)
+
+**¿Dónde encontraría Luis el valor que Ana guardó en A?**
+
+Opciones · Solo en A / En A y B / En ninguna
+
+1. Escritura y lectura con CompanyAndUser.<br>
+   Predicción y motivo · …
+2. Escritura y lectura con Module.<br>
+   Predicción y motivo · …
+3. Escritura y lectura con Company.<br>
+   Predicción y motivo · …
+
+## 1. Localiza el campo en la línea 11 propuesta. Responde a quien ofrece ocultar el control y mantener CustomerContent.
 
 …
 
-## 2. Para dos empresas, compara una cuenta por empresa con una cuenta común. ¿Qué preguntarías sobre la rotación antes de elegir el ámbito de almacenamiento?
+## 2. Elige un ámbito con los nuevos requisitos. Explica qué romperían las otras dos opciones. Separa el ámbito de los permisos para rotar la clave.
 
 …
 
-## 3. Diseña una prueba en segundo plano con dos empresas y valores ficticios. Incluye qué ocurriría si falta el de una empresa. No imprimas valores ni contactes con el proveedor.
+## 3. Diseña la prueba sin imprimir valores ni llamar al proveedor. Empieza sin clave en B. Después configura B, rota A y verifica ambas lecturas en segundo plano.
 
 …
 
-Ampliación opcional · El administrador rota la clave y la cola se ejecuta con otra identidad. ¿Qué fallaría si el almacenamiento estuviera ligado solo al usuario que la introdujo?
+Ampliación opcional · El proveedor ofrece una cuenta común para A y B. Mañana se añade una empresa C sin contrato. ¿Qué prueba impediría elegir Module por comodidad?
 
 ## Fuente, línea y límites
 
