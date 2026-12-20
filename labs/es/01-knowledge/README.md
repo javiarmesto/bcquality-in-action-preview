@@ -1,24 +1,24 @@
 [Taller](../../../README.es.md) · [English](../../en/01-knowledge/README.md)
 
-# BRI-01 · ¿Qué cuenta «Mis incidencias abiertas»?
+# BRI-01 · Cómo contrastar una respuesta de BCQuality con el código AL
 
-¿Por qué aparece un artículo sobre privacidad cuando preguntas por un contador?
+En una revisión de AL surgen dos dudas sobre un contador de Business Central. ¿Hay que declarar cómo se clasifican sus datos? ¿Por qué sigue contando incidencias resueltas? Vas a comprobar hasta dónde llega la respuesta de al-knowledge y qué debes investigar en la fórmula.
 
-## Consultar una regla
+## Cómo consultar una regla de AL con BCQuality
 
 [al-knowledge](https://github.com/microsoft/BCQuality/blob/f42e4585f2c1e88b7e6aca5725e2979cc1b25ba7/skills/al-knowledge/SKILL.md) · 15 min · Privacy
 
-al-knowledge responde a una pregunta de desarrollo a partir de los artículos disponibles. Prueba a preguntar si un campo calculado necesita una clasificación de datos explícita. Luego abre la cita. ¿Te permite explicar también el valor que ve un usuario?
+La skill al-knowledge busca una respuesta en los artículos de BCQuality y cita la regla que la respalda. Para saber si la regla se aplica a tu campo, comprueba cómo está declarado en AL. Para saber qué valor devuelve, tendrás que leer la fórmula.
 
 **Pregunta concreta → Artículo y alcance → Respuesta con fuentes**
 
 La skill recibe el texto exacto de tu pregunta como knowledge-query. Busca la regla, lee el artículo completo y devuelve una respuesta con sus fuentes. Si la colección no cubre la duda, conserva ese límite. La investigación del código empieza después, contigo.
 
-## Demostración guiada
+## Por qué un FlowField puede contar incidencias ya resueltas
 
-En Barista, David acaba de resolver la avería de una cafetera. Soporte espera que desaparezca de «Mis incidencias abiertas». La cifra sigue igual. Antes de buscar un fallo en la página, lee las dos condiciones que usa My Open Incidents para contar una fila.
+Barista es una extensión de Business Central para gestionar averías. David marca una incidencia como resuelta, pero el contador «Mis incidencias abiertas» sigue en tres. El contador es un FlowField, un campo que calcula su valor al consultarlo. Lee su fórmula en AL. ¿Qué estados admite y a qué técnico deben pertenecer las incidencias?
 
-**Antes de reproducir** · Busca el momento en que cambia la pregunta. Antes de leer la respuesta, di qué dato necesitarías observar para identificar al técnico conectado.
+**Antes de reproducir** · El agente no encuentra una regla que explique qué técnico ve cada incidencia. Para comprobar qué sí puede contestar BCQuality, el ponente pregunta si el campo calculado necesita declarar DataClassification. Ahí aparece el artículo de Privacy. ¿Qué permite concluir esa cita?
 
 - BRI-01 · 01:14 · ¿Basta con comparar los totales?
 - BRI-01 · 01:38 · ¿Qué respalda la cita?
@@ -50,16 +50,18 @@ La primera consulta no encuentra una regla que identifique al usuario efectivo. 
 
 </details>
 
-## De la demo al ejercicio
+## Cómo detectar un filtro incorrecto aunque el total coincida
 
-Cambia de indicador. En «Incidencias sin asignar», Soporte quiere saber qué trabajo sigue esperando técnico. Una corrección puede dar la cifra esperada y seguir ocultando una incidencia urgente.
+Barista es una extensión de Business Central para gestionar averías. El equipo de soporte usa el contador «Incidencias sin asignar» para repartir el trabajo. Si falta una incidencia, puede quedarse sin atender. Vas a comparar tres filtros de AL y proponer una condición que cumpla el requisito de Soporte.
 
-Dos sesiones muestran un total de 2 en My Open Incidents. ¿Qué comprobarías para saber si el filtro distingue a los técnicos?
+### Qué datos necesitas para validar el recuento
 
-- A. Recalcular el total tras actualizar ambas páginas.
-- B. Comparar los códigos esperados, el filtro efectivo y los IDs incluidos.
+Imagina que hay siete incidencias sin asignar. El contador marca siete y al abrirlo aparecen siete filas. ¿Qué comparación detectaría que se ha incluido una incidencia equivocada?
 
-## Tu ejercicio
+- A. Comparar la cifra del contador con el número de filas de la lista.
+- B. Comparar los identificadores de la lista con los que cumplen el requisito de Soporte.
+
+### Tu ejercicio
 
 Soporte pide contar las filas sin técnico en New, In Progress, Pending Customer o Pending Internal. Usa solo estas cinco filas y ningún filtro adicional. Primero anota los IDs que espera Soporte. Después contrasta la fórmula actual y dos propuestas.
 

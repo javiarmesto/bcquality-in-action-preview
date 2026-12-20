@@ -1,4 +1,6 @@
-# BRI-03 · Would you block this five-line PR?
+# BRI-03 · How to share a credential across users within one company
+
+One person sets up an API key for a company and another needs it in a background job. Check which scopes allow that read without making the same value available in another company.
 
 ## One possible solution
 

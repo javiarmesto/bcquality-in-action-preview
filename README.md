@@ -6,7 +6,7 @@
 
 **BCQuality Task Force** is the interactive session. Move with the arrow keys or choose a slide. On each case, watch the recorded run, try the optional arcade challenge or open the exercise. Return from the lab to the same case. The four skill introductions are [Knowledge](https://javiarmesto.github.io/bcquality-in-action-preview/#en/talk/9), [Planning](https://javiarmesto.github.io/bcquality-in-action-preview/#en/talk/11), [Review](https://javiarmesto.github.io/bcquality-in-action-preview/#en/talk/13) and [Feature Design](https://javiarmesto.github.io/bcquality-in-action-preview/#en/talk/15).
 
-Would you block a pull request if an AI reviewer cited a valid rule but got the scope wrong? Work through four decisions on the same Business Central extension. You will read the code, question a plan, check a review and design a shift handover.
+BCQuality brings together Business Central development practices. Learn how to check an assistant’s recommendations against the sources and your AL code. All four labs use Barista, an extension that helps technicians manage coffee machine faults.
 
 **Start in two minutes.** Download the repository ZIP, extract it and open [index.html](index.html) in a browser. Select EN or ES. If you are reading on GitHub, follow the Markdown links below. The interactive reader runs from the extracted folder. Keep the recordings and workshop folders beside it.
 
@@ -14,10 +14,10 @@ No account, paid assistant, server or sandbox is needed for the exercises. Budge
 
 | Lab | What the demo shows | What you will produce |
 | --- | --- | --- |
-| [01 · Knowledge](labs/en/01-knowledge/README.md) · 15 min | Trace the My Open Incidents cue | A comparison of three filters on five rows and a drill-down test |
-| [02 · Planning](labs/en/02-planning/README.md) · 20 min | Find a gap in a draft acceptance test | A constraint and two tests for comments on different incidents |
-| [03 · Review](labs/en/03-review/README.md) · 15 min | Challenge a proposed credential field | A PR comment and a company isolation test |
-| [04 · Feature Design](labs/en/04-feature/README.md) · 20 min | Compare two handover policies | A state table and two tests for a stale screen |
+| [01 · Knowledge](labs/en/01-knowledge/README.md) · 15 min | Why a FlowField can still count resolved incidents | A comparison of three filters on five rows and a drill-down test |
+| [02 · Planning](labs/en/02-planning/README.md) · 20 min | Would the plan catch a note saved on Cancel? | A constraint and two tests for comments on different incidents |
+| [03 · Review](labs/en/03-review/README.md) · 15 min | The risk of storing an API key in a text field | A PR comment and a company isolation test |
+| [04 · Feature Design](labs/en/04-feature/README.md) · 20 min | How to hand over an incident without leaving it unassigned | A state table and two tests for a stale screen |
 
 Each lab goes from a rule to the source files, a recorded Copilot CLI run, a new problem and a worked solution. Check your predictions before writing your proposal. The site explains each answer and retains your choices when you switch languages. You make the final case for your decision. The five recordings retain their Spanish terminal output. The reader offers timed English and Spanish explanations. These cues summarise key steps. They are not verbatim translations.
 

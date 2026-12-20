@@ -1,4 +1,4 @@
-# BRI-04 · Who owns the incident at shift change?
+# BRI-04 · Keeping an incident assigned until a handover is accepted
 
 It is 5:55 pm. David’s shift is ending and the critical “Grinder not working” incident is still open. The customer expects a call before the shop closes. David requests a handover. Carmen and Bob have the screen open in separate sessions. Choose one of the proposed policies for the design.
 

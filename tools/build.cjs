@@ -149,10 +149,14 @@ for (const lab of labs) {
       ')';
     const head = (a, b) => '## ' + t(a, b) + '\n\n';
     const list = (a) => a.map((v, i) => i + 1 + '. ' + v).join('\n');
-    const title = 'BRI-' + id + ' · ' + l.title;
+    const prefix = 'BRI-' + id + ' · ';
+    const title = prefix + l.title;
     const solution =
       '# ' +
-      title +
+      prefix +
+      l.solutionTitle +
+      '\n\n' +
+      l.recap +
       '\n\n' +
       head('Una solución posible', 'One possible solution') +
       key +
@@ -232,9 +236,9 @@ for (const lab of labs) {
       '/README.md)\n\n# ' +
       title +
       '\n\n' +
-      l.intro +
+      l.goal +
       '\n\n' +
-      head(l.name, l.name) +
+      head(l.heading, l.heading) +
       '[' +
       skill +
       '](' +
@@ -250,7 +254,7 @@ for (const lab of labs) {
       '**\n\n' +
       l.protocol +
       '\n\n' +
-      head('Demostración guiada', 'Guided demo') +
+      head(l.demoTitle, l.demoTitle) +
       l.demo +
       '\n\n' +
       '**' +
@@ -288,8 +292,11 @@ for (const lab of labs) {
       caseProof +
       l.observe +
       '\n\n</details>\n\n' +
-      head('De la demo al ejercicio', 'From demo to exercise') +
+      head(l.exerciseTitle, l.exerciseTitle) +
       l.transfer +
+      '\n\n' +
+      '### ' +
+      l.checkpointLabel +
       '\n\n' +
       checkpoint[0] +
       '\n\n- A. ' +
@@ -297,7 +304,9 @@ for (const lab of labs) {
       '\n- B. ' +
       checkpoint[2] +
       '\n\n' +
-      head('Tu ejercicio', 'Your exercise') +
+      '### ' +
+      t('Tu ejercicio', 'Your exercise') +
+      '\n\n' +
       l.task +
       '\n\n' +
       table(l.fixture) +
@@ -327,7 +336,10 @@ for (const lab of labs) {
     put(
       dir + '/worksheet.md',
       '# ' +
-        title +
+        prefix +
+        l.exerciseTitle +
+        '\n\n' +
+        skill +
         '\n\n' +
         l.transfer +
         '\n\n' +

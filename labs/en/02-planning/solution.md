@@ -1,4 +1,6 @@
-# BRI-02 · Would you approve the Add Comment plan?
+# BRI-02 · What should change in the history on OK and Cancel?
+
+The plan lets technicians enter notes from an incident card. Check each test against the original histories of both incidents. Identify which row changed, who wrote it and when.
 
 ## One possible solution
 

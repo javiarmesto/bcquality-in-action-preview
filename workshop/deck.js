@@ -25,7 +25,7 @@ function talk() {
   return `<section class="deck">
  <div class="rail"><span>Task Force · ${page} / ${slides.length}</span><select id="jump" aria-label="${t('Ir a la diapositiva', 'Jump to slide')}">${jump}</select>
  ${document.fullscreenEnabled ? `<button id="full">${document.fullscreenElement ? t('Salir', 'Exit') : t('Pantalla completa', 'Fullscreen')}</button>` : ''}</div>
- <div class="slide"><div class="narrative"><h1>${esc(title)}</h1>
+ <div class="slide"><div class="narrative">${k ? `<div class="lesson-label">${skillNames[k-1]} · ${lab.skill} · ${example ? t('Ejemplo', 'Example') : t('Concepto', 'Concept')}</div>` : ''}<h1>${esc(title)}</h1>
  ${example ? '' : `<p class="ask">${question}</p>`}<p>${desc}</p>
  ${
    example
@@ -69,7 +69,8 @@ function watch() {
     id = l.prompts[page === 16 ? variant : 0].stem;
   const dialog = document.createElement('dialog');
   dialog.setAttribute('aria-labelledby', 'movieTitle');
-  dialog.innerHTML = `<div class="rail"><strong id="movieTitle">Barista · BRI-${id} · Copilot CLI · ${t('Vídeo en castellano', 'Spanish recording · English guide')}</strong><button autofocus>${t('Cerrar', 'Close')} ×</button></div>
+  dialog.innerHTML = `<div class="rail"><strong id="movieTitle">${esc(l.demoTitle)}</strong><button autofocus>${t('Cerrar', 'Close')} ×</button></div>
+ <div class="lesson-label">BRI-${id} · Copilot CLI · ${t('Vídeo en castellano', 'Spanish recording · English guide')}</div>
  <p class="purpose">${esc(l.focus)}</p><video playsinline controls src="recordings/BRI-${id}.mp4"></video><p class="watch" id="cue"></p>${segmentButtons(id)}<details><summary>${t('Qué demuestra la grabación', 'What the recording establishes')}</summary><p>${esc(l.observe)}</p><p>${esc(l.basis)}</p>${evidenceLinks(labs[page / 2 - 5])}</details>
  <div class="rail"><a href="${url(page / 2 - 4, 2)}">${t('Hacer el ejercicio', 'Try the exercise')} →</a><a href="${url(page / 2 - 4, 1)}">${t('Ver prompt y código', 'See prompt and code')} →</a></div>`;
   $('#reader').append(dialog);

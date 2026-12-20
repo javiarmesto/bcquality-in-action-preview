@@ -1,6 +1,8 @@
-# BRI-02 · Would you approve the Add Comment plan?
+# BRI-02 · How to test that a note is saved against the right incident
 
-Step 4 of the Add Comment plan checks that a confirmed note is visible. There are two paths in AL. SubPageLink connects the comments pane to the card. AddComment receives the record for the write. Investigate what might fail even with a correctly configured pane.
+al-plan-guidance
+
+Barista tracks service incidents in Business Central. Technicians want to add notes from an incident card. The plan checks that a note appears after reopening the card. To verify where the note was saved, compare what the pane displays with the rows written to the comment table.
 
 At 10:00 Ana enters “A seal is missing” on I1. I2 belongs to the same customer. OK must append a single User note to I1. Cancel must leave both histories unchanged. Reset to these two User notes from the same day for each trial, with no other sessions active.
 

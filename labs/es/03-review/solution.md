@@ -1,4 +1,6 @@
-# BRI-03 · ¿Bloquearías esta PR de cinco líneas?
+# BRI-03 · Cómo compartir una credencial entre usuarios de una sola empresa
+
+Una persona configura la clave de API de una empresa y otra la necesita en segundo plano. Verifica qué ámbitos permiten esa lectura sin que la clave esté disponible en la otra empresa.
 
 ## Una solución posible
 

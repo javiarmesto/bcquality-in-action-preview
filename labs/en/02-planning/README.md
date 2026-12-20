@@ -1,24 +1,24 @@
 [Workshop](../../../README.md) · [Castellano](../../es/02-planning/README.md)
 
-# BRI-02 · Would you approve the Add Comment plan?
+# BRI-02 · How to find missing tests in a development plan
 
-The developer included a functional test in the plan. What would you need before signing off on the work?
+Use al-plan-guidance to compare a feature request with a developer’s plan. Identify a defect that would pass the proposed test and write a check that would catch it.
 
-## Challenge a plan
+## How to review a development plan with BCQuality
 
 [al-plan-guidance](https://github.com/microsoft/BCQuality/blob/f42e4585f2c1e88b7e6aca5725e2979cc1b25ba7/skills/al-plan-guidance/SKILL.md) · 20 min · Testing
 
-al-plan-guidance examines an existing development plan. It reads the full proposal, looks for applicable practices and flags risks or missing checks. The workshop version is in preview. You decide what to change in the plan.
+The al-plan-guidance skill checks a written plan against BCQuality practices. Use its report to find an untested requirement and design a test that would expose a faulty implementation before development begins. This skill is in preview in the workshop version.
 
 **Existing plan → Requirement and guidance → Constraint and test**
 
 Supply the full development-plan. The app folder helps distinguish existing behaviour from the proposal. Look for a constraint in the report that you can turn into a test. When a rule covers automated tests and the plan proposes a manual one, explain which principle carries over.
 
-## Guided demo
+## Would the plan catch a note saved on Cancel?
 
-On the Barista card, Add Comment displays a message. A technician wants to write a note during a call and discard it if needed. The plan describes saving with OK. The ticket also requires a way to cancel. Read step 4, the only planned functional test.
+Barista is a Business Central extension for managing equipment faults. Technicians want to add notes from the incident card. Today Add Comment only displays a message. The requirement lets them save or discard their note. Step 4 is the developer’s entire functional test.
 
-**Before watching** · Watch for two separate questions. What does the card already do? What behaviour did the author forget to test?
+**Before watching** · The agent reviews a plan before the dialog exists. Compare the buttons technicians need with the actions tested in step 4. Watch for the limitation the agent reports at the end.
 
 - BRI-02 · 01:20 · Which action is missing from step 4?
 - BRI-02 · 01:26 · What limit does the agent report?
@@ -48,16 +48,18 @@ The agent finds the existing link and flags the missing Cancel test. It reports 
 
 </details>
 
-## From demo to exercise
+## How to test that a note is saved against the right incident
 
-Step 4 of the Add Comment plan checks that a confirmed note is visible. There are two paths in AL. SubPageLink connects the comments pane to the card. AddComment receives the record for the write. Investigate what might fail even with a correctly configured pane.
+Barista tracks service incidents in Business Central. Technicians want to add notes from an incident card. The plan checks that a note appears after reopening the card. To verify where the note was saved, compare what the pane displays with the rows written to the comment table.
+
+### How to tell a display problem from a write error
 
 You reopen the card and see the new note. What would distinguish a display issue from a write to the wrong record?
 
 - A. Compare stored rows by key with the rows shown in the pane.
 - B. Refresh the card and check for a duplicate note.
 
-## Your exercise
+### Your exercise
 
 At 10:00 Ana enters “A seal is missing” on I1. I2 belongs to the same customer. OK must append a single User note to I1. Cancel must leave both histories unchanged. Reset to these two User notes from the same day for each trial, with no other sessions active.
 

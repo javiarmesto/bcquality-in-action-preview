@@ -48,6 +48,19 @@ assert.match(card, /action\(Resolve\)[^]*?BRIIncidentMgt.ResolveIncident/);
 for (const lab of labs) {
   const keys = [];
   for (const lang of ['es', 'en']) {
+    const lesson = lab[lang];
+    const titles = [lesson.title, lesson.demoTitle, lesson.exerciseTitle, lesson.solutionTitle];
+    assert.equal(new Set(titles).size, 4, lab.id + ' · distinct titles for direct links');
+    assert(titles.every((t) => t && t.length >= 20));
+    assert(lesson.goal.includes(lab.skill) && lesson.transfer && lesson.recap);
+    const folder = 'labs/' + lang + '/' + lab.slug + '/';
+    for (const [file, title] of [
+      ['README.md', lesson.title],
+      ['worksheet.md', lesson.exerciseTitle],
+      ['solution.md', lesson.solutionTitle],
+    ]) {
+      assert(read(folder + file).includes('# BRI-' + lab.id + ' · ' + title));
+    }
     const {
       practice: { title, labels, rows },
       protocol,

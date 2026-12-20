@@ -1,24 +1,24 @@
 [Workshop](../../../README.md) · [Castellano](../../es/03-review/README.md)
 
-# BRI-03 · Would you block this five-line PR?
+# BRI-03 · How to verify a security finding in an AL code review
 
-The assistant wants to block a proposed change. How would you judge the finding?
+Use al-code-review to examine a proposal for storing a provider’s API key. Decide which parts of the review you can support with the AL change and which require the base table definition.
 
-## Review code
+## How to review an AL change with BCQuality
 
 [al-code-review](https://github.com/microsoft/BCQuality/blob/f42e4585f2c1e88b7e6aca5725e2979cc1b25ba7/skills/al-code-review/SKILL.md) · 15 min · Security
 
-al-code-review checks an AL change against relevant practices. A pull request (PR) proposes merging code. Its diff shows which lines were added or removed. To defend a finding, identify the line, explain its effect and verify the cited rule.
+The al-code-review skill checks code against BCQuality practices. In a pull request (PR), the diff shows the lines added and removed. Start with the line the agent flags and check whether the cited rule supports the recommendation.
 
 **PR diff → Line and applicable rule → Verifiable finding**
 
 Set the scope. Use pr-diff for a particular change, file-path for one file or folder-path for a directory. If the agent makes a claim about a table outside the diff, ask for the table definition and symbol version before accepting that part of the report.
 
-## Guided demo
+## The risk of storing an API key in a text field
 
-Barista needs to send incidents to a provider. The pull request proposes storing its API key in sales setup. The five lines shown are the entire change. The export is still pending. What can you prove from this diff?
+Barista tracks equipment faults in Business Central. To send incidents to a provider, a developer proposes adding a field to sales setup. These five lines of AL are the entire change. No key has been stored and the export process is still pending.
 
-**Before watching** · Separate two claims in the recording. The agent questions where the key would be stored and says all companies would see the same data. What evidence does each claim need?
+**Before watching** · The agent questions the use of Text[250] and claims all companies would share the key. Locate the line supporting the first claim and the evidence the presenter supplies to check the second.
 
 - BRI-03 · 00:35 · What proves the table is global?
 - BRI-03 · 00:49 · Who supplies the evidence?
@@ -45,18 +45,20 @@ The agent correctly questions the field but mistakenly calls the table global. T
 
 </details>
 
-## From demo to exercise
+## How to choose a credential scope in IsolatedStorage
 
-This PR proposes storing a provider API key in a Text[250] field. The author suggests hiding the page control and retaining CustomerContent. The agent challenges the storage choice and claims that the table shares rows across companies. The BC 29 symbols contradict the latter claim.
+In a Business Central extension, one person configures an API key and a different user runs the job that needs it. Each company must be able to rotate its key independently. Compare three ways to scope the credential in IsolatedStorage, the extension’s isolated store.
 
-After removing the claim “the table is global”, what changes in the review?
+### What the field type tells you and when you need the table definition
+
+A developer proposes a Text[250] field for the key. The agent objects that the table shares rows across companies. You check its definition and find that rows are company-specific. What changes in the review?
 
 - A. We can accept the field if each company has its own account.
 - B. Revise the scope explanation. Keep the objection to the field.
 
-## Your exercise
+### Your exercise
 
-New information for this exercise. A and B rotate keys independently. Ana configures A only. The job queue runs as Luis and must read its own company’s configuration. Compare three IsolatedStorage designs within one module using the same logical key and a dummy value. Both users can run the test. Start with empty storage for each design.
+There are two companies, A and B. Ana configures a key for A only. The job queue runs as Luis and must read its own company’s configuration. Compare three IsolatedStorage designs within one module using the same logical key and a dummy value. Both users can run the test. Start with empty storage for each design.
 
 | DataScope | Partition within the module |
 | --- | --- |

@@ -1,24 +1,24 @@
 [Workshop](../../../README.md) · [Castellano](../../es/04-feature/README.md)
 
-# BRI-04 · Who owns the callback?
+# BRI-04 · How to design an AL feature before planning the work
 
-The team wants someone to accept a handover. What must be decided before you can estimate the change?
+Use the experimental al-feature-design skill to decide where to store a handover request and who may accept it. Then challenge the design with two users acting on the same incident from different sessions.
 
-## Design a feature
+## How to turn a requirement into an AL design
 
 [al-feature-design](https://github.com/microsoft/BCQuality/blob/63d8cb1e909872e161bea39de2bd92a54fb92bd0/skills/al-feature-design/SKILL.md) · 20 min · Data modeling
 
-al-feature-design starts from a request and the repository. It proposes AL objects, state changes, data flow and tests, and identifies questions for the team. The recording uses the experimental PR 293 pilot separately from the BCQuality 1.11 snapshot used in the other demos.
+The experimental al-feature-design skill reads the feature request and the existing code. It proposes AL objects, state changes and tests and identifies decisions for the team. The recording uses the PR 293 pilot separately from the BCQuality 1.11 snapshot used in the other demos.
 
 **User request → Objects and states → Design and open decisions**
 
 In the design, find the owner of the state, the operation that may change it and the record left when it succeeds. Separate sourced decisions from those needing team agreement. An approved design can inform the plan you would review with Planning.
 
-## Guided demo
+## How to hand over an incident without leaving it unassigned
 
-David’s shift is ending and a customer expects a call. Today AssignIncident changes technicians immediately. Support wants David to remain responsible until someone accepts. Choose who can take over and consider what the server should reject.
+Barista tracks equipment faults in Business Central. AssignIncident currently changes the technician immediately. David’s shift is ending and a customer expects his call. Support wants him to remain responsible until another technician accepts. Choose who may accept and compare that policy with the agent’s design.
 
-**Before watching** · Pick a recording. In A watch who may accept. In B consider two authorised technicians acting at the same time. Neither handover is implemented.
+**Before watching** · The agent proposes a design that has yet to be implemented. In variant A, check how the system would identify the one person authorised to accept. In B, look for what would prevent two technicians from accepting the same handover.
 
 - BRI-04-A · 01:03 · What is proposed for Bob?
 - BRI-04-A · 01:27 · Is a proposal confused with code?
@@ -54,18 +54,20 @@ In A, the final follow-up corrects a mix-up between reassignment today and accep
 
 </details>
 
-## From demo to exercise
+## How to prevent conflicting changes from two Business Central sessions
 
-Today AssignIncident immediately changes the assignee. Support wants David to remain responsible until another technician accepts. In variant A only Carmen may accept. In B any authorised technician on shift may accept, including Carmen and Bob.
+In Barista, an extension for managing equipment faults, David asks another technician to take over an incident. While Carmen has the request open, David resolves the fault. What should the server check when Carmen selects Accept on a screen that still shows the incident as open?
 
-Variant A. Bob submits Carmen’s active technician code. What would prevent him from accepting as Carmen?
+### How to verify who is accepting a handover
+
+David offers the handover to Carmen alone. Bob, another technician, submits Carmen’s active technician code. What would prevent him from accepting as Carmen?
 
 - A. Look up the code in BRI Support Technician and check Active.
 - B. Resolve the signed-in user to a technician through a trusted mapping and compare with the recipient.
 
-## Your exercise
+### Your exercise
 
-Start with an In Progress incident assigned to David and a pending handover Carmen can accept under either variant. For this exercise Support proposes two rules. Only the current assignee may resolve, and resolving cancels a pending handover. David has a valid resolution summary. Both opened the card before the first change. Reset for each trial.
+Start with an In Progress incident assigned to David and a pending handover Carmen is authorised to accept. For this exercise Support proposes two rules. Only the current assignee may resolve, and resolving cancels a pending handover. David has a valid resolution summary. Both opened the card before the first change. Reset for each trial.
 
 **What should happen to the second operation?**
 

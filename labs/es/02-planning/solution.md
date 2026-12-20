@@ -1,4 +1,6 @@
-# BRI-02 · ¿Aprobarías el plan de Add Comment?
+# BRI-02 · Qué debe cambiar en el historial al aceptar o cancelar una nota
+
+El plan permite escribir una nota desde una ficha de incidencia. Contrasta cada prueba con el historial original de las dos incidencias. Comprueba qué fila cambió, quién la escribió y en qué momento.
 
 ## Una solución posible
 

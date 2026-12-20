@@ -35,7 +35,7 @@ function say(s) {
 const url = (lab = 0, st = 0, l = lang, v = variant) =>
   '#' + l + (lab ? '/' + lab + '/' + st + (lab === 4 ? '/' + (v ? 'B' : 'A') : '') : '');
 const stages = () =>
-  t(['Concepto', 'Demo', 'Ejercicio', 'Contraste'], ['Concept', 'Demo', 'Exercise', 'Debrief']);
+  t(['Concepto', 'Demo', 'Ejercicio', 'Solución'], ['Concept', 'Demo', 'Exercise', 'Solution']);
 const ext = (u, s) => '<a target="_blank" rel="noopener noreferrer" href="' + u + '">' + esc(s) + ' ↗</a>';
 function pathList() {
   return (
@@ -444,7 +444,7 @@ function chapter() {
   if (step === 0) {
     body =
       '<p class="lead">' +
-      l.intro +
+      esc(l.goal) +
       '</p><p>' +
       l.theory +
       '</p>' +
@@ -454,13 +454,7 @@ function chapter() {
       '</div><p>' +
       l.protocol +
       '</p>';
-    body +=
-      '<h2>' +
-      t('La pregunta en Barista', 'The question in Barista') +
-      '</h2><p>' +
-      l.demo +
-      '</p>' +
-      options(l);
+    body += '<h2>' + esc(l.demoTitle) + '</h2><p>' + l.demo + '</p>' + options(l);
   } else if (step === 1) {
     body =
       '<p>' +
@@ -531,7 +525,7 @@ function chapter() {
         .map((r) => file(r))
         .join('') +
       '</details><h2>' +
-      t('De la demo al ejercicio', 'From demo to exercise') +
+      esc(l.checkpointLabel) +
       '</h2><p>' +
       l.checkpoint[0] +
       '</p><div class="quiz">' +
@@ -542,7 +536,7 @@ function chapter() {
             '<button data-answer="' +
             j +
             '" aria-pressed="' +
-            (s.quizVersion === 3 && s.answer === j) +
+            (s.quizVersion === (i === 1 ? 4 : 3) && s.answer === j) +
             '">' +
             'AB'[j] +
             ' · ' +
@@ -583,7 +577,9 @@ function chapter() {
       '</textarea><p class="fine" id="saveInfo"></p>';
   } else {
     body =
-      '<p>' +
+      '<p class="lead">' +
+      esc(l.recap) +
+      '</p><p>' +
       l.task +
       '</p>' +
       grid(l.fixture, t('Datos de partida', 'Starting data')) +
@@ -646,19 +642,16 @@ function chapter() {
       'Avance por autoevaluación. Puedes volver a cualquier laboratorio.',
       'Self-assessed progress. Revisit any lab at any time.',
     ) +
-    '</p></aside><article><h1>' +
-    l.title +
+    '</p></aside><article><div class="lesson-label">' +
+    esc(skillNames[i - 1]) +
+    ' · ' +
+    esc(a.skill) +
+    ' · ' +
+    n[step] +
+    '</div><h1>' +
+    esc([l.title, l.demoTitle, l.exerciseTitle, l.solutionTitle][step]) +
     '</h1>' +
     bar +
-    '<p class="study-context">' +
-    t(
-      'Barista gestiona incidencias de cafeteras en Business Central. En este laboratorio vas a ',
-      'Barista tracks coffee machine incidents in Business Central. In this lab you will ',
-    ) +
-    l.name.toLowerCase() +
-    ' · ' +
-    a.skill +
-    '</p>' +
     body +
     (step === 3
       ? '<p><a href="' +
@@ -690,9 +683,10 @@ function bindNotes() {
           'Local notes are shared across languages. Export before switching devices.',
         ));
   bindPractice(l, s);
-  if (s.quizVersion !== 3) {
+  const quizVersion = i === 1 ? 4 : 3;
+  if (s.quizVersion !== quizVersion) {
     s.answer = null;
-    s.quizVersion = 3;
+    s.quizVersion = quizVersion;
   }
   const feedback = () => {
     $('.feedback').textContent =
@@ -785,7 +779,7 @@ document.addEventListener('click', async (e) => {
             '## BRI-' +
             a.id +
             ' · ' +
-            l.title +
+            l.exerciseTitle +
             '\n\n' +
             l.practice.rows
               .map(

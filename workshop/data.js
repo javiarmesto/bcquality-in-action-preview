@@ -65,17 +65,23 @@ window.BRI={
         }
       ],
       "en": {
-        "title": "What does “My Open Incidents” count?",
-        "name": "Look up a rule",
+        "goal": "An AL review raises two questions about a Business Central counter. Does the field need an explicit data classification? Why does it still count resolved incidents? Check which question al-knowledge can answer and what you need to investigate in the formula.",
+        "demoTitle": "Why a FlowField can still count resolved incidents",
+        "exerciseTitle": "How to spot a faulty filter even when the count looks right",
+        "solutionTitle": "Why two AL filters can return the same count",
+        "recap": "Support needs pending incidents with no technician. Compare the IDs each filter returns. This can reveal a missing incident even when the count looks right.",
+        "checkpointLabel": "What you need to validate a count",
+        "title": "How to check a BCQuality answer against AL code",
+        "name": "Verify an AL rule",
         "minutes": 15,
-        "intro": "Why would a question about a counter lead you to a privacy article?",
-        "theory": "al-knowledge answers a development question using the available articles. Ask whether a calculated field needs an explicit data classification. Then open the citation. Does it also explain the value a particular user sees?",
+        "intro": "A code reviewer asks you to add DataClassification to a calculated field. Which source would you consult before making the change?",
+        "theory": "The al-knowledge skill looks for an answer in BCQuality articles and cites the supporting rule. Check the AL declaration to see whether the rule applies to your field. To understand the value it returns, read the formula.",
         "flow": [
           "Focused question",
           "Article and scope",
           "Sourced answer"
         ],
-        "demo": "David has just resolved a coffee machine fault in Barista. Support expects it to drop out of My Open Incidents. The count stays the same. Before blaming the page, read the two conditions a row must meet to be counted.",
+        "demo": "Barista is a Business Central extension for managing equipment faults. David marks an incident as resolved, but My Open Incidents still shows three. This counter is a FlowField, a field calculated when read. Inspect the AL formula. Which statuses qualify and whose incidents does it count?",
         "observe": "The first lookup found no rule identifying the effective user. Asking about DataClassification surfaced a citation. The formula excludes Closed and Cancelled, so Resolved passes the status condition. OnOpenPage does not explicitly set the filter. Mapping user IDs to technicians still needs verification in two sessions.",
         "prompt": "In AL for Business Central 29, should I explicitly declare DataClassification on a Count FlowField and the FlowFilter it uses? What does that rule imply for the classification of the underlying stored fields?",
         "quiz": [
@@ -108,14 +114,14 @@ window.BRI={
           "Require a blank Assigned To and one of the four agreed statuses. With the five rows isolated, open the cue and compare the list filters and IDs with {U1, U2}. Proposal A returns {U1, U3}. Both counts are 2. DrillDownPageId identifies the page, but the filters it receives still need checking."
         ],
         "bridge": "You separated a documented rule from a prediction about existing code. Planning gives you a different input, a written proposal. Would its tests catch a faulty implementation?",
-        "focus": "Listen for the change of question. Before reading the answer, identify the value you would need to observe to establish which technician is signed in.",
+        "focus": "The agent finds no rule explaining which technician sees each incident. To see what BCQuality can answer, the presenter asks whether the calculated field needs an explicit DataClassification. That brings up a Privacy article. What does the citation establish?",
         "basis": "A FlowField uses CalcFormula to compute its value. A FlowFilter supplies a temporary filter on the record variable. Both are classified as SystemMetadata automatically. If the formula reads personal data, check the classification of the stored field. To explain the count, trace Assigned To to the technician code and inspect the effective filter before CalcFields.",
         "checkpoint": [
-          "Two sessions both show 2 under My Open Incidents. How would you check whether the filter distinguishes the technicians?",
-          "Recalculate the total after refreshing both pages.",
-          "Compare expected codes, effective filters and included IDs.",
+          "Suppose there are seven unassigned incidents. The counter shows seven and opens a list of seven rows. Which comparison would reveal a wrong incident?",
+          "Compare the counter with the number of rows in the list.",
+          "Compare the listed IDs with the IDs that meet Support’s requirement.",
           1,
-          "Different sets can have the same size. Use two technicians with distinct, known assignments. Also check the list filters when opening the cue."
+          "The counter and list could use the same faulty filter. Work out which rows qualify from their status and assignment independently. Then compare the IDs."
         ],
         "fixture": [
           [
@@ -189,8 +195,8 @@ window.BRI={
           ]
         ],
         "depthAnswer": "Both predicates give the same result today. The exclusion list would automatically include On Hold. Add a hypothetical unassigned U6 in that state and agree with Support whether to count it before changing the rule.",
-        "transfer": "Switch to Unassigned Incidents. Support wants to see work still waiting for a technician. A proposed fix could show the expected count and still hide an urgent incident.",
-        "heading": "Knowledge · What does the source establish?",
+        "transfer": "Barista is a Business Central extension for managing equipment faults. Support uses the Unassigned Incidents counter to distribute work. An incident missing from that list could go unattended. Compare three AL filters and propose a condition that meets Support’s requirement.",
+        "heading": "How to look up an AL rule with BCQuality",
         "protocol": "The skill takes your exact question as its knowledge-query, looks for a rule, reads the full article and returns a response with its sources. If the collection cannot answer the question, record that gap. You investigate the code separately.",
         "follow": "After reading the response, open BRIIncidentCue and BRIIncidentActivities. Trace the field from CalcFormula to OnOpenPage. Note what value David needs in User ID Filter and where you could observe it. The recording reformulates the query. The prompt builds on the second question by asking about the stored fields too.",
         "practice": {
@@ -219,7 +225,7 @@ window.BRI={
             ]
           ]
         },
-        "ticket": "# BRI-01 · What counts as “my open incidents”?\n\nA technician reports resolved incidents in My Open Incidents. Support wants new, in-progress and pending incidents assigned to the signed-in technician.\n\nEstablish how Barista computes the number, which identifier represents an assignment and what to check on drill-down. Assume neither a count nor a user-to-technician mapping.",
+        "ticket": "# BRI-01 · The pending work count includes resolved incidents\n\nA technician reports resolved incidents in My Open Incidents. Support wants new, in-progress and pending incidents assigned to the signed-in technician.\n\nEstablish how Barista computes the number, which identifier represents an assignment and what to check on drill-down. Assume neither a count nor a user-to-technician mapping.",
         "plan": "",
         "prompts": [
           {
@@ -230,17 +236,23 @@ window.BRI={
         ]
       },
       "es": {
-        "title": "¿Qué cuenta «Mis incidencias abiertas»?",
-        "name": "Consultar una regla",
+        "goal": "En una revisión de AL surgen dos dudas sobre un contador de Business Central. ¿Hay que declarar cómo se clasifican sus datos? ¿Por qué sigue contando incidencias resueltas? Vas a comprobar hasta dónde llega la respuesta de al-knowledge y qué debes investigar en la fórmula.",
+        "demoTitle": "Por qué un FlowField puede contar incidencias ya resueltas",
+        "exerciseTitle": "Cómo detectar un filtro incorrecto aunque el total coincida",
+        "solutionTitle": "Por qué dos filtros de AL pueden dar el mismo total",
+        "recap": "El equipo de soporte quiere ver las incidencias que siguen pendientes y aún no tienen técnico. Compara los identificadores que devuelve cada filtro. Esa comparación permite detectar una incidencia que falta aunque la cifra parezca correcta.",
+        "checkpointLabel": "Qué datos necesitas para validar el recuento",
+        "title": "Cómo contrastar una respuesta de BCQuality con el código AL",
+        "name": "Verificar una regla de AL",
         "minutes": 15,
-        "intro": "¿Por qué aparece un artículo sobre privacidad cuando preguntas por un contador?",
-        "theory": "al-knowledge responde a una pregunta de desarrollo a partir de los artículos disponibles. Prueba a preguntar si un campo calculado necesita una clasificación de datos explícita. Luego abre la cita. ¿Te permite explicar también el valor que ve un usuario?",
+        "intro": "En una revisión de código te piden añadir DataClassification a un campo calculado. ¿Qué fuente consultarías antes de cambiarlo?",
+        "theory": "La skill al-knowledge busca una respuesta en los artículos de BCQuality y cita la regla que la respalda. Para saber si la regla se aplica a tu campo, comprueba cómo está declarado en AL. Para saber qué valor devuelve, tendrás que leer la fórmula.",
         "flow": [
           "Pregunta concreta",
           "Artículo y alcance",
           "Respuesta con fuentes"
         ],
-        "demo": "En Barista, David acaba de resolver la avería de una cafetera. Soporte espera que desaparezca de «Mis incidencias abiertas». La cifra sigue igual. Antes de buscar un fallo en la página, lee las dos condiciones que usa My Open Incidents para contar una fila.",
+        "demo": "Barista es una extensión de Business Central para gestionar averías. David marca una incidencia como resuelta, pero el contador «Mis incidencias abiertas» sigue en tres. El contador es un FlowField, un campo que calcula su valor al consultarlo. Lee su fórmula en AL. ¿Qué estados admite y a qué técnico deben pertenecer las incidencias?",
         "observe": "La primera consulta no encuentra una regla que identifique al usuario efectivo. Al preguntar por DataClassification sí aparece una cita. La fórmula excluye Closed y Cancelled, de modo que Resolved supera la condición de estado. OnOpenPage no asigna explícitamente el filtro. Aún hay que comprobar la correspondencia entre usuario y técnico en dos sesiones.",
         "prompt": "En AL para Business Central 29, ¿debo declarar DataClassification explícitamente en un FlowField de tipo Count y en el FlowFilter que utiliza? ¿Qué implica la regla para la clasificación de los campos almacenados de origen?",
         "quiz": [
@@ -273,14 +285,14 @@ window.BRI={
           "Exigiría Assigned To vacío y uno de los cuatro estados acordados. Con las cinco filas aisladas, abriría el indicador y compararía sus filtros y los IDs de la lista con {U1, U2}. La propuesta A devuelve {U1, U3}. Ambas cifras son 2. DrillDownPageId identifica la página, pero hay que comprobar los filtros que recibe."
         ],
         "bridge": "Has separado una regla documentada de una predicción sobre código existente. En Planning cambia el material. Encontrarás una propuesta escrita y tendrás que decidir si sus pruebas descubrirían un fallo.",
-        "focus": "Busca el momento en que cambia la pregunta. Antes de leer la respuesta, di qué dato necesitarías observar para identificar al técnico conectado.",
+        "focus": "El agente no encuentra una regla que explique qué técnico ve cada incidencia. Para comprobar qué sí puede contestar BCQuality, el ponente pregunta si el campo calculado necesita declarar DataClassification. Ahí aparece el artículo de Privacy. ¿Qué permite concluir esa cita?",
         "basis": "Un FlowField calcula el valor con CalcFormula. Un FlowFilter aporta un filtro temporal a la variable de registro. La plataforma clasifica ambos como SystemMetadata. Si la fórmula lee datos personales, revisa la clasificación del campo almacenado. Para explicar el recuento, sigue Assigned To hasta el código de técnico y comprueba el filtro efectivo antes de CalcFields.",
         "checkpoint": [
-          "Dos sesiones muestran un total de 2 en My Open Incidents. ¿Qué comprobarías para saber si el filtro distingue a los técnicos?",
-          "Recalcular el total tras actualizar ambas páginas.",
-          "Comparar los códigos esperados, el filtro efectivo y los IDs incluidos.",
+          "Imagina que hay siete incidencias sin asignar. El contador marca siete y al abrirlo aparecen siete filas. ¿Qué comparación detectaría que se ha incluido una incidencia equivocada?",
+          "Comparar la cifra del contador con el número de filas de la lista.",
+          "Comparar los identificadores de la lista con los que cumplen el requisito de Soporte.",
           1,
-          "Dos conjuntos diferentes pueden tener el mismo tamaño. Usa dos técnicos con incidencias conocidas y distintas. Comprueba también los filtros de la lista al abrir el indicador."
+          "El contador y la lista podrían compartir el mismo filtro equivocado. Calcula por separado qué filas deben entrar según el estado y la asignación. Después contrasta sus identificadores."
         ],
         "fixture": [
           [
@@ -354,8 +366,8 @@ window.BRI={
           ]
         ],
         "depthAnswer": "Ambas condiciones dan el mismo resultado hoy. La lista de exclusión admitiría On Hold automáticamente. Añade U6 sin técnico con ese estado hipotético y acuerda con Soporte si debe contar antes de cambiar la regla.",
-        "transfer": "Cambia de indicador. En «Incidencias sin asignar», Soporte quiere saber qué trabajo sigue esperando técnico. Una corrección puede dar la cifra esperada y seguir ocultando una incidencia urgente.",
-        "heading": "Knowledge · ¿Qué respalda la cita?",
+        "transfer": "Barista es una extensión de Business Central para gestionar averías. El equipo de soporte usa el contador «Incidencias sin asignar» para repartir el trabajo. Si falta una incidencia, puede quedarse sin atender. Vas a comparar tres filtros de AL y proponer una condición que cumpla el requisito de Soporte.",
+        "heading": "Cómo consultar una regla de AL con BCQuality",
         "protocol": "La skill recibe el texto exacto de tu pregunta como knowledge-query. Busca la regla, lee el artículo completo y devuelve una respuesta con sus fuentes. Si la colección no cubre la duda, conserva ese límite. La investigación del código empieza después, contigo.",
         "follow": "Después de leer la respuesta, abre BRIIncidentCue y BRIIncidentActivities. Sigue el campo desde CalcFormula hasta OnOpenPage. Anota qué valor necesitaría User ID Filter para David y dónde podrías observarlo. La consulta del vídeo se reformuló. El prompt retoma la segunda pregunta y añade la revisión de los campos de origen.",
         "practice": {
@@ -384,7 +396,7 @@ window.BRI={
             ]
           ]
         },
-        "ticket": "# BRI-01 · ¿Qué significa «mis incidencias abiertas»?\n\nUn técnico ve incidencias resueltas en el contador My Open Incidents. Para Soporte, cuentan las nuevas, en curso y pendientes de respuesta, siempre que estén asignadas al técnico que ha iniciado sesión.\n\nNecesitamos averiguar cómo calcula Barista esa cifra, qué identificador usa para asignar el trabajo y qué comprobar en la lista al abrir el indicador. Reproduce el análisis sin presuponer una cifra ni una correspondencia entre usuario y técnico.",
+        "ticket": "# BRI-01 · El contador de trabajo pendiente incluye incidencias resueltas\n\nUn técnico ve incidencias resueltas en el contador My Open Incidents. Para Soporte, cuentan las nuevas, en curso y pendientes de respuesta, siempre que estén asignadas al técnico que ha iniciado sesión.\n\nNecesitamos averiguar cómo calcula Barista esa cifra, qué identificador usa para asignar el trabajo y qué comprobar en la lista al abrir el indicador. Reproduce el análisis sin presuponer una cifra ni una correspondencia entre usuario y técnico.",
         "plan": "",
         "prompts": [
           {
@@ -447,17 +459,23 @@ window.BRI={
         }
       ],
       "en": {
-        "title": "Would you approve the Add Comment plan?",
-        "name": "Challenge a plan",
+        "goal": "Use al-plan-guidance to compare a feature request with a developer’s plan. Identify a defect that would pass the proposed test and write a check that would catch it.",
+        "demoTitle": "Would the plan catch a note saved on Cancel?",
+        "exerciseTitle": "How to test that a note is saved against the right incident",
+        "solutionTitle": "What should change in the history on OK and Cancel?",
+        "recap": "The plan lets technicians enter notes from an incident card. Check each test against the original histories of both incidents. Identify which row changed, who wrote it and when.",
+        "checkpointLabel": "How to tell a display problem from a write error",
+        "title": "How to find missing tests in a development plan",
+        "name": "Find gaps in test coverage",
         "minutes": 20,
-        "intro": "The developer included a functional test in the plan. What would you need before signing off on the work?",
-        "theory": "al-plan-guidance examines an existing development plan. It reads the full proposal, looks for applicable practices and flags risks or missing checks. The workshop version is in preview. You decide what to change in the plan.",
+        "intro": "A functional test covers every step needed to save a value. Is that enough to approve the plan?",
+        "theory": "The al-plan-guidance skill checks a written plan against BCQuality practices. Use its report to find an untested requirement and design a test that would expose a faulty implementation before development begins. This skill is in preview in the workshop version.",
         "flow": [
           "Existing plan",
           "Requirement and guidance",
           "Constraint and test"
         ],
-        "demo": "On the Barista card, Add Comment displays a message. A technician wants to write a note during a call and discard it if needed. The plan describes saving with OK. The ticket also requires a way to cancel. Read step 4, the only planned functional test.",
+        "demo": "Barista is a Business Central extension for managing equipment faults. Technicians want to add notes from the incident card. Today Add Comment only displays a message. The requirement lets them save or discard their note. Step 4 is the developer’s entire functional test.",
         "observe": "The agent finds the existing link and flags the missing Cancel test. It reports partial coverage, having read only part of the architect instructions. The dialog is still a proposal. Saving on Cancel is a possible defect this test would miss.",
         "prompt": "Review all of plan.md as the development-plan for the extension in app/. Compare the plan with the ticket and page 50913. Assess whether the functional test would catch violations of the requirement. Distinguish grounded constraints, analogies and outstanding checks. Preserve the original plan.",
         "quiz": [
@@ -485,7 +503,7 @@ window.BRI={
           "Given the same starting rows, when Ana cancels on I1 and reopens both cards, then both collections match the baseline field for field. SubPageLink controls visibility. The record passed to AddComment determines the write. Both tests are proposals."
         ],
         "bridge": "Plans help anticipate defects. Once there is a pull request, the author needs to know which line to change and why.",
-        "focus": "Watch for two separate questions. What does the card already do? What behaviour did the author forget to test?",
+        "focus": "The agent reviews a plan before the dialog exists. Compare the buttons technicians need with the actions tested in step 4. Watch for the limitation the agent reports at the end.",
         "basis": "The Testing article covers automated tests. A handler simulates a UI interaction. Its execution shows that the interaction took place. To learn whether the action saved a note, inspect the history. We apply that principle to the manual test here. The ticket defines what Cancel should do.",
         "checkpoint": [
           "You reopen the card and see the new note. What would distinguish a display issue from a write to the wrong record?",
@@ -545,8 +563,8 @@ window.BRI={
           ]
         ],
         "depthAnswer": "Under that ordering both would calculate (I1, 20000). The primary key prevents duplicate keys. In a controlled test use two distinct texts, record success or failure per session and match each confirmation to its row. Check for blocking, errors or retries. The snippet alone cannot establish the runtime ordering.",
-        "transfer": "Step 4 of the Add Comment plan checks that a confirmed note is visible. There are two paths in AL. SubPageLink connects the comments pane to the card. AddComment receives the record for the write. Investigate what might fail even with a correctly configured pane.",
-        "heading": "Planning · Which bug would pass the test?",
+        "transfer": "Barista tracks service incidents in Business Central. Technicians want to add notes from an incident card. The plan checks that a note appears after reopening the card. To verify where the note was saved, compare what the pane displays with the rows written to the comment table.",
+        "heading": "How to review a development plan with BCQuality",
         "protocol": "Supply the full development-plan. The app folder helps distinguish existing behaviour from the proposal. Look for a constraint in the report that you can turn into a test. When a rule covers automated tests and the plan proposes a manual one, explain which principle carries over.",
         "follow": "Read step 4 again. Find an implementation that would pass the test while violating the ticket. If using ALDC, check the trace for the instructions the architect read before assessing the report.",
         "practice": {
@@ -574,7 +592,7 @@ window.BRI={
             ]
           ]
         },
-        "ticket": "# BRI-02 · A technician needs to leave a note\n\nI am working on “Grinder not working”. The customer says the machine is out of service until a replacement part arrives. Add Comment shows a message and I cannot record the call.\n\nI want to write from the card, confirm and see the note immediately in this incident’s history. Dismissing the dialog must leave the history unchanged. My team needs to see who wrote the note and when. Earlier comments must remain untouched.",
+        "ticket": "# BRI-02 · Adding and discarding notes from the incident card\n\nI am working on “Grinder not working”. The customer says the machine is out of service until a replacement part arrives. Add Comment shows a message and I cannot record the call.\n\nI want to write from the card, confirm and see the note immediately in this incident’s history. Dismissing the dialog must leave the history unchanged. My team needs to see who wrote the note and when. Earlier comments must remain untouched.",
         "plan": "# BRI-02 · Proposed implementation of Add Comment\n\nDraft for review before development. Start on page 50913 with an existing incident.\n\n1. Replace the AddComment message on the card with a text entry dialog. Allow up to 2,048 characters and confirm with OK.\n2. On OK, pass the current record and text to BRI Incident Management.AddComment. Keep the existing comment table conventions for author and timestamp.\n3. Refresh the card on return so the Comments pane displays the new note. Keep the link by incident number.\n4. Build the extension. In a test company, open “Grinder not working” as the workshop user, enter “Customer waiting for the spare part” and confirm. Check the note appears and remains visible after reopening the card.\n\nThe change is ready when a technician can record a call without leaving the card.",
         "prompts": [
           {
@@ -586,17 +604,23 @@ window.BRI={
         "extra": null
       },
       "es": {
-        "title": "¿Aprobarías el plan de Add Comment?",
-        "name": "Revisar un plan",
+        "goal": "Con al-plan-guidance compararás una petición de mejora con el plan que ha escrito un desarrollador. Tendrás que encontrar un fallo que pasaría la prueba propuesta y añadir una comprobación que lo descubra.",
+        "demoTitle": "¿Detectaría la prueba que Cancelar también guarda la nota?",
+        "exerciseTitle": "Cómo probar que una nota se guarda en la incidencia correcta",
+        "solutionTitle": "Qué debe cambiar en el historial al aceptar o cancelar una nota",
+        "recap": "El plan permite escribir una nota desde una ficha de incidencia. Contrasta cada prueba con el historial original de las dos incidencias. Comprueba qué fila cambió, quién la escribió y en qué momento.",
+        "checkpointLabel": "Cómo distinguir un fallo de visualización de uno de escritura",
+        "title": "Cómo detectar pruebas que faltan en un plan de desarrollo",
+        "name": "Detectar pruebas que faltan",
         "minutes": 20,
-        "intro": "El desarrollador ha incluido una prueba funcional en el plan. ¿Qué necesitas para dar el visto bueno antes de escribir AL?",
-        "theory": "al-plan-guidance analiza un plan de desarrollo existente. Lee la propuesta completa, busca las prácticas aplicables y señala riesgos y comprobaciones que faltan. En la versión del taller está en vista previa. Tú decides qué cambiar en el plan.",
+        "intro": "Una prueba funcional cubre todos los pasos para guardar un dato. ¿Basta para aprobar el plan?",
+        "theory": "La skill al-plan-guidance compara un plan escrito con las prácticas de BCQuality. Puedes usar su informe para identificar qué requisito queda sin comprobar y diseñar una prueba que detecte el fallo antes de empezar a programar. Esta skill está en vista previa en la versión del taller.",
         "flow": [
           "Plan existente",
           "Requisito y guías",
           "Restricción y prueba"
         ],
-        "demo": "En la ficha de Barista, Add Comment muestra un mensaje. Un técnico quiere dejar una nota durante la llamada y poder descartarla si se equivoca. El plan explica cómo guardar la nota con Aceptar. El ticket también pide poder cancelar. Lee el paso 4, la única prueba funcional prevista.",
+        "demo": "En Barista, una extensión de Business Central para gestionar averías, los técnicos quieren dejar notas en la ficha de una incidencia. Hoy la acción Add Comment solo muestra un mensaje. El requisito pide poder guardar la nota o descartarla. El paso 4 del plan contiene toda la prueba funcional que propone el desarrollador.",
         "observe": "El agente encuentra el enlace del panel y detecta que falta Cancelar. Advierte que el informe es parcial. Solo leyó parte de las instrucciones del arquitecto. El diálogo sigue en el plan. Guardar al cancelar es un posible defecto que la prueba dejaría pasar.",
         "prompt": "Revisa plan.md íntegro como development-plan para la extensión de app/. Contrasta el plan con el ticket y con la ficha 50913. Evalúa si la prueba funcional detectaría incumplimientos del requisito. Distingue restricciones justificadas, recomendaciones por analogía y comprobaciones pendientes. Conserva el plan original.",
         "quiz": [
@@ -624,7 +648,7 @@ window.BRI={
           "Dadas las mismas dos filas iniciales, cuando Ana cancela la edición en I1 y reabre ambas fichas, entonces ambas colecciones coinciden campo por campo con el punto de partida. SubPageLink permite verlas. La llamada a AddComment decide dónde se escribe. Ambas pruebas quedan pendientes."
         ],
         "bridge": "Un plan permite anticipar fallos. Si ya hay código, el autor de la PR necesita saber qué línea cambiar y por qué.",
-        "focus": "Fíjate en dos preguntas distintas. ¿Qué hace ya la ficha? ¿Qué comportamiento se le ha olvidado probar al autor del plan?",
+        "focus": "El agente revisa el plan antes de que exista el diálogo. Compara los botones que necesita el técnico con las acciones que se prueban en el paso 4. Fíjate también en la limitación que reconoce el agente al final.",
         "basis": "El artículo de Testing habla de pruebas automatizadas. Un handler simula una interacción con la interfaz. Que se ejecute demuestra que hubo interacción. Para saber si la acción guardó una nota hay que inspeccionar el historial. En nuestra prueba manual aplicamos ese mismo criterio. El comportamiento de Cancelar viene del ticket.",
         "checkpoint": [
           "Al reabrir la ficha ves la nueva nota. ¿Qué evidencia separaría un fallo del panel de un error al guardar?",
@@ -684,8 +708,8 @@ window.BRI={
           ]
         ],
         "depthAnswer": "Con ese orden, ambas calcularían la clave (I1, 20000). La clave primaria impide dos filas iguales. En una prueba controlada usa dos textos diferentes, registra éxito o error por sesión y contrasta cada confirmación con su fila. Comprueba si hay bloqueo, error o reintento. El fragmento por sí solo no demuestra qué orden permitirá el entorno.",
-        "transfer": "En el plan de Add Comment, el paso 4 pide ver la nota después de aceptar. En AL hay dos recorridos distintos. SubPageLink relaciona el panel de comentarios con la ficha. AddComment recibe el registro en el que guardar la nota. Investiga qué puede fallar aunque el panel esté bien configurado.",
-        "heading": "Planning · ¿Qué fallo pasaría la prueba?",
+        "transfer": "Barista gestiona incidencias de servicio técnico en Business Central. Se quiere añadir una nota desde la ficha de cada incidencia. El plan comprueba que la nota se ve al reabrir la ficha. Para saber si se guardó donde corresponde, vas a comparar lo que muestra el panel con las filas que se escriben en la tabla de comentarios.",
+        "heading": "Cómo revisar un plan de desarrollo con BCQuality",
         "protocol": "Entrega el plan completo como development-plan. La carpeta de la aplicación permite distinguir lo que ya existe de lo que se propone. En el informe, busca una restricción que puedas convertir en prueba. Si una regla trata de pruebas automatizadas y el plan propone una prueba manual, explica qué principio puedes trasladar.",
         "follow": "Lee el paso 4 de nuevo. Busca una implementación que pase la prueba e incumpla el ticket. Si usas ALDC, comprueba en el registro qué instrucciones leyó el arquitecto antes de valorar su informe.",
         "practice": {
@@ -713,7 +737,7 @@ window.BRI={
             ]
           ]
         },
-        "ticket": "# BRI-02 · El técnico necesita dejar una nota\n\nEstoy atendiendo «Grinder not working». El cliente me confirma que la máquina está parada hasta que llegue el repuesto. Pulso Add Comment, aparece un mensaje y no puedo dejar constancia de la llamada.\n\nQuiero escribir desde la ficha, confirmar y ver la nota al momento junto al historial de esa incidencia. Si cierro el diálogo sin confirmar, el historial debe quedar intacto. Mis compañeros tienen que saber quién escribió la nota y cuándo. Los comentarios anteriores deben conservarse sin cambios.",
+        "ticket": "# BRI-02 · Añadir y descartar notas desde la ficha de incidencia\n\nEstoy atendiendo «Grinder not working». El cliente me confirma que la máquina está parada hasta que llegue el repuesto. Pulso Add Comment, aparece un mensaje y no puedo dejar constancia de la llamada.\n\nQuiero escribir desde la ficha, confirmar y ver la nota al momento junto al historial de esa incidencia. Si cierro el diálogo sin confirmar, el historial debe quedar intacto. Mis compañeros tienen que saber quién escribió la nota y cuándo. Los comentarios anteriores deben conservarse sin cambios.",
         "plan": "# BRI-02 · Propuesta de implementación de Add Comment\n\nBorrador para revisar antes de desarrollar. Partimos de la ficha 50913 de una incidencia que ya existe.\n\n1. Sustituir el mensaje de la acción AddComment de la ficha por una ventana de entrada. El técnico podrá escribir una nota de hasta 2.048 caracteres y confirmar con Aceptar.\n2. Al aceptar, entregar el registro actual y el texto a BRI Incident Management.AddComment. Mantener el formato que ya usa la tabla de comentarios para identificar al autor y la fecha.\n3. Actualizar la ficha al volver del diálogo para que aparezca la nota en el panel Comments. Conservar su vínculo con el número de incidencia.\n4. Compilar la extensión. En una empresa de pruebas, abrir «Grinder not working» con el usuario del taller, escribir «El cliente espera el repuesto» y confirmar. Comprobar que la nota aparece en la ficha y sigue ahí después de volver a abrirla.\n\nConsideraremos terminado el cambio cuando un técnico pueda registrar la llamada sin salir de la ficha.",
         "prompts": [
           {
@@ -741,17 +765,23 @@ window.BRI={
         }
       ],
       "en": {
-        "title": "Would you block this five-line PR?",
-        "name": "Review code",
+        "goal": "Use al-code-review to examine a proposal for storing a provider’s API key. Decide which parts of the review you can support with the AL change and which require the base table definition.",
+        "demoTitle": "The risk of storing an API key in a text field",
+        "exerciseTitle": "How to choose a credential scope in IsolatedStorage",
+        "solutionTitle": "How to share a credential across users within one company",
+        "recap": "One person sets up an API key for a company and another needs it in a background job. Check which scopes allow that read without making the same value available in another company.",
+        "checkpointLabel": "What the field type tells you and when you need the table definition",
+        "title": "How to verify a security finding in an AL code review",
+        "name": "Verify a security finding",
         "minutes": 15,
-        "intro": "The assistant wants to block a proposed change. How would you judge the finding?",
-        "theory": "al-code-review checks an AL change against relevant practices. A pull request (PR) proposes merging code. Its diff shows which lines were added or removed. To defend a finding, identify the line, explain its effect and verify the cited rule.",
+        "intro": "Your assistant recommends blocking a change over a security risk. What would it need to show before you asked the author to fix it?",
+        "theory": "The al-code-review skill checks code against BCQuality practices. In a pull request (PR), the diff shows the lines added and removed. Start with the line the agent flags and check whether the cited rule supports the recommendation.",
         "flow": [
           "PR diff",
           "Line and applicable rule",
           "Verifiable finding"
         ],
-        "demo": "Barista needs to send incidents to a provider. The pull request proposes storing its API key in sales setup. The five lines shown are the entire change. The export is still pending. What can you prove from this diff?",
+        "demo": "Barista tracks equipment faults in Business Central. To send incidents to a provider, a developer proposes adding a field to sales setup. These five lines of AL are the entire change. No key has been stored and the export process is still pending.",
         "observe": "The agent correctly questions the field but mistakenly calls the table global. The presenter supplies BC 29 symbol evidence. The agent revises the scope. That changes who could be affected. The storage concern remains.",
         "prompt": "Review labs/BRI-03.diff as an AL pr-diff for Business Central 29. Focus on Security in the five added lines. The ticket gives the intent. The .TableExt.al file is the pre-change extension. Support any finding with a location, source, impact and alternative. Separate what can be checked here from claims requiring further evidence.",
         "quiz": [
@@ -761,7 +791,7 @@ window.BRI={
           0,
           "The diff contains the Text[250] declaration. You need the base table definition to establish whether rows are shared. Hiding a control only changes the UI."
         ],
-        "task": "New information for this exercise. A and B rotate keys independently. Ana configures A only. The job queue runs as Luis and must read its own company’s configuration. Compare three IsolatedStorage designs within one module using the same logical key and a dummy value. Both users can run the test. Start with empty storage for each design.",
+        "task": "There are two companies, A and B. Ana configures a key for A only. The job queue runs as Luis and must read its own company’s configuration. Compare three IsolatedStorage designs within one module using the same logical key and a dummy value. Both users can run the test. Start with empty storage for each design.",
         "steps": [
           "Locate the field on proposed line 11. Respond to the suggestion to hide the control and keep CustomerContent.",
           "Choose a scope under the new requirements. Explain how each alternative would fail. Distinguish storage scope from permission to rotate the key.",
@@ -778,10 +808,10 @@ window.BRI={
           "Proposed test. With A configured and B empty, Luis must retrieve the expected dummy value in A and detect missing configuration in B. Configure B and rotate A. Compare internally to verify A reads the new value and B keeps its own. Log only the comparison outcomes. No export was run."
         ],
         "bridge": "A sound recommendation can include a faulty assumption. Next we will make design decisions before any new code exists.",
-        "focus": "Separate two claims in the recording. The agent questions where the key would be stored and says all companies would see the same data. What evidence does each claim need?",
+        "focus": "The agent questions the use of Text[250] and claims all companies would share the key. Locate the line supporting the first claim and the evidence the presenter supplies to check the second.",
         "basis": "BRISalesSetupExt extends table 311. In the inspected Base Application 29.0.54011.55644 symbols, Sales & Receivables Setup omits DataPerCompany. Its default is true. Rows are company-specific. This corrects one claim by the agent. The Security guidance to use IsolatedStorage for credentials still stands. CustomerContent classifies the data.",
         "checkpoint": [
-          "After removing the claim “the table is global”, what changes in the review?",
+          "A developer proposes a Text[250] field for the key. The agent objects that the table shares rows across companies. You check its definition and find that rows are company-specific. What changes in the review?",
           "We can accept the field if each company has its own account.",
           "Revise the scope explanation. Keep the objection to the field.",
           1,
@@ -815,8 +845,8 @@ window.BRI={
           ]
         ],
         "depthAnswer": "Run the same operation from C. It must be rejected before the credential is used. Module alone cannot distinguish C from A or B. Define company authorisation and check who may rotate the shared credential.",
-        "transfer": "This PR proposes storing a provider API key in a Text[250] field. The author suggests hiding the page control and retaining CustomerContent. The agent challenges the storage choice and claims that the table shares rows across companies. The BC 29 symbols contradict the latter claim.",
-        "heading": "Review · What does the diff prove?",
+        "transfer": "In a Business Central extension, one person configures an API key and a different user runs the job that needs it. Each company must be able to rotate its key independently. Compare three ways to scope the credential in IsolatedStorage, the extension’s isolated store.",
+        "heading": "How to review an AL change with BCQuality",
         "protocol": "Set the scope. Use pr-diff for a particular change, file-path for one file or folder-path for a directory. If the agent makes a claim about a table outside the diff, ask for the table definition and symbol version before accepting that part of the report.",
         "follow": "Check the storage recommendation and company scope separately. This demo’s evidence note summarises the symbols for table 311. The workshop does not distribute the symbol package.",
         "fixture": [
@@ -862,7 +892,7 @@ window.BRI={
             ]
           ]
         },
-        "ticket": "# BRI-03 · First change for incident export\n\nThe maintenance provider issues an API key that an administrator can rotate. A future background process will export incidents from multiple companies. A shared provider account is still an open question.\n\nThis PR proposes where to persist the key. It changes only the sales setup table extension. The setup page and export job are separate work items. No credential value is supplied.",
+        "ticket": "# BRI-03 · Storing the API key for incident exports\n\nThe maintenance provider issues an API key that an administrator can rotate. A future background process will export incidents from multiple companies. A shared provider account is still an open question.\n\nThis PR proposes where to persist the key. It changes only the sales setup table extension. The setup page and export job are separate work items. No credential value is supplied.",
         "plan": "",
         "prompts": [
           {
@@ -874,17 +904,23 @@ window.BRI={
         "extra": null
       },
       "es": {
-        "title": "¿Bloquearías esta PR de cinco líneas?",
-        "name": "Revisar el código",
+        "goal": "Usarás al-code-review para revisar dónde propone guardar una extensión la clave de un proveedor. Tendrás que decidir qué parte del informe puedes defender con el cambio de AL y qué parte requiere consultar la definición de la tabla.",
+        "demoTitle": "El riesgo de guardar una clave de API en un campo de texto",
+        "exerciseTitle": "Cómo elegir el ámbito de una credencial en IsolatedStorage",
+        "solutionTitle": "Cómo compartir una credencial entre usuarios de una sola empresa",
+        "recap": "Una persona configura la clave de API de una empresa y otra la necesita en segundo plano. Verifica qué ámbitos permiten esa lectura sin que la clave esté disponible en la otra empresa.",
+        "checkpointLabel": "Qué demuestra el tipo de campo y qué depende de la tabla",
+        "title": "Cómo comprobar un hallazgo de seguridad en una revisión de AL",
+        "name": "Verificar un hallazgo de seguridad",
         "minutes": 15,
-        "intro": "El asistente pide bloquear una propuesta de cambio. ¿Cómo decidirías si tiene razón?",
-        "theory": "al-code-review contrasta un cambio en AL con las prácticas aplicables. Una pull request (PR) propone integrar código. Su diff muestra qué líneas añade o elimina. Para defender un hallazgo, identifica la línea, explica el efecto y comprueba la regla citada.",
+        "intro": "El asistente recomienda rechazar un cambio por un riesgo de seguridad. ¿Qué tendría que demostrar para que pidieras una corrección?",
+        "theory": "La skill al-code-review contrasta el código con las prácticas de BCQuality. En una solicitud de cambios (pull request o PR), el diff muestra las líneas añadidas y eliminadas. Empieza por la línea que señala el agente y comprueba si la regla citada justifica su recomendación.",
         "flow": [
           "Diff de la PR",
           "Línea y regla aplicable",
           "Hallazgo que puedes verificar"
         ],
-        "demo": "Barista necesita enviar incidencias a un proveedor. Esta propuesta de cambio (PR) guardaría su clave de API en la configuración de ventas. El envío aún no existe. Estas cinco líneas son todo el cambio. ¿Qué puedes demostrar al leerlas?",
+        "demo": "Barista gestiona averías en Business Central. Para enviar incidencias a un proveedor, un desarrollador propone añadir un campo a la configuración de ventas. Estas cinco líneas de AL son todo el cambio. Todavía no hay una clave guardada ni un proceso de envío.",
         "observe": "El agente acierta al cuestionar el campo y se equivoca al llamar global a la tabla. El ponente aporta los símbolos de BC 29. El agente rectifica. Cambia la explicación de a quién afectaría el riesgo. Sigue siendo necesario revisar dónde se guarda la clave.",
         "prompt": "Revisa labs/BRI-03.diff como pr-diff de AL para Business Central 29. Limita la revisión a Security y a las cinco líneas añadidas. El ticket describe la intención. El archivo .TableExt.al es la extensión antes del cambio. Justifica cualquier hallazgo con ubicación, fuente, impacto y alternativa. Distingue lo comprobable de lo que requiera evidencia adicional.",
         "quiz": [
@@ -894,7 +930,7 @@ window.BRI={
           0,
           "La declaración Text[250] está en el cambio. Para determinar si se comparten filas necesitas la definición de la tabla base. Ocultar un control solo cambia la interfaz."
         ],
-        "task": "Nueva información para el ejercicio. A y B rotan sus claves por separado. Ana configura solo A. La tarea en segundo plano de Job Queue se ejecuta como Luis y debe poder leer la configuración de su empresa. Compara tres diseños de IsolatedStorage en el mismo módulo, con la misma clave lógica y un valor ficticio. Supón que ambos usuarios tienen permiso para ejecutar la prueba y que cada diseño parte de un almacén vacío.",
+        "task": "Hay dos empresas, A y B. Ana configura la clave solo en A. La tarea en segundo plano de Job Queue se ejecuta como Luis y debe poder leer la configuración de su empresa. Compara tres diseños de IsolatedStorage en el mismo módulo, con la misma clave lógica y un valor ficticio. Supón que ambos usuarios tienen permiso para ejecutar la prueba y que cada diseño parte de un almacén vacío.",
         "steps": [
           "Localiza el campo en la línea 11 propuesta. Responde a quien ofrece ocultar el control y mantener CustomerContent.",
           "Elige un ámbito con los nuevos requisitos. Explica qué romperían las otras dos opciones. Separa el ámbito de los permisos para rotar la clave.",
@@ -911,10 +947,10 @@ window.BRI={
           "Prueba propuesta. Con A configurada y B vacía, Luis debe recuperar el valor ficticio esperado en A y detectar la falta de configuración en B. Tras configurar B y rotar A, comprobar internamente que A devuelve el valor nuevo y B conserva el suyo. Registrar solo el resultado de cada comparación. No se ha ejecutado ningún envío."
         ],
         "bridge": "Una conclusión correcta puede incluir una suposición equivocada. En el siguiente laboratorio decidiremos qué hacer antes de que exista código nuevo.",
-        "focus": "En la grabación, separa dos afirmaciones del agente. Cuestiona el lugar donde se guardaría la clave y afirma que todas las empresas verían el mismo dato. ¿Qué evidencia necesita cada una?",
+        "focus": "El agente cuestiona el uso de Text[250] y afirma que todas las empresas compartirían la clave. Busca qué línea respalda la primera afirmación y qué dato aporta el ponente para comprobar la segunda.",
         "basis": "BRISalesSetupExt amplía la tabla 311. En los símbolos consultados de Base Application 29.0.54011.55644, Sales & Receivables Setup omite DataPerCompany. El valor predeterminado es true. Sus filas se separan por empresa. Eso corrige una afirmación del agente. Sigue en pie la recomendación de Security de usar IsolatedStorage para credenciales. CustomerContent clasifica el dato.",
         "checkpoint": [
-          "Si eliminamos del informe la afirmación «la tabla es global», ¿qué cambia en la revisión?",
+          "Un desarrollador propone almacenar la clave en un campo Text[250]. El agente objeta que la tabla comparte filas entre empresas. Al consultar la definición compruebas que son independientes. ¿Qué cambia en la revisión?",
           "Podemos aceptar el campo si cada empresa tiene una cuenta.",
           "Cambia la explicación del alcance. Se mantiene la objeción al campo.",
           1,
@@ -948,8 +984,8 @@ window.BRI={
           ]
         ],
         "depthAnswer": "Ejecuta la misma operación desde C. Debe rechazarse antes de usar la credencial. Module por sí solo no distingue C de A o B. Define la autorización de las empresas y verifica también quién puede rotar la credencial común.",
-        "transfer": "Esta PR propone guardar la clave de API del proveedor en un campo Text[250]. El autor sugiere ocultar el control de la página y mantener CustomerContent. El agente cuestiona el almacenamiento y dice que la tabla comparte filas entre empresas. Los símbolos de BC 29 contradicen esa última afirmación.",
-        "heading": "Review · ¿Qué demuestra el diff?",
+        "transfer": "En una extensión de Business Central, una persona configura la clave de API y otra ejecuta la tarea que la usa. Cada empresa debe poder cambiar su clave por separado. Vas a comparar tres formas de guardar la credencial en IsolatedStorage, el almacenamiento aislado de la extensión.",
+        "heading": "Cómo revisar un cambio en AL con BCQuality",
         "protocol": "Delimita el encargo. Con pr-diff entregas el cambio concreto. Con file-path o folder-path pides revisar un archivo o una carpeta. Si el agente infiere algo de una tabla que no está en el diff, pídele la definición de esa tabla y la versión de sus símbolos antes de aceptar esa parte del informe.",
         "follow": "Comprueba por separado la recomendación de almacenamiento y el alcance por empresa. La ficha de evidencia de esta demo resume los símbolos de la tabla 311. El paquete de símbolos no se distribuye con el taller.",
         "fixture": [
@@ -995,7 +1031,7 @@ window.BRI={
             ]
           ]
         },
-        "ticket": "# BRI-03 · Primer cambio para exportar incidencias\n\nEl proveedor de mantenimiento entrega una clave de API que podrá rotar la persona administradora. El futuro envío se hará en segundo plano desde varias empresas. Sigue pendiente decidir si comparten la cuenta del proveedor.\n\nEsta PR propone dónde persistir la clave. Solo cambia la extensión de la tabla de configuración de ventas. La captura en pantalla y el proceso de envío se abordarán en trabajos posteriores. No se aporta ningún valor de credencial.",
+        "ticket": "# BRI-03 · Almacenamiento de la clave de API para exportar incidencias\n\nEl proveedor de mantenimiento entrega una clave de API que podrá rotar la persona administradora. El futuro envío se hará en segundo plano desde varias empresas. Sigue pendiente decidir si comparten la cuenta del proveedor.\n\nEsta PR propone dónde persistir la clave. Solo cambia la extensión de la tabla de configuración de ventas. La captura en pantalla y el proceso de envío se abordarán en trabajos posteriores. No se aporta ningún valor de credencial.",
         "plan": "",
         "prompts": [
           {
@@ -1071,17 +1107,23 @@ window.BRI={
         }
       ],
       "en": {
-        "title": "Who owns the callback?",
-        "name": "Design a feature",
+        "goal": "Use the experimental al-feature-design skill to decide where to store a handover request and who may accept it. Then challenge the design with two users acting on the same incident from different sessions.",
+        "demoTitle": "How to hand over an incident without leaving it unassigned",
+        "exerciseTitle": "How to prevent conflicting changes from two Business Central sessions",
+        "solutionTitle": "What the server must check on handover and resolution",
+        "recap": "David and Carmen open the same incident in separate sessions. He tries to resolve it and she tries to accept the handover. Compare the two possible orders and check the resulting assignee and history.",
+        "checkpointLabel": "How to verify who is accepting a handover",
+        "title": "How to design an AL feature before planning the work",
+        "name": "Design an AL feature",
         "minutes": 20,
-        "intro": "The team wants someone to accept a handover. What must be decided before you can estimate the change?",
-        "theory": "al-feature-design starts from a request and the repository. It proposes AL objects, state changes, data flow and tests, and identifies questions for the team. The recording uses the experimental PR 293 pilot separately from the BCQuality 1.11 snapshot used in the other demos.",
+        "intro": "Two users may accept the same task at once. What should the team decide before creating tables and actions?",
+        "theory": "The experimental al-feature-design skill reads the feature request and the existing code. It proposes AL objects, state changes and tests and identifies decisions for the team. The recording uses the PR 293 pilot separately from the BCQuality 1.11 snapshot used in the other demos.",
         "flow": [
           "User request",
           "Objects and states",
           "Design and open decisions"
         ],
-        "demo": "David’s shift is ending and a customer expects a call. Today AssignIncident changes technicians immediately. Support wants David to remain responsible until someone accepts. Choose who can take over and consider what the server should reject.",
+        "demo": "Barista tracks equipment faults in Business Central. AssignIncident currently changes the technician immediately. David’s shift is ending and a customer expects his call. Support wants him to remain responsible until another technician accepts. Choose who may accept and compare that policy with the agent’s design.",
         "variants": [
           "A · Only Carmen may accept",
           "B · Any authorised technician on shift may accept"
@@ -1095,7 +1137,7 @@ window.BRI={
           1,
           "David could still be assigned whether he asked for help or not. You must distinguish these two cases after alert cleanup. The request may live on the incident or in its own table."
         ],
-        "task": "Start with an In Progress incident assigned to David and a pending handover Carmen can accept under either variant. For this exercise Support proposes two rules. Only the current assignee may resolve, and resolving cancels a pending handover. David has a valid resolution summary. Both opened the card before the first change. Reset for each trial.",
+        "task": "Start with an In Progress incident assigned to David and a pending handover Carmen is authorised to accept. For this exercise Support proposes two rules. Only the current assignee may resolve, and resolving cancels a pending handover. David has a valid resolution summary. Both opened the card before the first change. Reset for each trial.",
         "steps": [
           "Separate the incident state from handover state. Map transitions with actor, guard, assignee and audit trail.",
           "Reverse the order of acceptance and resolution. Identify what to reread and how to prevent two sessions committing against the same earlier state.",
@@ -1110,14 +1152,14 @@ window.BRI={
         "answer": [
           "Proposal. Persist the incident, initial assignee, target, status, identities and timestamps on a request. At confirmation, in a short transaction, protect and reread the incident first and the request second, always in that order. Check actor, state and assignee before updating both records and history. Roll back together on failure. Hold no locks while a person reads the dialog.",
           "David resolves first. ResolveIncident calls UpdateStatus. Expect one Status Change and one Resolution comment. The proposed request becomes Cancelled. Carmen’s late acceptance adds no Assignment.",
-          "Carmen accepts first. The request becomes Accepted and AssignIncident records a single Assignment. David may no longer resolve. No Status Change or Resolution is added. In variant B, if Bob also tries to accept, only the first valid acceptance may take effect.",
+          "Carmen accepts first. The request becomes Accepted and AssignIncident records a single Assignment. David may no longer resolve. No Status Change or Resolution is added. If the whole shift is eligible and another technician also tries to accept, only the first valid acceptance may take effect.",
           "The resolution policy is an exercise assumption. Ask Support who can intervene if nobody responds. These tests describe a proposal."
         ],
         "bridge": "Choose one decision in your own extension. Write down what you know, the source you can open and the check still outstanding.",
-        "focus": "Pick a recording. In A watch who may accept. In B consider two authorised technicians acting at the same time. Neither handover is implemented.",
+        "focus": "The agent proposes a design that has yet to be implemented. In variant A, check how the system would identify the one person authorised to accept. In B, look for what would prevent two technicians from accepting the same handover.",
         "basis": "AssignIncident checks that the target technician exists and is active. The snippet does not map that code to the signed-in user. The Data Modeling article describes a Job Queue entry that may disappear when a task finishes. Apply that idea to the shift alert. Deleting it should not determine handover state. Authorisation and concurrency need separate decisions.",
         "checkpoint": [
-          "Variant A. Bob submits Carmen’s active technician code. What would prevent him from accepting as Carmen?",
+          "David offers the handover to Carmen alone. Bob, another technician, submits Carmen’s active technician code. What would prevent him from accepting as Carmen?",
           "Look up the code in BRI Support Technician and check Active.",
           "Resolve the signed-in user to a technician through a trusted mapping and compare with the recipient.",
           1,
@@ -1157,8 +1199,8 @@ window.BRI={
         ],
         "depth": "Find Resolve and ChangeStatus on page 50913. If you only change ResolveIncident, which path could leave a pending handover on a resolved incident?",
         "depthAnswer": "ChangeStatus allows Resolved and calls UpdateStatus directly. From In Progress this transition is valid. Centralise the guard in a shared operation or route that option through resolution. Test both entry points, including the summary and exactly one of each expected comment type.",
-        "transfer": "Today AssignIncident immediately changes the assignee. Support wants David to remain responsible until another technician accepts. In variant A only Carmen may accept. In B any authorised technician on shift may accept, including Carmen and Bob.",
-        "heading": "Feature Design · Before writing a plan",
+        "transfer": "In Barista, an extension for managing equipment faults, David asks another technician to take over an incident. While Carmen has the request open, David resolves the fault. What should the server check when Carmen selects Accept on a screen that still shows the incident as open?",
+        "heading": "How to turn a requirement into an AL design",
         "protocol": "In the design, find the owner of the state, the operation that may change it and the record left when it succeeds. Separate sourced decisions from those needing team agreement. An approved design can inform the plan you would review with Planning.",
         "follow": "Trace the operation from the card to the codeunit. Check whether the report credits AssignIncident with an identity check absent from its code. Then compare the selected policy with the other variant.",
         "practice": {
@@ -1191,7 +1233,7 @@ window.BRI={
             ]
           ]
         },
-        "ticket": "# BRI-04 · Who owns the incident at shift change?\n\nIt is 5:55 pm. David’s shift is ending and the critical “Grinder not working” incident is still open. The customer expects a call before the shop closes. David requests a handover. Carmen and Bob have the screen open in separate sessions. Choose one of the proposed policies for the design.\n\n- A. David nominates Carmen. Only she may accept. Bob tries first.\n- B. Any authorised technician on shift may accept. Carmen and Bob try at the same time.\n\nAs support lead I want everyone to know who owes the customer that call at any given moment. We cannot drop the incident between shifts or have two people make the same call.\n\nTomorrow I need to reconstruct who requested the handover, who took it and when. What happens if nobody responds or if the incident is resolved while someone has the request open?\n\nWhat decisions do we need to make before commissioning the change?",
+        "ticket": "# BRI-04 · Keeping an incident assigned until a handover is accepted\n\nIt is 5:55 pm. David’s shift is ending and the critical “Grinder not working” incident is still open. The customer expects a call before the shop closes. David requests a handover. Carmen and Bob have the screen open in separate sessions. Choose one of the proposed policies for the design.\n\n- A. David nominates Carmen. Only she may accept. Bob tries first.\n- B. Any authorised technician on shift may accept. Carmen and Bob try at the same time.\n\nAs support lead I want everyone to know who owes the customer that call at any given moment. We cannot drop the incident between shifts or have two people make the same call.\n\nTomorrow I need to reconstruct who requested the handover, who took it and when. What happens if nobody responds or if the incident is resolved while someone has the request open?\n\nWhat decisions do we need to make before commissioning the change?",
         "plan": "",
         "prompts": [
           {
@@ -1208,17 +1250,23 @@ window.BRI={
         "extra": null
       },
       "es": {
-        "title": "¿Quién se hace cargo de la llamada?",
-        "name": "Diseñar una mejora",
+        "goal": "Con la skill experimental al-feature-design decidirás dónde guardar una solicitud de relevo y quién puede aceptarla. Después pondrás a prueba el diseño con dos usuarios que actúan sobre la misma incidencia desde sesiones distintas.",
+        "demoTitle": "Cómo mantener un responsable durante un cambio de turno",
+        "exerciseTitle": "Cómo evitar conflictos al actualizar una incidencia desde dos sesiones",
+        "solutionTitle": "Qué debe comprobar el servidor al aceptar un relevo o resolver una incidencia",
+        "recap": "David y Carmen abren la misma incidencia en sesiones distintas. Él intenta resolverla y ella aceptar el relevo. Compara los dos órdenes posibles y revisa quién queda a cargo y qué historial se conserva.",
+        "checkpointLabel": "Cómo comprobar quién intenta aceptar un relevo",
+        "title": "Cómo diseñar una mejora en AL antes de escribir el plan",
+        "name": "Diseñar una mejora en AL",
         "minutes": 20,
-        "intro": "El equipo quiere que alguien acepte el relevo. ¿Qué necesitas decidir antes de estimar el cambio?",
-        "theory": "al-feature-design parte de una petición y del repositorio. Propone objetos AL, cambios de estado, flujo de datos y pruebas. Señala preguntas que debe responder el equipo. La grabación utiliza el piloto experimental de la PR 293, aparte de la revisión de BCQuality 1.11 que usamos para las otras demos.",
+        "intro": "Dos usuarios pueden aceptar la misma tarea a la vez. ¿Qué decisiones tomarías antes de crear tablas y acciones?",
+        "theory": "La skill experimental al-feature-design lee la petición de mejora y el código existente. Propone objetos AL, cambios de estado y pruebas, y señala decisiones que debe tomar el equipo. La grabación usa el piloto de la PR 293, separado de la revisión de BCQuality 1.11 de las otras demos.",
         "flow": [
           "Petición del usuario",
           "Objetos y estados",
           "Diseño y decisiones abiertas"
         ],
-        "demo": "David termina su turno y el cliente espera una llamada. Hoy AssignIncident cambia de técnico al instante. Soporte quiere que David siga a cargo hasta que otra persona acepte. Elige a quién se ofrece el relevo y piensa qué debería rechazar el servidor.",
+        "demo": "Barista gestiona averías en Business Central. Ahora la función AssignIncident cambia al técnico de inmediato. David termina su turno y un cliente espera su llamada. Soporte quiere que David siga a cargo hasta que otra persona acepte el relevo. Elige quién puede aceptarlo y compara esa política con la propuesta del agente.",
         "variants": [
           "A · Solo Carmen puede aceptar",
           "B · Puede aceptar cualquier técnico autorizado del turno"
@@ -1232,7 +1280,7 @@ window.BRI={
           1,
           "David podría seguir asignado tanto si ha pedido ayuda como si no. Necesitas distinguir esos dos casos después de borrar el aviso. La solicitud puede persistir en la incidencia o en una tabla propia."
         ],
-        "task": "Parte de una incidencia In Progress asignada a David, con un relevo pendiente que Carmen puede aceptar en ambas variantes. Para este ejercicio Soporte propone dos reglas. Solo quien está a cargo puede resolver y resolver cancela cualquier relevo pendiente. David tiene un resumen de resolución válido. Ambos abrieron la ficha antes del primer cambio. Reinicia el caso en cada ensayo.",
+        "task": "Parte de una incidencia In Progress asignada a David, con un relevo pendiente que Carmen está autorizada a aceptar. Para este ejercicio Soporte propone dos reglas. Solo quien está a cargo puede resolver y resolver cancela cualquier relevo pendiente. David tiene un resumen de resolución válido. Ambos abrieron la ficha antes del primer cambio. Reinicia el caso en cada ensayo.",
         "steps": [
           "Separa estado de incidencia y estado de relevo. Dibuja las transiciones con actor, condición, responsable y rastro que queda.",
           "Invierte el orden de aceptación y resolución. Indica qué releer y cómo evitar que dos sesiones confirmen basándose en el mismo estado anterior.",
@@ -1247,14 +1295,14 @@ window.BRI={
         "answer": [
           "Propuesta. Guardaría una solicitud con la incidencia, el responsable inicial, el destino, el estado, las identidades y las fechas. Al confirmar, dentro de una transacción corta, protegería y releería primero la incidencia y después la solicitud, siempre en ese orden. Validaría actor, estado y responsable antes de actualizar ambos registros y el historial. Si algo falla, se revierte el conjunto. No mantendría bloqueos mientras alguien lee el diálogo.",
           "David resuelve primero. ResolveIncident llama a UpdateStatus. Esperamos un comentario Status Change y otro Resolution. La solicitud pasa a Cancelado en el diseño. La aceptación tardía de Carmen no añade Assignment.",
-          "Carmen acepta primero. La solicitud pasa a Aceptado y AssignIncident registra un único Assignment. David ya no puede resolver. No se añade Status Change ni Resolution. En la variante B, si Bob también intenta aceptar, solo la primera aceptación válida debe tener efecto.",
+          "Carmen acepta primero. La solicitud pasa a Aceptado y AssignIncident registra un único Assignment. David ya no puede resolver. No se añade Status Change ni Resolution. Si el relevo se ofrece a todo el turno y otro técnico también intenta aceptar, solo la primera aceptación válida debe tener efecto.",
           "La política de resolución es un supuesto del ejercicio. Consultaría a Soporte quién puede intervenir si nadie responde. Estas pruebas describen el diseño propuesto."
         ],
         "bridge": "Elige una decisión de tu propia extensión. Escribe qué sabes, qué fuente puedes abrir y qué comprobación sigue pendiente.",
-        "focus": "Elige una grabación. En A observa a quién se permite aceptar. En B observa qué pasa si dos personas autorizadas lo intentan a la vez. Ninguna de las dos funciones está implementada.",
+        "focus": "El agente propone un diseño que aún no se ha implementado. En la variante A comprueba cómo identificaría a la única persona autorizada para aceptar. En B busca qué impediría que dos técnicos aceptaran el mismo relevo.",
         "basis": "AssignIncident comprueba que el técnico de destino existe y está activo. El fragmento no vincula ese código con el usuario conectado. El artículo de Data Modeling usa el ejemplo de una tarea de Job Queue que puede desaparecer al terminar. Aplicamos esa idea al aviso de turno. Su eliminación no debería decidir el estado del relevo. La autorización y el control de concurrencia requieren decisiones propias.",
         "checkpoint": [
-          "Variante A. Bob envía el código de Carmen, que está activa. ¿Qué validación le impediría aceptar en su nombre?",
+          "David ofrece el relevo solo a Carmen. Bob, otro técnico, envía el código de Carmen, que está activa. ¿Qué validación impediría que Bob aceptara en su nombre?",
           "Buscar el código en BRI Support Technician y comprobar Active.",
           "Obtener el técnico de la sesión mediante un vínculo fiable y contrastarlo con el destinatario.",
           1,
@@ -1294,8 +1342,8 @@ window.BRI={
         ],
         "depth": "Busca las acciones Resolve y ChangeStatus en la ficha 50913. Si solo modificas ResolveIncident, ¿qué recorrido podría dejar un relevo pendiente en una incidencia resuelta?",
         "depthAnswer": "ChangeStatus permite elegir Resolved y llama directamente a UpdateStatus. Desde In Progress la transición es válida. Centraliza la condición en una operación común o redirige esa opción al flujo de resolución. Prueba ambas entradas y verifica también que haya resumen y un solo comentario de cada tipo previsto.",
-        "transfer": "Hoy AssignIncident cambia al responsable en el acto. Soporte quiere que David siga a cargo hasta que otra persona acepte. En la variante A solo puede aceptar Carmen. En B puede hacerlo cualquier técnico autorizado del turno, incluidos Carmen y Bob.",
-        "heading": "Feature Design · Antes de escribir el plan",
+        "transfer": "En Barista, una extensión para gestionar averías, David pide a otro técnico que se haga cargo de una incidencia. Mientras Carmen tiene abierta la solicitud, David resuelve la avería. ¿Qué debe comprobar el servidor cuando Carmen pulsa Aceptar en una pantalla que aún muestra la incidencia abierta?",
+        "heading": "Cómo pasar de un requisito a un diseño en AL",
         "protocol": "Busca en el diseño quién conserva el estado, qué operación puede cambiarlo y qué se registra al confirmar. Anota qué decisiones se apoyan en una fuente y cuáles necesitan acuerdo del equipo. Un diseño aprobado serviría para preparar el plan que revisarías con Planning.",
         "follow": "Traza la operación desde la ficha hasta la codeunit. Comprueba si el informe atribuye a AssignIncident una validación de identidad que no aparece en su código. Después compara la política elegida con la otra variante.",
         "practice": {
@@ -1328,7 +1376,7 @@ window.BRI={
             ]
           ]
         },
-        "ticket": "# BRI-04 · ¿Quién se queda con la incidencia al cambiar de turno?\n\nSon las 17:55. David termina su turno y sigue abierta la incidencia crítica «Grinder not working». El cliente espera una llamada antes de que cierre la tienda. David pide el relevo. Carmen y Bob tienen la pantalla abierta en sesiones distintas. Hay dos políticas candidatas. Elige una para el diseño.\n\n- A. David propone a Carmen. Solo ella puede aceptar. Bob lo intenta primero.\n- B. Cualquier técnico autorizado del turno puede aceptar. Carmen y Bob lo intentan a la vez.\n\nComo responsable de soporte quiero que, en cualquier momento, el equipo sepa quién debe hacer esa llamada. No podemos perder la incidencia entre turnos ni pedir a dos personas que llamen por el mismo motivo.\n\nAl día siguiente necesito reconstruir quién pidió el relevo, quién lo asumió y cuándo. También necesito saber qué pasa si nadie responde o si la incidencia se resuelve mientras alguien tiene la petición abierta.\n\n¿Qué tendríamos que decidir antes de encargar el desarrollo?",
+        "ticket": "# BRI-04 · Mantener la responsabilidad de una incidencia hasta que se acepte el relevo\n\nSon las 17:55. David termina su turno y sigue abierta la incidencia crítica «Grinder not working». El cliente espera una llamada antes de que cierre la tienda. David pide el relevo. Carmen y Bob tienen la pantalla abierta en sesiones distintas. Hay dos políticas candidatas. Elige una para el diseño.\n\n- A. David propone a Carmen. Solo ella puede aceptar. Bob lo intenta primero.\n- B. Cualquier técnico autorizado del turno puede aceptar. Carmen y Bob lo intentan a la vez.\n\nComo responsable de soporte quiero que, en cualquier momento, el equipo sepa quién debe hacer esa llamada. No podemos perder la incidencia entre turnos ni pedir a dos personas que llamen por el mismo motivo.\n\nAl día siguiente necesito reconstruir quién pidió el relevo, quién lo asumió y cuándo. También necesito saber qué pasa si nadie responde o si la incidencia se resuelve mientras alguien tiene la petición abierta.\n\n¿Qué tendríamos que decidir antes de encargar el desarrollo?",
         "plan": "",
         "prompts": [
           {

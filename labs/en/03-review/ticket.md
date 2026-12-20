@@ -1,4 +1,4 @@
-# BRI-03 · First change for incident export
+# BRI-03 · Storing the API key for incident exports
 
 The maintenance provider issues an API key that an administrator can rotate. A future background process will export incidents from multiple companies. A shared provider account is still an open question.
 

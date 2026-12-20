@@ -1,8 +1,10 @@
-# BRI-03 · ¿Bloquearías esta PR de cinco líneas?
+# BRI-03 · Cómo elegir el ámbito de una credencial en IsolatedStorage
 
-Esta PR propone guardar la clave de API del proveedor en un campo Text[250]. El autor sugiere ocultar el control de la página y mantener CustomerContent. El agente cuestiona el almacenamiento y dice que la tabla comparte filas entre empresas. Los símbolos de BC 29 contradicen esa última afirmación.
+al-code-review
 
-Nueva información para el ejercicio. A y B rotan sus claves por separado. Ana configura solo A. La tarea en segundo plano de Job Queue se ejecuta como Luis y debe poder leer la configuración de su empresa. Compara tres diseños de IsolatedStorage en el mismo módulo, con la misma clave lógica y un valor ficticio. Supón que ambos usuarios tienen permiso para ejecutar la prueba y que cada diseño parte de un almacén vacío.
+En una extensión de Business Central, una persona configura la clave de API y otra ejecuta la tarea que la usa. Cada empresa debe poder cambiar su clave por separado. Vas a comparar tres formas de guardar la credencial en IsolatedStorage, el almacenamiento aislado de la extensión.
+
+Hay dos empresas, A y B. Ana configura la clave solo en A. La tarea en segundo plano de Job Queue se ejecuta como Luis y debe poder leer la configuración de su empresa. Compara tres diseños de IsolatedStorage en el mismo módulo, con la misma clave lógica y un valor ficticio. Supón que ambos usuarios tienen permiso para ejecutar la prueba y que cada diseño parte de un almacén vacío.
 
 Redacta un comentario de PR de hasta 100 palabras con decisión, ubicación, regla y alternativa. Añade la prueba por separado.
 

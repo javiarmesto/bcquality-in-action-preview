@@ -1,24 +1,24 @@
 [Taller](../../../README.es.md) · [English](../../en/03-review/README.md)
 
-# BRI-03 · ¿Bloquearías esta PR de cinco líneas?
+# BRI-03 · Cómo comprobar un hallazgo de seguridad en una revisión de AL
 
-El asistente pide bloquear una propuesta de cambio. ¿Cómo decidirías si tiene razón?
+Usarás al-code-review para revisar dónde propone guardar una extensión la clave de un proveedor. Tendrás que decidir qué parte del informe puedes defender con el cambio de AL y qué parte requiere consultar la definición de la tabla.
 
-## Revisar el código
+## Cómo revisar un cambio en AL con BCQuality
 
 [al-code-review](https://github.com/microsoft/BCQuality/blob/f42e4585f2c1e88b7e6aca5725e2979cc1b25ba7/skills/al-code-review/SKILL.md) · 15 min · Security
 
-al-code-review contrasta un cambio en AL con las prácticas aplicables. Una pull request (PR) propone integrar código. Su diff muestra qué líneas añade o elimina. Para defender un hallazgo, identifica la línea, explica el efecto y comprueba la regla citada.
+La skill al-code-review contrasta el código con las prácticas de BCQuality. En una solicitud de cambios (pull request o PR), el diff muestra las líneas añadidas y eliminadas. Empieza por la línea que señala el agente y comprueba si la regla citada justifica su recomendación.
 
 **Diff de la PR → Línea y regla aplicable → Hallazgo que puedes verificar**
 
 Delimita el encargo. Con pr-diff entregas el cambio concreto. Con file-path o folder-path pides revisar un archivo o una carpeta. Si el agente infiere algo de una tabla que no está en el diff, pídele la definición de esa tabla y la versión de sus símbolos antes de aceptar esa parte del informe.
 
-## Demostración guiada
+## El riesgo de guardar una clave de API en un campo de texto
 
-Barista necesita enviar incidencias a un proveedor. Esta propuesta de cambio (PR) guardaría su clave de API en la configuración de ventas. El envío aún no existe. Estas cinco líneas son todo el cambio. ¿Qué puedes demostrar al leerlas?
+Barista gestiona averías en Business Central. Para enviar incidencias a un proveedor, un desarrollador propone añadir un campo a la configuración de ventas. Estas cinco líneas de AL son todo el cambio. Todavía no hay una clave guardada ni un proceso de envío.
 
-**Antes de reproducir** · En la grabación, separa dos afirmaciones del agente. Cuestiona el lugar donde se guardaría la clave y afirma que todas las empresas verían el mismo dato. ¿Qué evidencia necesita cada una?
+**Antes de reproducir** · El agente cuestiona el uso de Text[250] y afirma que todas las empresas compartirían la clave. Busca qué línea respalda la primera afirmación y qué dato aporta el ponente para comprobar la segunda.
 
 - BRI-03 · 00:35 · ¿Qué prueba que la tabla es global?
 - BRI-03 · 00:49 · ¿Quién aporta la evidencia?
@@ -45,18 +45,20 @@ El agente acierta al cuestionar el campo y se equivoca al llamar global a la tab
 
 </details>
 
-## De la demo al ejercicio
+## Cómo elegir el ámbito de una credencial en IsolatedStorage
 
-Esta PR propone guardar la clave de API del proveedor en un campo Text[250]. El autor sugiere ocultar el control de la página y mantener CustomerContent. El agente cuestiona el almacenamiento y dice que la tabla comparte filas entre empresas. Los símbolos de BC 29 contradicen esa última afirmación.
+En una extensión de Business Central, una persona configura la clave de API y otra ejecuta la tarea que la usa. Cada empresa debe poder cambiar su clave por separado. Vas a comparar tres formas de guardar la credencial en IsolatedStorage, el almacenamiento aislado de la extensión.
 
-Si eliminamos del informe la afirmación «la tabla es global», ¿qué cambia en la revisión?
+### Qué demuestra el tipo de campo y qué depende de la tabla
+
+Un desarrollador propone almacenar la clave en un campo Text[250]. El agente objeta que la tabla comparte filas entre empresas. Al consultar la definición compruebas que son independientes. ¿Qué cambia en la revisión?
 
 - A. Podemos aceptar el campo si cada empresa tiene una cuenta.
 - B. Cambia la explicación del alcance. Se mantiene la objeción al campo.
 
-## Tu ejercicio
+### Tu ejercicio
 
-Nueva información para el ejercicio. A y B rotan sus claves por separado. Ana configura solo A. La tarea en segundo plano de Job Queue se ejecuta como Luis y debe poder leer la configuración de su empresa. Compara tres diseños de IsolatedStorage en el mismo módulo, con la misma clave lógica y un valor ficticio. Supón que ambos usuarios tienen permiso para ejecutar la prueba y que cada diseño parte de un almacén vacío.
+Hay dos empresas, A y B. Ana configura la clave solo en A. La tarea en segundo plano de Job Queue se ejecuta como Luis y debe poder leer la configuración de su empresa. Compara tres diseños de IsolatedStorage en el mismo módulo, con la misma clave lógica y un valor ficticio. Supón que ambos usuarios tienen permiso para ejecutar la prueba y que cada diseño parte de un almacén vacío.
 
 | DataScope | Qué separa dentro del módulo |
 | --- | --- |

@@ -1,4 +1,4 @@
-# BRI-03 · Primer cambio para exportar incidencias
+# BRI-03 · Almacenamiento de la clave de API para exportar incidencias
 
 El proveedor de mantenimiento entrega una clave de API que podrá rotar la persona administradora. El futuro envío se hará en segundo plano desde varias empresas. Sigue pendiente decidir si comparten la cuenta del proveedor.
 

@@ -1,24 +1,24 @@
 [Taller](../../../README.es.md) · [English](../../en/02-planning/README.md)
 
-# BRI-02 · ¿Aprobarías el plan de Add Comment?
+# BRI-02 · Cómo detectar pruebas que faltan en un plan de desarrollo
 
-El desarrollador ha incluido una prueba funcional en el plan. ¿Qué necesitas para dar el visto bueno antes de escribir AL?
+Con al-plan-guidance compararás una petición de mejora con el plan que ha escrito un desarrollador. Tendrás que encontrar un fallo que pasaría la prueba propuesta y añadir una comprobación que lo descubra.
 
-## Revisar un plan
+## Cómo revisar un plan de desarrollo con BCQuality
 
 [al-plan-guidance](https://github.com/microsoft/BCQuality/blob/f42e4585f2c1e88b7e6aca5725e2979cc1b25ba7/skills/al-plan-guidance/SKILL.md) · 20 min · Testing
 
-al-plan-guidance analiza un plan de desarrollo existente. Lee la propuesta completa, busca las prácticas aplicables y señala riesgos y comprobaciones que faltan. En la versión del taller está en vista previa. Tú decides qué cambiar en el plan.
+La skill al-plan-guidance compara un plan escrito con las prácticas de BCQuality. Puedes usar su informe para identificar qué requisito queda sin comprobar y diseñar una prueba que detecte el fallo antes de empezar a programar. Esta skill está en vista previa en la versión del taller.
 
 **Plan existente → Requisito y guías → Restricción y prueba**
 
 Entrega el plan completo como development-plan. La carpeta de la aplicación permite distinguir lo que ya existe de lo que se propone. En el informe, busca una restricción que puedas convertir en prueba. Si una regla trata de pruebas automatizadas y el plan propone una prueba manual, explica qué principio puedes trasladar.
 
-## Demostración guiada
+## ¿Detectaría la prueba que Cancelar también guarda la nota?
 
-En la ficha de Barista, Add Comment muestra un mensaje. Un técnico quiere dejar una nota durante la llamada y poder descartarla si se equivoca. El plan explica cómo guardar la nota con Aceptar. El ticket también pide poder cancelar. Lee el paso 4, la única prueba funcional prevista.
+En Barista, una extensión de Business Central para gestionar averías, los técnicos quieren dejar notas en la ficha de una incidencia. Hoy la acción Add Comment solo muestra un mensaje. El requisito pide poder guardar la nota o descartarla. El paso 4 del plan contiene toda la prueba funcional que propone el desarrollador.
 
-**Antes de reproducir** · Fíjate en dos preguntas distintas. ¿Qué hace ya la ficha? ¿Qué comportamiento se le ha olvidado probar al autor del plan?
+**Antes de reproducir** · El agente revisa el plan antes de que exista el diálogo. Compara los botones que necesita el técnico con las acciones que se prueban en el paso 4. Fíjate también en la limitación que reconoce el agente al final.
 
 - BRI-02 · 01:20 · ¿Qué acción falta en el paso 4?
 - BRI-02 · 01:26 · ¿Qué limitación declara el agente?
@@ -48,16 +48,18 @@ El agente encuentra el enlace del panel y detecta que falta Cancelar. Advierte q
 
 </details>
 
-## De la demo al ejercicio
+## Cómo probar que una nota se guarda en la incidencia correcta
 
-En el plan de Add Comment, el paso 4 pide ver la nota después de aceptar. En AL hay dos recorridos distintos. SubPageLink relaciona el panel de comentarios con la ficha. AddComment recibe el registro en el que guardar la nota. Investiga qué puede fallar aunque el panel esté bien configurado.
+Barista gestiona incidencias de servicio técnico en Business Central. Se quiere añadir una nota desde la ficha de cada incidencia. El plan comprueba que la nota se ve al reabrir la ficha. Para saber si se guardó donde corresponde, vas a comparar lo que muestra el panel con las filas que se escriben en la tabla de comentarios.
+
+### Cómo distinguir un fallo de visualización de uno de escritura
 
 Al reabrir la ficha ves la nueva nota. ¿Qué evidencia separaría un fallo del panel de un error al guardar?
 
 - A. Comparar las filas persistidas por clave con las que muestra el panel.
 - B. Actualizar la ficha y comprobar si la nota aparece dos veces.
 
-## Tu ejercicio
+### Tu ejercicio
 
 Ana escribe «Falta una junta» en I1 a las 10:00. I2 es otra incidencia del mismo cliente. Al aceptar se debe añadir una sola nota de tipo User a I1. Al cancelar, ambas deben quedar intactas. En cada ensayo parte de estas dos notas de tipo User del mismo día, sin otras sesiones activas.
 

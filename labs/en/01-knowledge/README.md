@@ -1,24 +1,24 @@
 [Workshop](../../../README.md) · [Castellano](../../es/01-knowledge/README.md)
 
-# BRI-01 · What does “My Open Incidents” count?
+# BRI-01 · How to check a BCQuality answer against AL code
 
-Why would a question about a counter lead you to a privacy article?
+An AL review raises two questions about a Business Central counter. Does the field need an explicit data classification? Why does it still count resolved incidents? Check which question al-knowledge can answer and what you need to investigate in the formula.
 
-## Look up a rule
+## How to look up an AL rule with BCQuality
 
 [al-knowledge](https://github.com/microsoft/BCQuality/blob/f42e4585f2c1e88b7e6aca5725e2979cc1b25ba7/skills/al-knowledge/SKILL.md) · 15 min · Privacy
 
-al-knowledge answers a development question using the available articles. Ask whether a calculated field needs an explicit data classification. Then open the citation. Does it also explain the value a particular user sees?
+The al-knowledge skill looks for an answer in BCQuality articles and cites the supporting rule. Check the AL declaration to see whether the rule applies to your field. To understand the value it returns, read the formula.
 
 **Focused question → Article and scope → Sourced answer**
 
 The skill takes your exact question as its knowledge-query, looks for a rule, reads the full article and returns a response with its sources. If the collection cannot answer the question, record that gap. You investigate the code separately.
 
-## Guided demo
+## Why a FlowField can still count resolved incidents
 
-David has just resolved a coffee machine fault in Barista. Support expects it to drop out of My Open Incidents. The count stays the same. Before blaming the page, read the two conditions a row must meet to be counted.
+Barista is a Business Central extension for managing equipment faults. David marks an incident as resolved, but My Open Incidents still shows three. This counter is a FlowField, a field calculated when read. Inspect the AL formula. Which statuses qualify and whose incidents does it count?
 
-**Before watching** · Listen for the change of question. Before reading the answer, identify the value you would need to observe to establish which technician is signed in.
+**Before watching** · The agent finds no rule explaining which technician sees each incident. To see what BCQuality can answer, the presenter asks whether the calculated field needs an explicit DataClassification. That brings up a Privacy article. What does the citation establish?
 
 - BRI-01 · 01:14 · Are equal totals enough?
 - BRI-01 · 01:38 · What does the citation support?
@@ -50,16 +50,18 @@ The first lookup found no rule identifying the effective user. Asking about Data
 
 </details>
 
-## From demo to exercise
+## How to spot a faulty filter even when the count looks right
 
-Switch to Unassigned Incidents. Support wants to see work still waiting for a technician. A proposed fix could show the expected count and still hide an urgent incident.
+Barista is a Business Central extension for managing equipment faults. Support uses the Unassigned Incidents counter to distribute work. An incident missing from that list could go unattended. Compare three AL filters and propose a condition that meets Support’s requirement.
 
-Two sessions both show 2 under My Open Incidents. How would you check whether the filter distinguishes the technicians?
+### What you need to validate a count
 
-- A. Recalculate the total after refreshing both pages.
-- B. Compare expected codes, effective filters and included IDs.
+Suppose there are seven unassigned incidents. The counter shows seven and opens a list of seven rows. Which comparison would reveal a wrong incident?
 
-## Your exercise
+- A. Compare the counter with the number of rows in the list.
+- B. Compare the listed IDs with the IDs that meet Support’s requirement.
+
+### Your exercise
 
 Support wants unassigned rows in New, In Progress, Pending Customer or Pending Internal. Use only these five rows with no other filters. Write down the IDs Support expects before comparing the current formula with two proposals.
 

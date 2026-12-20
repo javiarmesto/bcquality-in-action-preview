@@ -1,4 +1,4 @@
-# BRI-01 · ¿Qué significa «mis incidencias abiertas»?
+# BRI-01 · El contador de trabajo pendiente incluye incidencias resueltas
 
 Un técnico ve incidencias resueltas en el contador My Open Incidents. Para Soporte, cuentan las nuevas, en curso y pendientes de respuesta, siempre que estén asignadas al técnico que ha iniciado sesión.
 

@@ -1,24 +1,24 @@
 [Taller](../../../README.es.md) · [English](../../en/04-feature/README.md)
 
-# BRI-04 · ¿Quién se hace cargo de la llamada?
+# BRI-04 · Cómo diseñar una mejora en AL antes de escribir el plan
 
-El equipo quiere que alguien acepte el relevo. ¿Qué necesitas decidir antes de estimar el cambio?
+Con la skill experimental al-feature-design decidirás dónde guardar una solicitud de relevo y quién puede aceptarla. Después pondrás a prueba el diseño con dos usuarios que actúan sobre la misma incidencia desde sesiones distintas.
 
-## Diseñar una mejora
+## Cómo pasar de un requisito a un diseño en AL
 
 [al-feature-design](https://github.com/microsoft/BCQuality/blob/63d8cb1e909872e161bea39de2bd92a54fb92bd0/skills/al-feature-design/SKILL.md) · 20 min · Data modeling
 
-al-feature-design parte de una petición y del repositorio. Propone objetos AL, cambios de estado, flujo de datos y pruebas. Señala preguntas que debe responder el equipo. La grabación utiliza el piloto experimental de la PR 293, aparte de la revisión de BCQuality 1.11 que usamos para las otras demos.
+La skill experimental al-feature-design lee la petición de mejora y el código existente. Propone objetos AL, cambios de estado y pruebas, y señala decisiones que debe tomar el equipo. La grabación usa el piloto de la PR 293, separado de la revisión de BCQuality 1.11 de las otras demos.
 
 **Petición del usuario → Objetos y estados → Diseño y decisiones abiertas**
 
 Busca en el diseño quién conserva el estado, qué operación puede cambiarlo y qué se registra al confirmar. Anota qué decisiones se apoyan en una fuente y cuáles necesitan acuerdo del equipo. Un diseño aprobado serviría para preparar el plan que revisarías con Planning.
 
-## Demostración guiada
+## Cómo mantener un responsable durante un cambio de turno
 
-David termina su turno y el cliente espera una llamada. Hoy AssignIncident cambia de técnico al instante. Soporte quiere que David siga a cargo hasta que otra persona acepte. Elige a quién se ofrece el relevo y piensa qué debería rechazar el servidor.
+Barista gestiona averías en Business Central. Ahora la función AssignIncident cambia al técnico de inmediato. David termina su turno y un cliente espera su llamada. Soporte quiere que David siga a cargo hasta que otra persona acepte el relevo. Elige quién puede aceptarlo y compara esa política con la propuesta del agente.
 
-**Antes de reproducir** · Elige una grabación. En A observa a quién se permite aceptar. En B observa qué pasa si dos personas autorizadas lo intentan a la vez. Ninguna de las dos funciones está implementada.
+**Antes de reproducir** · El agente propone un diseño que aún no se ha implementado. En la variante A comprueba cómo identificaría a la única persona autorizada para aceptar. En B busca qué impediría que dos técnicos aceptaran el mismo relevo.
 
 - BRI-04-A · 01:03 · ¿Qué se propone para Bob?
 - BRI-04-A · 01:27 · ¿Se confunden diseño y código?
@@ -54,18 +54,20 @@ En el vídeo A, la repregunta final corrige una confusión entre reasignar hoy y
 
 </details>
 
-## De la demo al ejercicio
+## Cómo evitar conflictos al actualizar una incidencia desde dos sesiones
 
-Hoy AssignIncident cambia al responsable en el acto. Soporte quiere que David siga a cargo hasta que otra persona acepte. En la variante A solo puede aceptar Carmen. En B puede hacerlo cualquier técnico autorizado del turno, incluidos Carmen y Bob.
+En Barista, una extensión para gestionar averías, David pide a otro técnico que se haga cargo de una incidencia. Mientras Carmen tiene abierta la solicitud, David resuelve la avería. ¿Qué debe comprobar el servidor cuando Carmen pulsa Aceptar en una pantalla que aún muestra la incidencia abierta?
 
-Variante A. Bob envía el código de Carmen, que está activa. ¿Qué validación le impediría aceptar en su nombre?
+### Cómo comprobar quién intenta aceptar un relevo
+
+David ofrece el relevo solo a Carmen. Bob, otro técnico, envía el código de Carmen, que está activa. ¿Qué validación impediría que Bob aceptara en su nombre?
 
 - A. Buscar el código en BRI Support Technician y comprobar Active.
 - B. Obtener el técnico de la sesión mediante un vínculo fiable y contrastarlo con el destinatario.
 
-## Tu ejercicio
+### Tu ejercicio
 
-Parte de una incidencia In Progress asignada a David, con un relevo pendiente que Carmen puede aceptar en ambas variantes. Para este ejercicio Soporte propone dos reglas. Solo quien está a cargo puede resolver y resolver cancela cualquier relevo pendiente. David tiene un resumen de resolución válido. Ambos abrieron la ficha antes del primer cambio. Reinicia el caso en cada ensayo.
+Parte de una incidencia In Progress asignada a David, con un relevo pendiente que Carmen está autorizada a aceptar. Para este ejercicio Soporte propone dos reglas. Solo quien está a cargo puede resolver y resolver cancela cualquier relevo pendiente. David tiene un resumen de resolución válido. Ambos abrieron la ficha antes del primer cambio. Reinicia el caso en cada ensayo.
 
 **¿Qué debería ocurrir con la segunda operación?**
 

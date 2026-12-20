@@ -1,4 +1,4 @@
-# BRI-02 · A technician needs to leave a note
+# BRI-02 · Adding and discarding notes from the incident card
 
 I am working on “Grinder not working”. The customer says the machine is out of service until a replacement part arrives. Add Comment shows a message and I cannot record the call.
 

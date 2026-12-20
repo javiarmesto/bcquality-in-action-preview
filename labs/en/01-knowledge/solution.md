@@ -1,4 +1,6 @@
-# BRI-01 · What does “My Open Incidents” count?
+# BRI-01 · Why two AL filters can return the same count
+
+Support needs pending incidents with no technician. Compare the IDs each filter returns. This can reveal a missing incident even when the count looks right.
 
 ## One possible solution
 
@@ -26,7 +28,7 @@ On these five rows, what differs between allowing the four agreed statuses and e
 
 Both predicates give the same result today. The exclusion list would automatically include On Hold. Add a hypothetical unassigned U6 in that state and agree with Support whether to count it before changing the rule.
 
-Checkpoint answer · **B**. Different sets can have the same size. Use two technicians with distinct, known assignments. Also check the list filters when opening the cue.
+Checkpoint answer · **B**. The counter and list could use the same faulty filter. Work out which rows qualify from their status and assignment independently. Then compare the IDs.
 
 Evidence · [BRIIncidentCue.Table.al · L20–26](../../../app/src/DataModel/BRIIncidentCue.Table.al#L20-L26) · [Privacy](https://github.com/microsoft/BCQuality/blob/f42e4585f2c1e88b7e6aca5725e2979cc1b25ba7/microsoft/knowledge/privacy/flowfield-flowfilter-classification-systemmetadata.md)
 

@@ -1,4 +1,4 @@
-# BRI-02 · El técnico necesita dejar una nota
+# BRI-02 · Añadir y descartar notas desde la ficha de incidencia
 
 Estoy atendiendo «Grinder not working». El cliente me confirma que la máquina está parada hasta que llegue el repuesto. Pulso Add Comment, aparece un mensaje y no puedo dejar constancia de la llamada.
 

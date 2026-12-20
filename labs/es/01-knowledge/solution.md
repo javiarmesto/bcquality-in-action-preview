@@ -1,4 +1,6 @@
-# BRI-01 · ¿Qué cuenta «Mis incidencias abiertas»?
+# BRI-01 · Por qué dos filtros de AL pueden dar el mismo total
+
+El equipo de soporte quiere ver las incidencias que siguen pendientes y aún no tienen técnico. Compara los identificadores que devuelve cada filtro. Esa comparación permite detectar una incidencia que falta aunque la cifra parezca correcta.
 
 ## Una solución posible
 
@@ -26,7 +28,7 @@ En estas cinco filas, ¿qué diferencia hay entre admitir únicamente los cuatro
 
 Ambas condiciones dan el mismo resultado hoy. La lista de exclusión admitiría On Hold automáticamente. Añade U6 sin técnico con ese estado hipotético y acuerda con Soporte si debe contar antes de cambiar la regla.
 
-Respuesta a la pregunta de control · **B**. Dos conjuntos diferentes pueden tener el mismo tamaño. Usa dos técnicos con incidencias conocidas y distintas. Comprueba también los filtros de la lista al abrir el indicador.
+Respuesta a la pregunta de control · **B**. El contador y la lista podrían compartir el mismo filtro equivocado. Calcula por separado qué filas deben entrar según el estado y la asignación. Después contrasta sus identificadores.
 
 Evidencia · [BRIIncidentCue.Table.al · L20–26](../../../app/src/DataModel/BRIIncidentCue.Table.al#L20-L26) · [Privacy](https://github.com/microsoft/BCQuality/blob/f42e4585f2c1e88b7e6aca5725e2979cc1b25ba7/microsoft/knowledge/privacy/flowfield-flowfilter-classification-systemmetadata.md)
 

@@ -1,4 +1,4 @@
-# BRI-04 · ¿Quién se queda con la incidencia al cambiar de turno?
+# BRI-04 · Mantener la responsabilidad de una incidencia hasta que se acepte el relevo
 
 Son las 17:55. David termina su turno y sigue abierta la incidencia crítica «Grinder not working». El cliente espera una llamada antes de que cierre la tienda. David pide el relevo. Carmen y Bob tienen la pantalla abierta en sesiones distintas. Hay dos políticas candidatas. Elige una para el diseño.
 

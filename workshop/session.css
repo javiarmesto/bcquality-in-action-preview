@@ -19,7 +19,9 @@ dialog .watch{min-height:0;margin:0 auto;padding:.55em;max-width:100%}
 dialog:has(video) .rail{padding:.68em 0}
 dialog:has(video) details{margin:.5em 0}
 dialog:has(video) details p{max-width:90ch}
-.study-context{color:var(--soft);font-size:.95rem}
+.lesson-label{color:var(--mint);font:600 .88rem/1.45 var(--mono);margin:0 0 .75rem;overflow-wrap:anywhere}
+.lesson article h1{font-size:clamp(1.7rem,3vw,2.65rem);text-wrap:balance}
+.slide .narrative:has(.lesson-label) h1{font-size:clamp(1.8rem,3.15vw,2.85rem)}
 @media(max-width:650px){.moments button{width:100%}.rows td,.rows th{padding:.4em;font-size:.93em}dialog:has(video){padding:0 .7em}.rows td,.rows th{overflow-wrap:normal}}
 nav .brand{width:auto}
 .sky{height:clamp(245px,42vh,440px);position:relative;background:#090e22 var(--art) 15% 50% / auto 130% no-repeat;isolation:isolate;margin-top:1em}

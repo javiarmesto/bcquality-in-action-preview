@@ -1,6 +1,8 @@
-# BRI-01 · What does “My Open Incidents” count?
+# BRI-01 · How to spot a faulty filter even when the count looks right
 
-Switch to Unassigned Incidents. Support wants to see work still waiting for a technician. A proposed fix could show the expected count and still hide an urgent incident.
+al-knowledge
+
+Barista is a Business Central extension for managing equipment faults. Support uses the Unassigned Incidents counter to distribute work. An incident missing from that list could go unattended. Compare three AL filters and propose a condition that meets Support’s requirement.
 
 Support wants unassigned rows in New, In Progress, Pending Customer or Pending Internal. Use only these five rows with no other filters. Write down the IDs Support expects before comparing the current formula with two proposals.
 

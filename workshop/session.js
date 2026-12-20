@@ -9,19 +9,19 @@ function foundationsEN() {
       'In Barista, an extension for coffee machine repairs, a technician asks why a resolved incident still appears in a count. Can documentation explain it, or do we need to open the code?',
     ],
     [
-      'One count, two explanations',
-      'David fixed a fault. Why does he still see three open incidents?',
-      'In Barista, Resolved and Closed are distinct states. The formula may still count the resolved incident. Another incident may also have arrived while David worked. How could you tell these explanations apart?',
+      'What to check when a Business Central count looks wrong',
+      'A technician resolves one of three open incidents. Why does the count still show three?',
+      'In Barista, the extension David uses to track faults, Resolved and Closed are distinct states. The formula may still count the resolved incident. Another incident may also have arrived while David worked. How could you tell these explanations apart?',
       ['Requirement · what should count', 'AL · conditions applied', 'Session · rows shown'],
       'Record the IDs before and after the change, each incident’s status and the technician filter. The same count of three fits both explanations. Which part can BCQuality help you investigate?',
     ],
     [
-      'Who does what?',
-      'What does your assistant receive when you ask about the count?',
+      'How agents, plugins and skills work together',
+      'When you ask Copilot about AL, what does BCQuality contribute?',
       'Copilot CLI is one environment where the agent works. The agent receives your question and reads authorised files. The BCQuality plugin provides articles and skills. ALDC users can also pick a specialist role.',
       [
         'Environment · Copilot CLI',
-        'Agent · investigates the count',
+        'Agent · interprets your request',
         'Skill · al-knowledge',
         'Article · the documented rule',
       ],
@@ -29,7 +29,7 @@ function foundationsEN() {
     ],
     [
       'How BCQuality selects a task',
-      'What changes if you supply a diff instead of asking a question?',
+      'What changes when you supply a diff showing the lines you changed in AL instead of asking a question?',
       'The public skill passes the goal and input type to Entry. These instructions select compatible actions. A question calls for a sourced answer. A diff lets the reviewer point to a specific change. One agent can follow the whole process.',
       [
         'Goal and input',
@@ -41,7 +41,7 @@ function foundationsEN() {
       'If Entry returns no-match, check the inputs and enabled skills. If a knowledge search finds no applicable article, note which question remains open. Neither outcome certifies the code. WRITE guides people contributing articles.',
     ],
     [
-      'Domains and layers',
+      'How BCQuality organises development guidance',
       'Where would you look for a rule when reviewing an extension?',
       'Domains group articles by topic. Layers identify their source. For a field that would store an API key, start with Security and check whether you are reading Microsoft guidance or a local rule from your team.',
       [
@@ -53,22 +53,22 @@ function foundationsEN() {
     ],
     [
       'Reading a knowledge article',
-      'Someone suggests adding DataClassification to the counter. What should you check in the source?',
+      'A reviewer wants DataClassification on a calculated AL field. Which part of the article helps you decide if that change is needed?',
       'An article is a Markdown guide. Its metadata describes when it applies. The body explains the rule and its rationale. In the Privacy article, compare a FlowField, which computes a value, with fields that store data.',
       ['domain · privacy', 'technologies · al', 'bc-version · all', 'keywords · flowfield, flowfilter…'],
-      'The platform automatically classifies FlowFields and FlowFilters as SystemMetadata. Review source data classification on the stored fields. This rule answers the review comment. Explaining David’s count still requires reading CalcFormula.',
+      'The platform automatically classifies FlowFields and FlowFilters as SystemMetadata. Review source data classification on the stored fields. This rule answers the review comment. If the field counts incidents, its CalcFormula determines which records qualify.',
     ],
     [
-      'Try it in your environment',
+      'Setting up BCQuality in Copilot CLI',
       'What do you need to follow the demos?',
       'A browser is enough to study the examples. To repeat a query in Copilot CLI, install the plugin in a trusted environment, start a fresh session and check the available skills. Review permissions before sending files.',
       ['Optional installation', 'copilot plugin install microsoft/BCQuality', 'New session · check skills'],
       'Copilot CLI and Chat may show different skills. On a fresh install, Entry provides for generating knowledge-index.json in the plugin. This file is an article catalogue. If generation fails, discovery can use folders. Always open the article before citing it.',
     ],
     [
-      'One extension, four decisions',
-      'What would you give the agent today?',
-      'Barista is an AL extension for coffee equipment incidents. David handles faults and logs support calls. Your task changes depending on whether you have a question, a plan, a diff or just a feature request.',
+      'Choosing a BCQuality skill for an AL task',
+      'Do you have a question, a plan, changed code or a feature request?',
+      'Barista is an AL extension for coffee equipment incidents. All four labs use this extension. Choose the skill that fits the material you have and the decision you need to make.',
       [
         'Question → Knowledge',
         'Written plan → Planning',
@@ -85,19 +85,19 @@ function slideList() {
   labs.forEach((a, k) => {
     const l = a[lang];
     slides.push([l.heading, l.intro, l.theory, l.flow, l.protocol]);
-    slides.push([l.title, l.quiz[0], l.demo, [], l.quiz[4]]);
+    slides.push([l.demoTitle, l.quiz[0], l.demo, [], l.quiz[4]]);
   });
   slides.push(
     t(
       [
-        'Tu próxima revisión',
+        'Cómo comprobar una recomendación en tu propia extensión',
         '¿Qué pedirás al asistente al volver a tu proyecto?',
         'Elige una decisión pendiente y el archivo que permite investigarla. Al revisar la respuesta, separa la cita, la línea de AL y la prueba pendiente.',
         ['¿Qué regla se aplica?', '¿Qué demuestra el código?', '¿Qué falta por probar?'],
         'Si tienes un diff, usa al-code-review. Busca una línea que justifique el hallazgo. Luego cambia un supuesto, por ejemplo el usuario que ejecuta la tarea. ¿Seguirías recomendando lo mismo?',
       ],
       [
-        'Your next review',
+        'Checking a recommendation in your own extension',
         'What will you ask your assistant back on your project?',
         'Pick an open decision and the file that lets you investigate it. Separate the citation, the line of AL and the outstanding test in the response.',
         ['Which rule applies?', 'What does the code show?', 'What test is missing?'],
@@ -146,7 +146,7 @@ function cover(stars) {
   return `<section class="hero">
  <div class="stars">${stars}</div><img class="planet" src="workshop/art/1.webp" alt=""><img class="ship" src="workshop/art/0.webp" alt="">
  <div class="copy"><h1>BCQuality<br><em>in Action</em></h1>
- <p>${t('¿Aprobarías un plan que solo prueba el botón Aceptar? Aprende a usar BCQuality para revisar decisiones de desarrollo en AL con Barista, una extensión de Business Central.', 'Would you approve a plan that only tests the OK button? Learn to use BCQuality to review AL development decisions in Barista, a Business Central extension.')}</p>
+ <p>${t('Aprende a consultar buenas prácticas de AL, revisar un plan y comprobar lo que te recomienda un asistente. Practicarás con Barista, una extensión de Business Central para gestionar averías.', 'Learn to look up AL practices, review a development plan and check an assistant’s recommendations. Practise with Barista, a Business Central extension for managing equipment faults.')}</p>
  <div class="row"><a class="btn primary" href="${sessionURL()}">${t('Ver presentación', 'Start presentation')} →</a><a class="btn" href="${labIndex()}">${t('Ir a los laboratorios', 'Browse labs')}</a></div>
  </div></section>`;
 }
@@ -166,19 +166,19 @@ function foundations() {
         'Barista es una extensión que usa un servicio técnico para gestionar averías de cafeteras. David acaba de resolver una incidencia y sigue viéndola en el contador. ¿Qué puede explicar una guía y qué tendrás que buscar en el código?',
       ],
       [
-        'La misma cifra, dos explicaciones',
-        'David ha resuelto una avería. ¿Por qué sigue viendo tres incidencias abiertas?',
-        'En Barista, Resolved y Closed son estados distintos. Puede que la fórmula todavía cuente la incidencia resuelta. También podría haber entrado otra mientras David trabajaba. ¿Qué observarías para distinguir esas hipótesis?',
+        'Qué comprobar cuando un contador de Business Central parece incorrecto',
+        'Un técnico resuelve una de sus tres incidencias abiertas. ¿Por qué el contador sigue en tres?',
+        'En Barista, la extensión que usa David para gestionar averías, Resolved y Closed son estados distintos. Puede que la fórmula todavía cuente la incidencia resuelta. También podría haber entrado otra mientras David trabajaba. ¿Qué observarías para distinguir esas hipótesis?',
         ['Requisito · qué debería contar', 'AL · qué condiciones aplica', 'Sesión · qué filas aparecen'],
         'Anota los identificadores antes y después, el estado de cada incidencia y el filtro de técnico. Un total de tres en ambas capturas admite explicaciones distintas. Ahora busca qué parte de la investigación puede ayudarte a resolver BCQuality.',
       ],
       [
-        '¿Quién hace qué?',
-        '¿Qué le llega al asistente cuando preguntas por el contador?',
+        'En qué se diferencian el agente, el plugin y la skill',
+        'Al pedir ayuda sobre AL en Copilot, ¿qué aporta BCQuality?',
         'Copilot CLI es uno de los entornos donde trabaja el agente. El agente recibe la pregunta y lee los archivos autorizados. El plugin de BCQuality le proporciona artículos y skills. Si usas ALDC, también puedes elegir un rol especializado.',
         [
           'Entorno · Copilot CLI',
-          'Agente · investiga el contador',
+          'Agente · interpreta la petición',
           'Skill · al-knowledge',
           'Artículo · qué dice la guía',
         ],
@@ -186,7 +186,7 @@ function foundations() {
       ],
       [
         'Cómo elige BCQuality la tarea',
-        '¿Qué cambia si entregas un diff en lugar de formular una consulta?',
+        '¿Qué cambia si entregas un diff, el conjunto de líneas que has modificado en AL, en lugar de formular una consulta?',
         'La skill pública comunica el objetivo y el tipo de entrada a Entry. Estas instrucciones seleccionan las acciones compatibles. Una consulta pide una respuesta fundada. Un diff permite señalar una línea que ha cambiado. El mismo agente puede seguir todo el proceso.',
         [
           'Objetivo y entrada',
@@ -198,7 +198,7 @@ function foundations() {
         'Si Entry devuelve no-match, revisa las entradas y las skills habilitadas. Si la consulta no encuentra un artículo aplicable, anota qué duda sigue abierta. Ninguno de los dos resultados certifica el código. WRITE orienta a quienes redactan artículos.',
       ],
       [
-        'Dominios y capas',
+        'Cómo se organizan las buenas prácticas de BCQuality',
         '¿Dónde buscarías una regla para revisar una extensión?',
         'El dominio agrupa artículos por tema. La capa indica quién aporta la guía. Por ejemplo, ante un campo que guardaría una clave de API, busca en Security y comprueba si estás leyendo una recomendación de Microsoft o una norma de tu equipo.',
         [
@@ -210,13 +210,13 @@ function foundations() {
       ],
       [
         'Cómo leer un artículo de conocimiento',
-        'Alguien propone añadir DataClassification al contador. ¿Qué revisarías en la cita?',
+        'Un revisor pide añadir la propiedad DataClassification a un campo calculado de AL. ¿Qué parte del artículo permite decidir si tiene razón?',
         'Un artículo es una guía en Markdown. La cabecera indica cuándo puede aplicarse. El texto explica la regla y su motivo. En el artículo de Privacy, busca el tipo de campo y compara un FlowField, que calcula un valor, con los campos que sí se guardan.',
         ['domain · privacy', 'technologies · al', 'bc-version · all', 'keywords · flowfield, flowfilter…'],
-        'La plataforma clasifica automáticamente los FlowField y FlowFilter como SystemMetadata. La clasificación de los datos de origen se revisa en sus campos almacenados. Esta regla permite responder al comentario de revisión. Para explicar la cifra de David aún falta leer CalcFormula.',
+        'La plataforma clasifica automáticamente los FlowField y FlowFilter como SystemMetadata. La clasificación de los datos de origen se revisa en sus campos almacenados. Esta regla permite responder al comentario de revisión. Si el campo cuenta incidencias, su fórmula CalcFormula determina qué registros incluye.',
       ],
       [
-        'Cómo probarlo en tu entorno',
+        'Cómo preparar BCQuality en Copilot CLI',
         '¿Qué necesitas para seguir las demos?',
         'Para estudiar basta con el navegador. Si quieres repetir una consulta en Copilot CLI, instala el plugin en un entorno de confianza, abre una sesión nueva y comprueba qué skills aparecen. Revisa los permisos antes de enviar archivos.',
         [
@@ -227,9 +227,9 @@ function foundations() {
         'Copilot CLI y Chat pueden ofrecer listas distintas de skills. Si falta knowledge-index.json en una instalación nueva, Entry prevé generarlo en el plugin. Es un catálogo de artículos. Si falla la generación, se pueden buscar por carpetas. Abre siempre el artículo antes de citarlo.',
       ],
       [
-        'Una extensión, cuatro decisiones',
-        '¿Qué le entregarías al agente hoy?',
-        'Barista es una extensión AL para incidencias de cafeteras. David atiende averías y registra llamadas. Verás cómo cambia el encargo según tengas una duda, un plan, un diff o solo una petición de mejora.',
+        'Qué skill de BCQuality elegir para cada tarea de AL',
+        '¿Tienes una pregunta, un plan, cambios de código o una petición de mejora?',
+        'Barista es una extensión AL para incidencias de cafeteras. En los cuatro laboratorios trabajarás sobre ella. Elige la skill según el material que tengas y la decisión que necesites tomar.',
         [
           'Duda → Knowledge',
           'Plan escrito → Planning',

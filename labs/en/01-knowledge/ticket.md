@@ -1,4 +1,4 @@
-# BRI-01 · What counts as “my open incidents”?
+# BRI-01 · The pending work count includes resolved incidents
 
 A technician reports resolved incidents in My Open Incidents. Support wants new, in-progress and pending incidents assigned to the signed-in technician.
 

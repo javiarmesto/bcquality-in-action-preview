@@ -1,4 +1,6 @@
-# BRI-04 · Who owns the callback?
+# BRI-04 · What the server must check on handover and resolution
+
+David and Carmen open the same incident in separate sessions. He tries to resolve it and she tries to accept the handover. Compare the two possible orders and check the resulting assignee and history.
 
 ## One possible solution
 
@@ -20,7 +22,7 @@ Proposal. Persist the incident, initial assignee, target, status, identities and
 
 David resolves first. ResolveIncident calls UpdateStatus. Expect one Status Change and one Resolution comment. The proposed request becomes Cancelled. Carmen’s late acceptance adds no Assignment.
 
-Carmen accepts first. The request becomes Accepted and AssignIncident records a single Assignment. David may no longer resolve. No Status Change or Resolution is added. In variant B, if Bob also tries to accept, only the first valid acceptance may take effect.
+Carmen accepts first. The request becomes Accepted and AssignIncident records a single Assignment. David may no longer resolve. No Status Change or Resolution is added. If the whole shift is eligible and another technician also tries to accept, only the first valid acceptance may take effect.
 
 The resolution policy is an exercise assumption. Ask Support who can intervene if nobody responds. These tests describe a proposal.
 

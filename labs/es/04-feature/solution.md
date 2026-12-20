@@ -1,4 +1,6 @@
-# BRI-04 · ¿Quién se hace cargo de la llamada?
+# BRI-04 · Qué debe comprobar el servidor al aceptar un relevo o resolver una incidencia
+
+David y Carmen abren la misma incidencia en sesiones distintas. Él intenta resolverla y ella aceptar el relevo. Compara los dos órdenes posibles y revisa quién queda a cargo y qué historial se conserva.
 
 ## Una solución posible
 
@@ -20,7 +22,7 @@ Propuesta. Guardaría una solicitud con la incidencia, el responsable inicial, e
 
 David resuelve primero. ResolveIncident llama a UpdateStatus. Esperamos un comentario Status Change y otro Resolution. La solicitud pasa a Cancelado en el diseño. La aceptación tardía de Carmen no añade Assignment.
 
-Carmen acepta primero. La solicitud pasa a Aceptado y AssignIncident registra un único Assignment. David ya no puede resolver. No se añade Status Change ni Resolution. En la variante B, si Bob también intenta aceptar, solo la primera aceptación válida debe tener efecto.
+Carmen acepta primero. La solicitud pasa a Aceptado y AssignIncident registra un único Assignment. David ya no puede resolver. No se añade Status Change ni Resolution. Si el relevo se ofrece a todo el turno y otro técnico también intenta aceptar, solo la primera aceptación válida debe tener efecto.
 
 La política de resolución es un supuesto del ejercicio. Consultaría a Soporte quién puede intervenir si nadie responde. Estas pruebas describen el diseño propuesto.
 

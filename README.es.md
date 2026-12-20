@@ -6,7 +6,7 @@
 
 **BCQuality Task Force** es la sesión interactiva. Avanza con las flechas o elige una diapositiva. Cada caso te permite ver la grabación, jugar el reto arcade o abrir el ejercicio. Desde el laboratorio puedes volver al mismo caso. Las cuatro introducciones son [Knowledge](https://javiarmesto.github.io/bcquality-in-action-preview/#es/talk/9), [Planning](https://javiarmesto.github.io/bcquality-in-action-preview/#es/talk/11), [Review](https://javiarmesto.github.io/bcquality-in-action-preview/#es/talk/13) y [Feature Design](https://javiarmesto.github.io/bcquality-in-action-preview/#es/talk/15).
 
-¿Bloquearías una PR si el asistente cita una regla válida pero se equivoca al explicar a quién afecta? Vas a trabajar con una sola extensión de Business Central. Investigarás un contador, cuestionarás un plan, revisarás código y diseñarás un relevo de turno.
+BCQuality reúne buenas prácticas de desarrollo para Business Central. En este taller aprenderás a contrastar las respuestas de un asistente con las fuentes y el código AL. Los cuatro laboratorios usan Barista, una extensión que permite a un servicio técnico gestionar averías de cafeteras.
 
 **Empieza en dos minutos.** Descarga el ZIP del repositorio, descomprímelo y abre [index.html](index.html) en el navegador. Elige ES o EN. Si prefieres leer en GitHub, usa los enlaces de la tabla. Para la versión interactiva conserva las carpetas workshop y recordings junto al HTML.
 
@@ -14,10 +14,10 @@ Puedes completar el taller sin cuenta, suscripción, servidor ni sandbox. Reserv
 
 | Laboratorio | Qué muestra la demo | Qué vas a entregar |
 | --- | --- | --- |
-| [01 · Knowledge](labs/es/01-knowledge/README.md) · 15 min | De dónde sale Mis incidencias abiertas | La comparación de tres filtros sobre cinco filas y una prueba de navegación |
-| [02 · Planning](labs/es/02-planning/README.md) · 20 min | Qué se escapa en la prueba de un borrador | Una restricción y dos pruebas para notas de incidencias distintas |
-| [03 · Review](labs/es/03-review/README.md) · 15 min | Cómo cuestionar un campo para credenciales | Un comentario de PR y una prueba de aislamiento entre empresas |
-| [04 · Feature Design](labs/es/04-feature/README.md) · 20 min | Dos formas de entregar una incidencia al cambiar de turno | Una tabla de estados y dos pruebas con una pantalla desactualizada |
+| [01 · Knowledge](labs/es/01-knowledge/README.md) · 15 min | Por qué un FlowField puede contar incidencias ya resueltas | La comparación de tres filtros sobre cinco filas y una prueba de navegación |
+| [02 · Planning](labs/es/02-planning/README.md) · 20 min | ¿Detectaría la prueba que Cancelar también guarda la nota? | Una restricción y dos pruebas para notas de incidencias distintas |
+| [03 · Review](labs/es/03-review/README.md) · 15 min | El riesgo de guardar una clave de API en un campo de texto | Un comentario de PR y una prueba de aislamiento entre empresas |
+| [04 · Feature Design](labs/es/04-feature/README.md) · 20 min | Cómo mantener un responsable durante un cambio de turno | Una tabla de estados y dos pruebas con una pantalla desactualizada |
 
 Si empiezas desde cero, abre la presentación y sigue las preguntas. Si ya desarrollas en AL, entra directamente en un caso y prueba la ampliación opcional. Al pulsar una marca de tiempo, el vídeo se detiene en la afirmación que debes comprobar.
 
